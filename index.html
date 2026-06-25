@@ -1,0 +1,1386 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KRVR – Kryptowährungsopfer-Rückgewinnungsvereinigung</title>
+  <meta name="description" content="Die KRVR unterstützt Opfer von Kryptowährungs-Betrug, Wallet-Diebstahl, Phishing und Ransomware mit rechtlicher und technischer Expertise." />
+  <meta property="og:title" content="KRVR – Krypto Recovery Association" />
+  <meta property="og:description" content="Ihre vertrauenswürdige Instanz für Krypto-Rückgewinnung in Deutschland, Österreich und der Schweiz." />
+  <meta property="og:type" content="website" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['Playfair Display', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              50:  '#f0f4f8',
+              100: '#d9e2ec',
+              200: '#bcccdc',
+              300: '#9fb3c8',
+              400: '#829ab1',
+              500: '#627d98',
+              600: '#486581',
+              700: '#334e68',
+              800: '#243b53',
+              900: '#102a43',
+              950: '#0a1929',
+            },
+            gold: {
+              300: '#f0d080',
+              400: '#e5c35a',
+              500: '#c9a227',
+              600: '#a07c1a',
+            },
+            slate: {
+              750: '#3a4a5c',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background-color: #f8f9fb;
+      color: #1a2a3a;
+      margin: 0;
+    }
+    h1, h2, h3, h4 {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+    .hero-pattern {
+      background-color: #102a43;
+      background-image: radial-gradient(circle at 1px 1px, rgba(255,255,255,0.08) 1px, transparent 0);
+      background-size: 28px 28px;
+    }
+    .hero-glow {
+      position: absolute;
+      top: 0; right: 0;
+      width: 55%; height: 100%;
+      background: radial-gradient(ellipse at top right, rgba(201,162,39,0.15), transparent 70%);
+      pointer-events: none;
+    }
+    .gold-bar {
+      display: inline-block;
+      width: 48px; height: 3px;
+      background-color: #c9a227;
+      margin-bottom: 16px;
+      border-radius: 2px;
+    }
+    .stat-card {
+      border-top: 3px solid #c9a227;
+    }
+    .service-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(16, 42, 67, 0.12);
+    }
+    .service-card { transition: transform 0.2s, box-shadow 0.2s; }
+    .nav-link {
+      position: relative;
+      font-weight: 500;
+      color: #243b53;
+      text-decoration: none;
+      padding: 4px 0;
+      font-size: 0.9rem;
+    }
+    .nav-link:hover { color: #102a43; }
+    .nav-link.active { color: #102a43; font-weight: 600; }
+    .btn-primary {
+      display: inline-flex; align-items: center; justify-content: center;
+      background-color: #c9a227; color: #102a43;
+      font-weight: 600; font-size: 0.9rem;
+      padding: 0.65rem 1.5rem; border-radius: 4px;
+      border: none; cursor: pointer; text-decoration: none;
+      transition: background-color 0.2s;
+    }
+    .btn-primary:hover { background-color: #a07c1a; }
+    .btn-outline {
+      display: inline-flex; align-items: center; justify-content: center;
+      background-color: transparent; color: #ffffff;
+      font-weight: 500; font-size: 0.9rem;
+      padding: 0.65rem 1.5rem; border-radius: 4px;
+      border: 1px solid rgba(255,255,255,0.35); cursor: pointer;
+      text-decoration: none; transition: background-color 0.2s;
+    }
+    .btn-outline:hover { background-color: rgba(255,255,255,0.08); }
+    .btn-nav {
+      background-color: #102a43; color: #fff;
+      font-weight: 600; font-size: 0.875rem;
+      padding: 0.55rem 1.25rem; border-radius: 4px;
+      border: none; cursor: pointer; text-decoration: none;
+      transition: background-color 0.2s;
+    }
+    .btn-nav:hover { background-color: #0a1929; }
+    input, textarea, select {
+      width: 100%;
+      padding: 0.625rem 0.875rem;
+      border: 1px solid #d1dbe6;
+      border-radius: 4px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      background: #fff;
+      color: #243b53;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      outline: none;
+    }
+    input:focus, textarea:focus, select:focus {
+      border-color: #102a43;
+      box-shadow: 0 0 0 3px rgba(16, 42, 67, 0.1);
+    }
+    label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #334e68;
+      margin-bottom: 0.35rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .form-group { margin-bottom: 1.25rem; }
+    .badge {
+      display: inline-flex; align-items: center;
+      background-color: #e8f0fa; color: #243b53;
+      font-size: 0.75rem; font-weight: 600;
+      padding: 0.25rem 0.65rem; border-radius: 3px;
+      letter-spacing: 0.04em; text-transform: uppercase;
+    }
+    .accordion-item { border-bottom: 1px solid #d1dbe6; }
+    .accordion-btn {
+      width: 100%; text-align: left; background: none; border: none;
+      padding: 1rem 0; cursor: pointer; display: flex;
+      justify-content: space-between; align-items: center;
+      font-family: 'Inter', sans-serif; font-size: 0.95rem;
+      font-weight: 600; color: #243b53;
+    }
+    .accordion-btn:hover { color: #102a43; }
+    .accordion-content {
+      max-height: 0; overflow: hidden;
+      transition: max-height 0.3s ease, padding 0.3s ease;
+      font-size: 0.9rem; color: #486581; line-height: 1.7;
+    }
+    .accordion-content.open { max-height: 300px; padding-bottom: 1rem; }
+    .step-indicator {
+      display: flex; gap: 0; margin-bottom: 2rem;
+    }
+    .step {
+      flex: 1; text-align: center; position: relative;
+      padding: 0.5rem; font-size: 0.8rem;
+    }
+    .step::after {
+      content: ''; position: absolute;
+      top: 14px; left: 50%; width: 100%; height: 2px;
+      background-color: #d1dbe6; z-index: 0;
+    }
+    .step:last-child::after { display: none; }
+    .step-dot {
+      width: 28px; height: 28px; border-radius: 50%;
+      background-color: #d1dbe6; color: #627d98;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 0.4rem; font-weight: 700; font-size: 0.8rem;
+      position: relative; z-index: 1; transition: background 0.2s;
+    }
+    .step.active .step-dot { background-color: #102a43; color: #fff; }
+    .step.done .step-dot { background-color: #c9a227; color: #fff; }
+    .step.active .step-label { font-weight: 600; color: #102a43; }
+    .step-label { color: #627d98; }
+    .success-box {
+      background-color: #f0f7f4; border: 1px solid #b2d8c8;
+      border-radius: 6px; padding: 2rem; text-align: center;
+    }
+    .error-box {
+      background-color: #fdf0f0; border: 1px solid #f0b8b8;
+      border-radius: 6px; padding: 0.75rem 1rem;
+      font-size: 0.875rem; color: #7a2020; margin-bottom: 1rem;
+    }
+    .trust-item { display: flex; gap: 0.75rem; align-items: flex-start; }
+    .trust-icon {
+      width: 40px; height: 40px; border-radius: 6px;
+      background-color: rgba(201,162,39,0.12);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; margin-top: 2px;
+    }
+    .footer-link { color: #9fb3c8; font-size: 0.875rem; text-decoration: none; }
+    .footer-link:hover { color: #fff; }
+    .lang-btn {
+      background: none; border: 1px solid #d1dbe6;
+      border-radius: 4px; padding: 0.3rem 0.65rem;
+      font-size: 0.8rem; font-weight: 600; cursor: pointer;
+      color: #334e68; font-family: 'Inter', sans-serif;
+      letter-spacing: 0.05em;
+    }
+    .lang-btn.active { background-color: #102a43; color: #fff; border-color: #102a43; }
+    .mobile-menu {
+      display: none; position: fixed; inset: 0; top: 64px;
+      background: #fff; z-index: 40; padding: 2rem;
+      flex-direction: column; gap: 1.5rem; border-top: 2px solid #102a43;
+    }
+    .mobile-menu.open { display: flex; }
+    .hamburger { display: none; background: none; border: none; cursor: pointer; flex-direction: column; gap: 5px; }
+    .hamburger span { display: block; width: 22px; height: 2px; background: #243b53; border-radius: 2px; }
+    @media (max-width: 768px) {
+      .hamburger { display: flex; }
+      .desktop-nav { display: none; }
+    }
+    @media (min-width: 769px) {
+      .mobile-menu { display: none !important; }
+    }
+    .section-subtitle {
+      font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase; color: #c9a227; margin-bottom: 0.75rem;
+    }
+    .testimonial-card {
+      background: #fff; border: 1px solid #d1dbe6;
+      border-radius: 6px; padding: 1.5rem;
+      border-left: 3px solid #c9a227;
+    }
+    .checkbox-wrap { display: flex; align-items: flex-start; gap: 0.75rem; }
+    .checkbox-wrap input[type=checkbox] { width: 18px; height: 18px; flex-shrink: 0; margin-top: 2px; accent-color: #102a43; cursor: pointer; }
+    .checkbox-wrap .checkbox-label { font-size: 0.85rem; color: #486581; line-height: 1.5; cursor: pointer; }
+    .page { display: none; }
+    .page.active { display: block; }
+  </style>
+</head>
+<body>
+
+<!-- ============================================================
+     REACT + BABEL (standalone, no build step)
+============================================================ -->
+<script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+<div id="root"></div>
+
+<script type="text/babel">
+const { useState, useEffect, useCallback, createContext, useContext } = React;
+
+/* ─────────────────────────────────────────────
+   TRANSLATIONS
+───────────────────────────────────────────── */
+const T = {
+  de: {
+    /* Nav */
+    nav_home:    'Startseite',
+    nav_about:   'Über uns',
+    nav_services:'Leistungen',
+    nav_contact: 'Kontakt',
+    nav_case:    'Fall einreichen',
+    nav_imprint: 'Impressum',
+    nav_privacy: 'Datenschutz',
+    lang_toggle: 'EN',
+
+    /* Hero */
+    hero_title:    'Ihre vertrauenswürdige Instanz für Krypto-Rückgewinnung',
+    hero_sub:      'Wir unterstützen Opfer von Kryptowährungs-Betrug, Wallet-Diebstahl, Phishing-Angriffen und Ransomware mit rechtlicher und technischer Expertise.',
+    hero_cta:      'Fall kostenlos prüfen lassen',
+    hero_more:     'Mehr erfahren',
+
+    /* Stats */
+    stat_cases:     'Geprüfte Fälle',
+    stat_countries: 'Länder',
+    stat_recovered: 'Wiederhergestellte Vermögenswerte',
+    stat_response:  'Ø Erstantwort',
+
+    /* Services block on Home */
+    services_title: 'Unsere Leistungsbereiche',
+    services_sub:   'Spezialisierte Expertise für jeden Betrugsfall',
+
+    /* Trust */
+    trust_title: 'Warum Betroffene uns vertrauen',
+    trust_1_title: 'Rechtliche & Technische Expertise',
+    trust_1_text:  'Unser interdisziplinäres Team vereint forensische Blockchain-Analysten, erfahrene Rechtsanwälte und Compliance-Spezialisten.',
+    trust_2_title: 'Nachgewiesene Erfolge',
+    trust_2_text:  'Wir haben bereits in 18 Ländern erfolgreich Fälle begleitet – mit nachweisbaren Rückgewinnungserfolgen für unsere Mandanten.',
+    trust_3_title: 'Absolute Vertraulichkeit',
+    trust_3_text:  'Höchste Datenschutzstandards nach DSGVO. Ihre Informationen werden niemals ohne Ihre ausdrückliche Zustimmung weitergegeben.',
+    trust_4_title: 'Kostenlose Erstprüfung',
+    trust_4_text:  'Jeder Fall wird zunächst kostenfrei geprüft. Wir beraten Sie ehrlich über Chancen und realistische Erwartungen.',
+
+    /* CTA band */
+    cta_title: 'Haben Sie Kryptowährungen verloren?',
+    cta_sub:   'Jede Minute zählt. Je früher wir mit der Analyse beginnen, desto höher die Erfolgschancen.',
+    cta_btn:   'Fall jetzt einreichen',
+
+    /* About */
+    about_title:    'Über die KRVR',
+    about_mission:  'Unsere Mission',
+    about_mission_text: 'Die KRVR – Kryptowährungsopfer-Rückgewinnungsvereinigung wurde gegründet, um Opfern von Krypto-Betrug eine kompetente, transparente und würdevolle Anlaufstelle zu bieten. Wir glauben, dass Betrugsopfer Zugang zu erstklassiger rechtlicher und technischer Expertise verdienen – unabhängig von der Komplexität ihres Falles.',
+    about_vision:   'Unsere Vision',
+    about_vision_text: 'Eine europäische Anlaufstelle, die als anerkannte Autorität im Bereich Krypto-Rückgewinnung gilt – verbunden mit Strafverfolgungsbehörden, Regulatoren und internationalen Compliance-Netzwerken.',
+    about_values:   'Unsere Werte',
+    about_v1: 'Transparenz', about_v1t: 'Klare Kommunikation, keine leeren Versprechen.',
+    about_v2: 'Integrität',  about_v2t: 'Wir handeln ausschließlich im Interesse unserer Mandanten.',
+    about_v3: 'Expertise',   about_v3t: 'Forensik, Recht und Compliance auf Institutionsniveau.',
+    about_v4: 'Diskretion',  about_v4t: 'Absolute Vertraulichkeit ist für uns selbstverständlich.',
+    about_expertise: 'Unsere Expertise',
+    about_e1: 'Blockchain-Forensik & Transaktionsanalyse',
+    about_e2: 'Kooperation mit europäischen Strafverfolgungsbehörden',
+    about_e3: 'DSGVO-konforme Datenverarbeitung',
+    about_e4: 'AMLD5/6 Compliance & Regulierungsrecht',
+    about_e5: 'Internationale Rechtshilfe & Vollstreckung',
+    about_e6: 'Opferschutz & psychosoziale Begleitung',
+
+    /* Services page */
+    svp_title: 'Unsere Leistungen',
+    svp_sub:   'Spezialisierte Hilfe für jeden Betrugstyp',
+    sv1_title: 'Wallet-Diebstahl',
+    sv1_text:  'Forensische Analyse kompromittierter Wallets, Nachverfolgung gestohlener Vermögenswerte on-chain und Koordination mit Exchanges zur Kontosperrung.',
+    sv2_title: 'Exchange-Betrug',
+    sv2_text:  'Unterstützung bei unrechtmäßigen Kontosperrungen, betrügerischen Plattformen und Verlusten durch insolvent gegangene Exchanges.',
+    sv3_title: 'Phishing-Angriffe',
+    sv3_text:  'Identifikation von Phishing-Infrastrukturen, Forensik kompromittierter Systeme und Unterstützung bei der Strafanzeige.',
+    sv4_title: 'Investmentbetrug',
+    sv4_text:  'Aufdeckung von Ponzi-Schemata, Fake-Investment-Plattformen und Pig-Butchering-Scams inklusive Rückverfolgung der Geldflüsse.',
+    sv5_title: 'Ransomware',
+    sv5_text:  'Beurteilung der Zahlungsoptionen, Koordination mit Behörden und technische Analyse verschlüsselter Systeme.',
+    sv6_title: 'Blockchain-Betrug',
+    sv6_text:  'NFT-Betrug, DeFi-Exploits, Rug Pulls und Smart-Contract-Manipulationen – wir analysieren und dokumentieren für rechtliche Schritte.',
+    sv7_title: 'Allgemeine Beratung',
+    sv7_text:  'Präventionsberatung, Sicherheits-Audits für Privatpersonen und Unternehmen sowie Schulungen im sicheren Umgang mit Kryptowährungen.',
+
+    /* Contact */
+    contact_title:      'Kontakt aufnehmen',
+    contact_sub:        'Unser Team antwortet in der Regel innerhalb von 4 Stunden.',
+    contact_name:       'Vollständiger Name',
+    contact_email:      'E-Mail-Adresse',
+    contact_subject:    'Betreff (optional)',
+    contact_message:    'Ihre Nachricht',
+    contact_send:       'Nachricht senden',
+    contact_success:    'Vielen Dank! Ihre Nachricht wurde erfolgreich übermittelt. Wir melden uns innerhalb von 4 Stunden.',
+    contact_info_title: 'Kontaktinformationen',
+    contact_addr:       'Bahnhofstrasse 100, 8001 Zürich, Schweiz',
+    contact_mail:       'info@krvr-vereinigung.org',
+    contact_phone:      '+41 44 000 00 00',
+    contact_hours:      'Mo–Fr: 08:00–18:00 Uhr',
+
+    /* FAQ */
+    faq_title: 'Häufige Fragen',
+    faq1_q: 'Ist die Erstprüfung wirklich kostenlos?',
+    faq1_a: 'Ja, absolut. Wir prüfen Ihren Fall zunächst kostenfrei und informieren Sie ehrlich über die Erfolgsaussichten, bevor wir über weitere Schritte sprechen.',
+    faq2_q: 'Wie lange dauert ein typisches Verfahren?',
+    faq2_a: 'Das hängt stark vom Einzelfall ab. Einfachere Fälle können in wenigen Wochen abgeschlossen werden; komplexe internationale Fälle können mehrere Monate dauern.',
+    faq3_q: 'In welchen Ländern können Sie helfen?',
+    faq3_a: 'Wir sind in 18 Ländern aktiv, mit Schwerpunkt auf Deutschland, Österreich, der Schweiz und anderen EU-Mitgliedstaaten.',
+    faq4_q: 'Welche Dokumente benötige ich?',
+    faq4_a: 'Idealerweise: Transaktionsnachweise, E-Mail-Korrespondenz mit dem Betrüger, Kontoauszüge und alle relevanten Screenshots. Je mehr Belege, desto besser.',
+    faq5_q: 'Arbeiten Sie mit der Polizei zusammen?',
+    faq5_a: 'Ja. Wir kooperieren regelmäßig mit Strafverfolgungsbehörden in mehreren Ländern und können Sie bei der Erstattung einer Strafanzeige begleiten.',
+
+    /* Submit Case */
+    case_title:   'Fall einreichen',
+    case_sub:     'Schildern Sie uns Ihren Fall – vertraulich, kostenlos und unverbindlich.',
+    case_step1:   'Persönliche Daten',
+    case_step2:   'Falldetails',
+    case_step3:   'Prüfen & Senden',
+    case_name:    'Vollständiger Name',
+    case_email:   'E-Mail-Adresse',
+    case_phone:   'Telefon (optional)',
+    case_type:    'Art des Vorfalls',
+    case_desc:    'Beschreibung des Vorfalls',
+    case_desc_ph: 'Beschreiben Sie bitte so detailliert wie möglich, was passiert ist. Wann, wie und wo haben Sie Ihre Kryptowährungen verloren?',
+    case_loss:    'Geschätzter Verlust (EUR)',
+    case_coins:   'Betroffene Kryptowährungen (z. B. BTC, ETH)',
+    case_date:    'Datum des Vorfalls (ca.)',
+    case_consent: 'Ich stimme zu, dass die KRVR meine Angaben zur Prüfung meines Falles vertraulich verarbeitet. Meine Daten werden nicht ohne meine Zustimmung an Dritte weitergegeben.',
+    case_next:    'Weiter',
+    case_back:    'Zurück',
+    case_submit:  'Fall einreichen',
+    case_success_title: 'Fall erfolgreich eingereicht!',
+    case_success_ref:   'Ihre Fallnummer:',
+    case_success_text:  'Wir haben Ihren Fall registriert und werden uns innerhalb von 4 Stunden per E-Mail bei Ihnen melden. Bitte halten Sie Ihre Fallnummer bereit.',
+    case_t_wallet:  'Wallet-Diebstahl',
+    case_t_exchange:'Exchange-Betrug',
+    case_t_phishing:'Phishing-Angriff',
+    case_t_invest:  'Investmentbetrug',
+    case_t_ransom:  'Ransomware',
+    case_t_block:   'Blockchain-Betrug',
+    case_t_other:   'Sonstiges',
+    case_review_name:  'Name',
+    case_review_email: 'E-Mail',
+    case_review_type:  'Vorfallstyp',
+    case_review_loss:  'Geschätzter Verlust',
+    case_review_desc:  'Beschreibung',
+    case_summary: 'Zusammenfassung Ihres Falls',
+
+    /* Impressum */
+    imprint_title: 'Impressum',
+
+    /* Datenschutz */
+    privacy_title: 'Datenschutzerklärung',
+
+    /* Footer */
+    footer_tagline: 'Die vertrauenswürdige Anlaufstelle für Opfer von Kryptowährungs-Betrug in Deutschland, Österreich und der Schweiz.',
+    footer_legal: 'Rechtliches',
+    footer_services: 'Leistungen',
+    footer_rights: '© 2024 KRVR – Kryptowährungsopfer-Rückgewinnungsvereinigung. Alle Rechte vorbehalten.',
+  },
+  en: {
+    nav_home:    'Home',
+    nav_about:   'About Us',
+    nav_services:'Services',
+    nav_contact: 'Contact',
+    nav_case:    'Submit Case',
+    nav_imprint: 'Imprint',
+    nav_privacy: 'Privacy Policy',
+    lang_toggle: 'DE',
+
+    hero_title:    'Your Trusted Authority for Crypto Asset Recovery',
+    hero_sub:      'We support victims of cryptocurrency fraud, wallet theft, phishing attacks, investment scams, and ransomware with legal and technical expertise.',
+    hero_cta:      'Submit Your Case for Free',
+    hero_more:     'Learn More',
+
+    stat_cases:     'Cases Reviewed',
+    stat_countries: 'Countries Served',
+    stat_recovered: 'Assets Recovered',
+    stat_response:  'Avg. First Response',
+
+    services_title: 'Our Service Areas',
+    services_sub:   'Specialized expertise for every type of fraud',
+
+    trust_title: 'Why victims trust us',
+    trust_1_title: 'Legal & Technical Expertise',
+    trust_1_text:  'Our interdisciplinary team combines forensic blockchain analysts, experienced attorneys, and compliance specialists.',
+    trust_2_title: 'Proven Track Record',
+    trust_2_text:  'We have successfully supported cases in 18 countries, with verifiable recovery outcomes for our clients.',
+    trust_3_title: 'Absolute Confidentiality',
+    trust_3_text:  'Highest data protection standards under GDPR. Your information is never shared without your explicit consent.',
+    trust_4_title: 'Free Initial Assessment',
+    trust_4_text:  'Every case is assessed at no cost. We advise you honestly about your chances and realistic expectations.',
+
+    cta_title: 'Have you lost cryptocurrency?',
+    cta_sub:   'Every minute counts. The sooner we begin analysis, the better the recovery chances.',
+    cta_btn:   'Submit Your Case Now',
+
+    about_title:    'About KRVR',
+    about_mission:  'Our Mission',
+    about_mission_text: 'KRVR – the Crypto Victims Recovery Association – was founded to provide victims of crypto fraud with a competent, transparent, and dignified point of contact. We believe fraud victims deserve access to world-class legal and technical expertise, regardless of the complexity of their case.',
+    about_vision:   'Our Vision',
+    about_vision_text: 'To become the recognized European authority on crypto asset recovery – connected with law enforcement agencies, regulators, and international compliance networks.',
+    about_values:   'Our Values',
+    about_v1: 'Transparency', about_v1t: 'Clear communication, no empty promises.',
+    about_v2: 'Integrity',    about_v2t: 'We act exclusively in the interest of our clients.',
+    about_v3: 'Expertise',    about_v3t: 'Forensics, law, and compliance at institutional level.',
+    about_v4: 'Discretion',   about_v4t: 'Absolute confidentiality is a matter of course for us.',
+    about_expertise: 'Our Expertise',
+    about_e1: 'Blockchain Forensics & Transaction Analysis',
+    about_e2: 'Cooperation with European Law Enforcement',
+    about_e3: 'GDPR-compliant Data Processing',
+    about_e4: 'AMLD5/6 Compliance & Regulatory Law',
+    about_e5: 'International Legal Assistance & Enforcement',
+    about_e6: 'Victim Protection & Psychosocial Support',
+
+    svp_title: 'Our Services',
+    svp_sub:   'Specialized help for every type of fraud',
+    sv1_title: 'Wallet Theft',
+    sv1_text:  'Forensic analysis of compromised wallets, on-chain tracing of stolen assets and coordination with exchanges for account freezing.',
+    sv2_title: 'Exchange Fraud',
+    sv2_text:  'Support for wrongful account blocks, fraudulent platforms and losses from insolvent exchanges.',
+    sv3_title: 'Phishing Attacks',
+    sv3_text:  'Identification of phishing infrastructure, forensics on compromised systems and support with criminal complaints.',
+    sv4_title: 'Investment Fraud',
+    sv4_text:  'Uncovering Ponzi schemes, fake investment platforms, and pig-butchering scams including money flow tracing.',
+    sv5_title: 'Ransomware',
+    sv5_text:  'Assessment of payment options, coordination with authorities and technical analysis of encrypted systems.',
+    sv6_title: 'Blockchain Fraud',
+    sv6_text:  'NFT fraud, DeFi exploits, rug pulls, and smart contract manipulation – we analyze and document for legal action.',
+    sv7_title: 'General Advisory',
+    sv7_text:  'Prevention consulting, security audits for individuals and companies, and training in safe cryptocurrency handling.',
+
+    contact_title:      'Get in Touch',
+    contact_sub:        'Our team typically responds within 4 hours.',
+    contact_name:       'Full Name',
+    contact_email:      'Email Address',
+    contact_subject:    'Subject (optional)',
+    contact_message:    'Your Message',
+    contact_send:       'Send Message',
+    contact_success:    'Thank you! Your message has been submitted. We will reply within 4 hours.',
+    contact_info_title: 'Contact Information',
+    contact_addr:       'Bahnhofstrasse 100, 8001 Zurich, Switzerland',
+    contact_mail:       'info@krvr-vereinigung.org',
+    contact_phone:      '+41 44 000 00 00',
+    contact_hours:      'Mon–Fri: 08:00–18:00',
+
+    faq_title: 'Frequently Asked Questions',
+    faq1_q: 'Is the initial assessment really free?',
+    faq1_a: 'Yes, absolutely. We assess your case at no cost and advise you honestly about success prospects before discussing further steps.',
+    faq2_q: 'How long does a typical case take?',
+    faq2_a: 'It depends greatly on the individual case. Simpler cases may conclude in a few weeks; complex international cases can take several months.',
+    faq3_q: 'In which countries can you help?',
+    faq3_a: 'We are active in 18 countries, with a focus on Germany, Austria, Switzerland, and other EU member states.',
+    faq4_q: 'What documents do I need?',
+    faq4_a: 'Ideally: transaction records, email correspondence with the fraudster, bank statements, and all relevant screenshots. The more evidence, the better.',
+    faq5_q: 'Do you work with law enforcement?',
+    faq5_a: 'Yes. We regularly cooperate with law enforcement agencies in several countries and can assist you in filing a criminal complaint.',
+
+    case_title:   'Submit a Case',
+    case_sub:     'Describe your case – confidential, free, and non-binding.',
+    case_step1:   'Personal Details',
+    case_step2:   'Case Details',
+    case_step3:   'Review & Submit',
+    case_name:    'Full Name',
+    case_email:   'Email Address',
+    case_phone:   'Phone (optional)',
+    case_type:    'Incident Type',
+    case_desc:    'Incident Description',
+    case_desc_ph: 'Please describe in as much detail as possible what happened. When, how, and where did you lose your cryptocurrency?',
+    case_loss:    'Estimated Loss (EUR)',
+    case_coins:   'Affected Cryptocurrencies (e.g. BTC, ETH)',
+    case_date:    'Incident Date (approx.)',
+    case_consent: 'I agree that KRVR processes my information confidentially to assess my case. My data will not be shared with third parties without my consent.',
+    case_next:    'Next',
+    case_back:    'Back',
+    case_submit:  'Submit Case',
+    case_success_title: 'Case submitted successfully!',
+    case_success_ref:   'Your case reference:',
+    case_success_text:  'We have registered your case and will contact you by email within 4 hours. Please keep your reference number ready.',
+    case_t_wallet:  'Wallet Theft',
+    case_t_exchange:'Exchange Fraud',
+    case_t_phishing:'Phishing Attack',
+    case_t_invest:  'Investment Fraud',
+    case_t_ransom:  'Ransomware',
+    case_t_block:   'Blockchain Fraud',
+    case_t_other:   'Other',
+    case_review_name:  'Name',
+    case_review_email: 'Email',
+    case_review_type:  'Incident Type',
+    case_review_loss:  'Estimated Loss',
+    case_review_desc:  'Description',
+    case_summary: 'Case Summary',
+
+    imprint_title: 'Imprint',
+    privacy_title: 'Privacy Policy',
+
+    footer_tagline: 'The trusted point of contact for victims of cryptocurrency fraud in Germany, Austria, and Switzerland.',
+    footer_legal: 'Legal',
+    footer_services: 'Services',
+    footer_rights: '© 2024 KRVR – Crypto Victims Recovery Association. All rights reserved.',
+  }
+};
+
+/* ─────────────────────────────────────────────
+   CONTEXT
+───────────────────────────────────────────── */
+const LangContext = createContext({ lang: 'de', t: k => k, setLang: () => {} });
+const useLang = () => useContext(LangContext);
+
+/* ─────────────────────────────────────────────
+   ICONS (inline SVG, no external dep)
+───────────────────────────────────────────── */
+const Icon = ({ name, size = 20, color = 'currentColor' }) => {
+  const paths = {
+    shield:      'M12 2L4 5v6c0 5.5 3.5 10.7 8 12 4.5-1.3 8-6.5 8-12V5l-8-3z',
+    check:       'M20 6L9 17l-5-5',
+    mail:        'M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2zm0 0l8 9 8-9',
+    phone:       'M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.12 1.18 2 2 0 012.11 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.29 6.29l1.68-1.68a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z',
+    clock:       'M12 2a10 10 0 100 20A10 10 0 0012 2zm0 5v5l4 2',
+    lock:        'M19 11H5a2 2 0 00-2 2v7a2 2 0 002 2h14a2 2 0 002-2v-7a2 2 0 00-2-2zm-7-4a4 4 0 018 0v4H5V7a4 4 0 014-4z',
+    globe:       'M12 2a10 10 0 100 20A10 10 0 0012 2zm0 0v20M2 12h20M4.9 4.9C6.8 6.8 9.3 8 12 8s5.2-1.2 7.1-3.1M4.9 19.1C6.8 17.2 9.3 16 12 16s5.2 1.2 7.1 3.1',
+    award:       'M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z',
+    users:       'M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M9 11a4 4 0 100-8 4 4 0 000 8zm8 4v-2a4 4 0 00-3-3.87M23 21v-2a4 4 0 00-3-3.87',
+    search:      'M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z',
+    arrowRight:  'M5 12h14M12 5l7 7-7 7',
+    chevronDown: 'M6 9l6 6 6-6',
+    chevronUp:   'M18 15l-6-6-6 6',
+    menu:        'M3 12h18M3 6h18M3 18h18',
+    x:           'M18 6L6 18M6 6l12 12',
+    alert:       'M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z M12 9v4M12 17h.01',
+    building:    'M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z M9 22V12h6v10',
+    trendUp:     'M23 6l-9.5 9.5-5-5L1 18',
+    star:        'M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z',
+    fileText:    'M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z M14 2v6h6M16 13H8M16 17H8M10 9H8',
+    mapPin:      'M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z M12 10a1 1 0 100-2 1 1 0 000 2z',
+  };
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none"
+      stroke={color} strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+      <path d={paths[name] || ''} />
+    </svg>
+  );
+};
+
+/* ─────────────────────────────────────────────
+   NAVBAR
+───────────────────────────────────────────── */
+function Navbar({ page, setPage, lang, setLang }) {
+  const { t } = useLang();
+  const [mobileOpen, setMobileOpen] = useState(false);
+
+  const navItems = [
+    { id: 'home',     label: t('nav_home') },
+    { id: 'about',    label: t('nav_about') },
+    { id: 'services', label: t('nav_services') },
+    { id: 'contact',  label: t('nav_contact') },
+  ];
+
+  const go = (id) => { setPage(id); setMobileOpen(false); window.scrollTo(0, 0); };
+
+  return (
+    <>
+      <nav style={{ background: '#fff', borderBottom: '1px solid #d1dbe6', position: 'sticky', top: 0, zIndex: 50 }}>
+        <div style={{ maxWidth: 1200, margin: '0 auto', padding: '0 1.5rem', display: 'flex', alignItems: 'center', height: 64 }}>
+          {/* Logo */}
+          <button onClick={() => go('home')} style={{ background: 'none', border: 'none', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '0.75rem', textDecoration: 'none', flexShrink: 0 }}>
+            <span style={{ fontFamily: "'Playfair Display', serif", fontWeight: 700, fontSize: '1.4rem', color: '#102a43', letterSpacing: '-0.02em' }}>KRVR</span>
+            <span style={{ width: 1, height: 28, background: '#d1dbe6' }}></span>
+            <span style={{ fontSize: '0.65rem', color: '#627d98', fontWeight: 500, maxWidth: 160, lineHeight: 1.3 }}>
+              Kryptowährungsopfer-<br/>Rückgewinnungsvereinigung
+            </span>
+          </button>
+
+          {/* Desktop nav */}
+          <div className="desktop-nav" style={{ display: 'flex', alignItems: 'center', gap: '2rem', marginLeft: 'auto' }}>
+            {navItems.map(item => (
+              <button key={item.id} onClick={() => go(item.id)}
+                className={`nav-link ${page === item.id ? 'active' : ''}`}
+                style={{ background: 'none', border: 'none', cursor: 'pointer' }}>
+                {item.label}
+              </button>
+            ))}
+          </div>
+
+          {/* Right side */}
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginLeft: 'auto' }}>
+            <button className={`lang-btn ${lang === 'de' ? 'active' : ''}`}
+              onClick={() => setLang(lang === 'de' ? 'en' : 'de')}
+              title="Sprache wechseln / Switch language">
+              {t('lang_toggle')}
+            </button>
+            <button className="btn-nav" onClick={() => go('submit-case')} style={{ marginLeft: '0.25rem' }}>
+              {t('nav_case')}
+            </button>
+            {/* Hamburger */}
+            <button className="hamburger" onClick={() => setMobileOpen(!mobileOpen)} aria-label="Menu">
+              <span></span><span></span><span></span>
+            </button>
+          </div>
+        </div>
+      </nav>
+
+      {/* Mobile menu */}
+      <div className={`mobile-menu ${mobileOpen ? 'open' : ''}`}>
+        {navItems.map(item => (
+          <button key={item.id} onClick={() => go(item.id)}
+            className="nav-link"
+            style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: '1.1rem' }}>
+            {item.label}
+          </button>
+        ))}
+        <button className="btn-primary" onClick={() => go('submit-case')} style={{ width: '100%', justifyContent: 'center' }}>
+          {t('nav_case')}
+        </button>
+      </div>
+    </>
+  );
+}
+
+/* ─────────────────────────────────────────────
+   FOOTER
+───────────────────────────────────────────── */
+function Footer({ setPage }) {
+  const { t } = useLang();
+  const go = (id) => { setPage(id); window.scrollTo(0, 0); };
+  return (
+    <footer style={{ background: '#0a1929', color: '#fff', padding: '4rem 0 2rem' }}>
+      <div style={{ maxWidth: 1200, margin: '0 auto', padding: '0 1.5rem' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '3rem', marginBottom: '3rem' }}>
+          {/* Brand */}
+          <div>
+            <div style={{ fontFamily: "'Playfair Display', serif", fontWeight: 700, fontSize: '1.5rem', color: '#fff', marginBottom: '1rem' }}>KRVR</div>
+            <p style={{ color: '#9fb3c8', fontSize: '0.875rem', lineHeight: 1.7, margin: 0 }}>{t('footer_tagline')}</p>
+            <div style={{ display: 'flex', gap: '0.5rem', marginTop: '1.25rem' }}>
+              <span className="badge" style={{ background: 'rgba(201,162,39,0.15)', color: '#c9a227' }}>DSGVO</span>
+              <span className="badge" style={{ background: 'rgba(201,162,39,0.15)', color: '#c9a227' }}>ISO 27001</span>
+            </div>
+          </div>
+          {/* Services */}
+          <div>
+            <div style={{ fontWeight: 700, fontSize: '0.8rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: '#9fb3c8', marginBottom: '1rem' }}>{t('footer_services')}</div>
+            {['sv1_title','sv2_title','sv3_title','sv4_title','sv5_title'].map(k => (
+              <div key={k}><button onClick={() => go('services')} className="footer-link" style={{ background: 'none', border: 'none', cursor: 'pointer', textAlign: 'left', padding: '0.25rem 0', display: 'block' }}>{t(k)}</button></div>
+            ))}
+          </div>
+          {/* Legal */}
+          <div>
+            <div style={{ fontWeight: 700, fontSize: '0.8rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: '#9fb3c8', marginBottom: '1rem' }}>{t('footer_legal')}</div>
+            {[['imprint','nav_imprint'],['privacy','nav_privacy']].map(([id, k]) => (
+              <div key={id}><button onClick={() => go(id)} className="footer-link" style={{ background: 'none', border: 'none', cursor: 'pointer', textAlign: 'left', padding: '0.25rem 0', display: 'block' }}>{t(k)}</button></div>
+            ))}
+          </div>
+          {/* Contact */}
+          <div>
+            <div style={{ fontWeight: 700, fontSize: '0.8rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: '#9fb3c8', marginBottom: '1rem' }}>Kontakt</div>
+            {[
+              ['mapPin', t('contact_addr')],
+              ['mail',   t('contact_mail')],
+              ['phone',  t('contact_phone')],
+              ['clock',  t('contact_hours')],
+            ].map(([icon, text]) => (
+              <div key={icon} style={{ display: 'flex', gap: '0.6rem', alignItems: 'flex-start', marginBottom: '0.6rem' }}>
+                <Icon name={icon} size={14} color="#c9a227" />
+                <span style={{ color: '#9fb3c8', fontSize: '0.8rem', lineHeight: 1.5 }}>{text}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+        <div style={{ borderTop: '1px solid #1e3a52', paddingTop: '1.5rem', textAlign: 'center', color: '#627d98', fontSize: '0.8rem' }}>
+          {t('footer_rights')}
+        </div>
+      </div>
+    </footer>
+  );
+}
+
+/* ─────────────────────────────────────────────
+   HOME PAGE
+───────────────────────────────────────────── */
+function HomePage({ setPage }) {
+  const { t } = useLang();
+  const go = (id) => { setPage(id); window.scrollTo(0, 0); };
+
+  const stats = [
+    { value: '1,200+', key: 'stat_cases', icon: 'fileText' },
+    { value: '18',     key: 'stat_countries', icon: 'globe' },
+    { value: '€4.3M+', key: 'stat_recovered', icon: 'trendUp' },
+    { value: '< 4 h',  key: 'stat_response', icon: 'clock' },
+  ];
+
+  const services = [
+    { icon: 'lock',     tk: 'sv1' },
+    { icon: 'building', tk: 'sv2' },
+    { icon: 'alert',    tk: 'sv3' },
+    { icon: 'trendUp',  tk: 'sv4' },
+    { icon: 'shield',   tk: 'sv5' },
+    { icon: 'globe',    tk: 'sv6' },
+  ];
+
+  const trust = ['trust_1','trust_2','trust_3','trust_4'];
+  const trustIcons = ['award','star','lock','check'];
+
+  const testimonials = [
+    { quote: '"Nach dem Verlust von 3 BTC durch einen Phishing-Angriff hat uns die KRVR binnen 6 Wochen zu einem erfolgreichen Strafverfahren und teilweiser Rückgewinnung verholfen."', name: 'M. K., Frankfurt', role: 'Privatanleger' },
+    { quote: '"Das Team war zu jeder Zeit erreichbar, transparent und hat uns durch einen unglaublich stressigen Prozess geleitet. Ich kann KRVR jedem empfehlen, der sich in einer ähnlichen Situation befindet."', name: 'S. H., Wien', role: 'Unternehmerin' },
+  ];
+
+  return (
+    <div>
+      {/* Hero */}
+      <section className="hero-pattern" style={{ position: 'relative', overflow: 'hidden', padding: '5rem 0 6rem' }}>
+        <div className="hero-glow"></div>
+        <div style={{ maxWidth: 1200, margin: '0 auto', padding: '0 1.5rem', position: 'relative', zIndex: 1 }}>
+          <div style={{ maxWidth: 700 }}>
+            <div className="section-subtitle" style={{ color: '#c9a227' }}>KRVR — Vertrauenswürdig. Kompetent. Diskret.</div>
+            <h1 style={{ fontFamily: "'Playfair Display', serif", fontWeight: 700, fontSize: 'clamp(2rem, 5vw, 3.5rem)', color: '#fff', lineHeight: 1.18, marginBottom: '1.5rem', marginTop: 0 }}>
+              {t('hero_title')}
+            </h1>
+            <p style={{ color: 'rgba(255,255,255,0.82)', fontSize: '1.1rem', lineHeight: 1.75, marginBottom: '2.5rem', maxWidth: 580 }}>
+              {t('hero_sub')}
+            </p>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem' }}>
+              <button className="btn-primary" onClick={() => go('submit-case')}>{t('hero_cta')}</button>
+              <button className="btn-outline" onClick={() => go('services')}>{t('hero_more')}</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Stats bar */}
+      <section style={{ background: '#fff', borderBottom: '1px solid #d1dbe6', padding: '2.5rem 0' }}>
+        <div style={{ maxWidth: 1200, margin: '0 auto', padding: '0 1.5rem' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '2rem' }}>
+            {stats.map(s => (
+              <div key={s.key} className="stat-card" style={{ paddingTop: '1rem' }}>
+                <div style={{ fontFamily: "'Playfair Display', serif", fontWeight: 700, fontSize: '2rem', color: '#102a43', marginBottom: '0.25rem' }}>{s.value}</div>
+                <div style={{ fontSize: '0.8rem', fontWeight: 600, letterSpacing: '0.07em', textTransform: 'uppercase', color: '#627d98' }}>{t(s.key)}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Services overview */}
+      <section style={{ padding: '5rem 0', background: '#f8f9fb' }}>
+        <div style={{ maxWidth: 1200, margin: '0 auto', padding: '0 1.5rem' }}>
+          <div style={{ textAlign: 'center', marginBottom: '3rem' }}>
+            <div className="section-subtitle">{t('services_sub')}</div>
+            <div className="gold-bar" style={{ margin: '0 auto 1rem' }}></div>
+            <h2 style={{ fontFamily: "'Playfair Display', serif", fontWeight: 700, fontSize: 'clamp(1.6rem, 3vw, 2.2rem)', color: '#102a43', margin: 0 }}>{t('services_title')}</h2>
+          </div>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '1.5rem' }}>
+            {services.map(s => (
+              <div key={s.tk} className="service-card" style={{ background: '#fff', border: '1px solid #d1dbe6', borderRadius: 6, padding: '1.75rem', cursor: 'pointer' }} onClick={() => go('services')}>
+                <div style={{ width: 44, height: 44, background: 'rgba(16,42,67,0.06)', borderRadius: 6, display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '1rem' }}>
+                  <Icon name={s.icon} size={22} color="#102a43" />
+                </div>
+                <h3 style={{ fontFamily: "'Playfair Display', serif", fontWeight: 700, fontSize: '1.05rem', color: '#102a43', marginTop: 0, marginBottom: '0.5rem' }}>{t(s.tk + '_title')}</h3>
+                <p style={{ color: '#486581', fontSize: '0.875rem', lineHeight: 1.65, margin: 0 }}>{t(s.tk + '_text')}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Trust section */}
+      <section style={{ padding: '5rem 0', background: '#fff' }}>
+        <div style={{ maxWidth: 1200, margin: '0 auto', padding: '0 1.5rem' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '4rem', alignItems: 'center' }}>
+            <div>
+              <div className="section-subtitle">{t('trust_title')}</div>
+              <div className="gold-bar"></div>
+              <h2 style={{ fontFamily: "'Playfair Display', serif", fontWeight: 700, fontSize: 'clamp(1.6rem, 3vw, 2.2rem)', color: '#102a43', margin: '0 0 2rem' }}>{t('trust_title')}</h2>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '1.75rem' }}>
+                {trust.map((k, i) => (
+                  <div key={k} className="trust-item">
+                    <div className="trust-icon"><Icon name={trustIcons[i]} size={20} color="#c9a227" /></div>
+                    <div>
+                      <div style={{ fontWeight: 700, fontSize: '0.95rem', color: '#102a43', marginBottom: '0.3rem' }}>{t(k + '_title')}</div>
+                      <div style={{ fontSize: '0.875rem', color: '#486581', lineHeight: 1.65 }}>{t(k + '_text')}</div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+            <div>
+              {testimonials.map((tm, i) => (
+                <div key={i} className="testimonial-card" style={{ marginBottom: i < testimonials.length - 1 ? '1.5rem' : 0 }}>
+                  <p style={{ fontStyle: 'italic', color: '#334e68', fontSize: '0.9rem', lineHeight: 1.7, margin: '0 0 1rem' }}>{tm.quote}</p>
+                  <div style={{ fontWeight: 700, fontSize: '0.85rem', color: '#102a43' }}>{tm.name}</div>
+                  <div style={{ fontSize: '0.8rem', color: '#627d98' }}>{tm.role}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* CTA Band */}
+      <section style={{ background: '#102a43', padding: '4rem 0' }}>
+        <div style={{ maxWidth: 1200, margin: '0 auto', padding: '0 1.5rem', textAlign: 'center' }}>
+          <div className="section-subtitle">{t('cta_title')}</div>
+          <h2 style={{ fontFamily: "'Playfair Display', serif", fontWeight: 700, fontSize: 'clamp(1.5rem, 3vw, 2.2rem)', color: '#fff', margin: '0.5rem 0 1rem' }}>{t('cta_title')}</h2>
+          <p style={{ color: 'rgba(255,255,255,0.75)', fontSize: '1rem', marginBottom: '2rem', maxWidth: 500, margin: '0 auto 2rem' }}>{t('cta_sub')}</p>
+          <button className="btn-primary" onClick={() => go('submit-case')}>{t('cta_btn')}</button>
+        </div>
+      </section>
+    </div>
+  );
+}
+
+/* ─────────────────────────────────────────────
+   ABOUT PAGE
+───────────────────────────────────────────── */
+function AboutPage() {
+  const { t } = useLang();
+  const values = ['v1','v2','v3','v4'];
+  const valIcons = ['globe','shield','award','lock'];
+  const expertise = ['e1','e2','e3','e4','e5','e6'];
+  return (
+    <div>
+      {/* Header */}
+      <section style={{ background: '#102a43', padding: '4rem 0' }}>
+        <div style={{ maxWidth: 1200, margin: '0 auto', padding: '0 1.5rem' }}>
+          <div className="section-subtitle">{t('about_title')}</div>
+          <h1 style={{ fontFamily: "'Playfair Display', serif", fontWeight: 700, fontSize: 'clamp(2rem, 4vw, 3rem)', color: '#fff', margin: '0.5rem 0 0' }}>{t('about_title')}</h1>
+        </div>
+      </section>
+
+      <section style={{ padding: '5rem 0', background: '#fff' }}>
+        <div style={{ maxWidth: 1200, margin: '0 auto', padding: '0 1.5rem' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '4rem', marginBottom: '4rem' }}>
+            <div>
+              <div className="gold-bar"></div>
+              <h2 style={{ fontFamily: "'Playfair Display', serif", fontWeight: 700, fontSize: '1.75rem', color: '#102a43', marginTop: 0 }}>{t('about_mission')}</h2>
+              <p style={{ color: '#486581', fontSize: '0.95rem', lineHeight: 1.8 }}>{t('about_mission_text')}</p>
+            </div>
+            <div>
+              <div className="gold-bar"></div>
+              <h2 style={{ fontFamily: "'Playfair Display', serif", fontWeight: 700, fontSize: '1.75rem', color: '#102a43', marginTop: 0 }}>{t('about_vision')}</h2>
+              <p style={{ color: '#486581', fontSize: '0.95rem', lineHeight: 1.8 }}>{t('about_vision_text')}</p>
+            </div>
+          </div>
+
+          {/* Values */}
+          <div style={{ marginBottom: '4rem' }}>
+            <h2 style={{ fontFamily: "'Playfair Display', serif", fontWeight: 700, fontSize: '1.75rem', color: '#102a43', marginBottom: '2rem' }}>{t('about_values')}</h2>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1.5rem' }}>
+              {values.map((v, i) => (
+                <div key={v} style={{ background: '#f8f9fb', border: '1px solid #d1dbe6', borderTop: '3px solid #c9a227', borderRadius: 6, padding: '1.5rem' }}>
+                  <Icon name={valIcons[i]} size={24} color="#102a43" />
+                  <h3 style={{ fontFamily: "'Playfair Display', serif", fontWeight: 700, fontSize: '1.1rem', color: '#102a43', margin: '0.75rem 0 0.5rem' }}>{t('about_' + v)}</h3>
+                  <p style={{ color: '#486581', fontSize: '0.875rem', margin: 0, lineHeight: 1.6 }}>{t('about_' + v + 't')}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Expertise */}
+          <div>
+            <h2 style={{ fontFamily: "'Playfair Display', serif", fontWeight: 700, fontSize: '1.75rem', color: '#102a43', marginBottom: '1.5rem' }}>{t('about_expertise')}</h2>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '0.75rem' }}>
+              {expertise.map(e => (
+                <div key={e} style={{ display: 'flex', alignItems: 'flex-start', gap: '0.75rem', padding: '1rem', background: '#fff', border: '1px solid #d1dbe6', borderRadius: 6 }}>
+                  <Icon name="check" size={18} color="#c9a227" />
+                  <span style={{ fontSize: '0.9rem', color: '#334e68', fontWeight: 500 }}>{t('about_' + e)}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}
+
+/* ─────────────────────────────────────────────
+   SERVICES PAGE
+───────────────────────────────────────────── */
+function ServicesPage({ setPage }) {
+  const { t } = useLang();
+  const go = (id) => { setPage(id); window.scrollTo(0, 0); };
+  const services = [
+    { icon: 'lock',     tk: 'sv1', badge: 'wallet_theft' },
+    { icon: 'building', tk: 'sv2', badge: 'exchange_scam' },
+    { icon: 'alert',    tk: 'sv3', badge: 'phishing' },
+    { icon: 'trendUp',  tk: 'sv4', badge: 'investment_scam' },
+    { icon: 'shield',   tk: 'sv5', badge: 'ransomware' },
+    { icon: 'globe',    tk: 'sv6', badge: 'blockchain_fraud' },
+    { icon: 'users',    tk: 'sv7', badge: 'advisory' },
+  ];
+  return (
+    <div>
+      <section style={{ background: '#102a43', padding: '4rem 0' }}>
+        <div style={{ maxWidth: 1200, margin: '0 auto', padding: '0 1.5rem' }}>
+          <div className="section-subtitle">{t('svp_sub')}</div>
+          <h1 style={{ fontFamily: "'Playfair Display', serif", fontWeight: 700, fontSize: 'clamp(2rem, 4vw, 3rem)', color: '#fff', margin: '0.5rem 0 0' }}>{t('svp_title')}</h1>
+        </div>
+      </section>
+      <section style={{ padding: '5rem 0', background: '#f8f9fb' }}>
+        <div style={{ maxWidth: 1200, margin: '0 auto', padding: '0 1.5rem' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '1.5rem' }}>
+            {services.map(s => (
+              <div key={s.tk} className="service-card" style={{ background: '#fff', border: '1px solid #d1dbe6', borderRadius: 6, padding: '2rem' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '1rem' }}>
+                  <div style={{ width: 48, height: 48, background: 'rgba(16,42,67,0.06)', borderRadius: 6, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                    <Icon name={s.icon} size={24} color="#102a43" />
+                  </div>
+                  <h3 style={{ fontFamily: "'Playfair Display', serif", fontWeight: 700, fontSize: '1.1rem', color: '#102a43', margin: 0 }}>{t(s.tk + '_title')}</h3>
+                </div>
+                <p style={{ color: '#486581', fontSize: '0.875rem', lineHeight: 1.7, margin: '0 0 1.25rem' }}>{t(s.tk + '_text')}</p>
+                <button className="btn-primary" onClick={() => go('submit-case')} style={{ fontSize: '0.8rem', padding: '0.5rem 1rem' }}>
+                  {t('nav_case')} →
+                </button>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}
+
+/* ─────────────────────────────────────────────
+   CONTACT PAGE
+───────────────────────────────────────────── */
+function ContactPage() {
+  const { t } = useLang();
+  const [form, setForm] = useState({ name: '', email: '', subject: '', message: '' });
+  const [status, setStatus] = useState('idle');
+  const [openFaq, setOpenFaq] = useState(null);
+
+  const faqs = ['faq1','faq2','faq3','faq4','faq5'];
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    if (!form.name || !form.email || !form.message) return;
+    setStatus('loading');
+    setTimeout(() => setStatus('success'), 1200);
+  };
+
+  return (
+    <div>
+      <section style={{ background: '#102a43', padding: '4rem 0' }}>
+        <div style={{ maxWidth: 1200, margin: '0 auto', padding: '0 1.5rem' }}>
+          <div className="section-subtitle">{t('contact_sub')}</div>
+          <h1 style={{ fontFamily: "'Playfair Display', serif", fontWeight: 700, fontSize: 'clamp(2rem, 4vw, 3rem)', color: '#fff', margin: '0.5rem 0 0' }}>{t('contact_title')}</h1>
+        </div>
+      </section>
+
+      <section style={{ padding: '5rem 0', background: '#f8f9fb' }}>
+        <div style={{ maxWidth: 1200, margin: '0 auto', padding: '0 1.5rem' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: '3fr 2fr', gap: '3rem' }}>
+            {/* Form */}
+            <div style={{ background: '#fff', border: '1px solid #d1dbe6', borderRadius: 6, padding: '2.5rem' }}>
+              {status === 'success' ? (
+                <div className="success-box">
+                  <Icon name="check" size={36} color="#2d7a58" />
+                  <h3 style={{ fontFamily: "'Playfair Display', serif", color: '#1a4a35', margin: '1rem 0 0.5rem' }}>Erfolgreich gesendet</h3>
+                  <p style={{ color: '#2d5a45', fontSize: '0.9rem' }}>{t('contact_success')}</p>
+                </div>
+              ) : (
+                <form onSubmit={handleSubmit}>
+                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
+                    <div className="form-group">
+                      <label>{t('contact_name')} *</label>
+                      <input value={form.name} onChange={e => setForm({...form, name: e.target.value})} required />
+                    </div>
+                    <div className="form-group">
+                      <label>{t('contact_email')} *</label>
+                      <input type="email" value={form.email} onChange={e => setForm({...form, email: e.target.value})} required />
+                    </div>
+                  </div>
+                  <div className="form-group">
+                    <label>{t('contact_subject')}</label>
+                    <input value={form.subject} onChange={e => setForm({...form, subject: e.target.value})} />
+                  </div>
+                  <div className="form-group">
+                    <label>{t('contact_message')} *</label>
+                    <textarea rows={6} value={form.message} onChange={e => setForm({...form, message: e.target.value})} required style={{ resize: 'vertical' }} />
+                  </div>
+                  <button type="submit" className="btn-primary" disabled={status === 'loading'} style={{ width: '100%', justifyContent: 'center', padding: '0.8rem' }}>
+                    {status === 'loading' ? '...' : t('contact_send')}
+                  </button>
+                </form>
+              )}
+            </div>
+
+            {/* Info + FAQ */}
+            <div>
+              <div style={{ background: '#fff', border: '1px solid #d1dbe6', borderRadius: 6, padding: '2rem', marginBottom: '1.5rem' }}>
+                <h3 style={{ fontFamily: "'Playfair Display', serif", fontWeight: 700, fontSize: '1.1rem', color: '#102a43', marginTop: 0 }}>{t('contact_info_title')}</h3>
+                {[
+                  ['mapPin', t('contact_addr')],
+                  ['mail',   t('contact_mail')],
+                  ['phone',  t('contact_phone')],
+                  ['clock',  t('contact_hours')],
+                ].map(([icon, text]) => (
+                  <div key={icon} style={{ display: 'flex', gap: '0.75rem', alignItems: 'flex-start', marginBottom: '0.9rem' }}>
+                    <Icon name={icon} size={16} color="#c9a227" />
+                    <span style={{ fontSize: '0.875rem', color: '#486581', lineHeight: 1.5 }}>{text}</span>
+                  </div>
+                ))}
+              </div>
+
+              {/* FAQ */}
+              <div style={{ background: '#fff', border: '1px solid #d1dbe6', borderRadius: 6, padding: '2rem' }}>
+                <h3 style={{ fontFamily: "'Playfair Display', serif", fontWeight: 700, fontSize: '1.1rem', color: '#102a43', marginTop: 0, marginBottom: '0.5rem' }}>{t('faq_title')}</h3>
+                {faqs.map(fk => (
+                  <div key={fk} className="accordion-item">
+                    <button className="accordion-btn" onClick={() => setOpenFaq(openFaq === fk ? null : fk)}>
+                      <span>{t(fk + '_q')}</span>
+                      <Icon name={openFaq === fk ? 'chevronUp' : 'chevronDown'} size={16} />
+                    </button>
+                    <div className={`accordion-content ${openFaq === fk ? 'open' : ''}`}>{t(fk + '_a')}</div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}
+
+/* ─────────────────────────────────────────────
+   SUBMIT CASE PAGE (multi-step)
+───────────────────────────────────────────── */
+function SubmitCasePage() {
+  const { t } = useLang();
+  const [step, setStep] = useState(1);
+  const [submitted, setSubmitted] = useState(false);
+  const [caseRef, setCaseRef] = useState('');
+  const [data, setData] = useState({
+    name: '', email: '', phone: '',
+    caseType: '', description: '', estimatedLossEur: '', cryptoCurrencies: '', incidentDate: '',
+    consent: false,
+  });
+
+  const genRef = () => {
+    const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    let r = 'KRVR-2024-';
+    for (let i = 0; i < 6; i++) r += chars[Math.floor(Math.random() * chars.length)];
+    return r;
+  };
+
+  const caseTypes = [
+    ['wallet_theft', t('case_t_wallet')],
+    ['exchange_scam', t('case_t_exchange')],
+    ['phishing', t('case_t_phishing')],
+    ['investment_scam', t('case_t_invest')],
+    ['ransomware', t('case_t_ransom')],
+    ['blockchain_fraud', t('case_t_block')],
+    ['other', t('case_t_other')],
+  ];
+
+  const step1Valid = data.name.length >= 2 && data.email.includes('@');
+  const step2Valid = data.caseType && data.description.length >= 20 && data.estimatedLossEur && data.consent;
+
+  const handleSubmit = () => {
+    const ref = genRef();
+    setCaseRef(ref);
+    setSubmitted(true);
+    window.scrollTo(0, 0);
+  };
+
+  if (submitted) {
+    return (
+      <div>
+        <section style={{ background: '#102a43', padding: '4rem 0' }}>
+          <div style={{ maxWidth: 1200, margin: '0 auto', padding: '0 1.5rem' }}>
+            <h1 style={{ fontFamily: "'Playfair Display', serif", fontWeight: 700, fontSize: 'clamp(2rem, 4vw, 3rem)', color: '#fff', margin: 0 }}>{t('case_title')}</h1>
+          </div>
+        </section>
+        <section style={{ padding: '5rem 0', background: '#f8f9fb' }}>
+          <div style={{ maxWidth: 680, margin: '0 auto', padding: '0 1.5rem' }}>
+            <div className="success-box">
+              <div style={{ width: 64, height: 64, background: 'rgba(45,122,88,0.1)', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 1.5rem' }}>
+                <Icon name="check" size={32} color="#2d7a58" />
+              </div>
+              <h2 style={{ fontFamily: "'Playfair Display', serif", fontWeight: 700, fontSize: '1.75rem', color: '#1a4a35', marginBottom: '0.75rem' }}>{t('case_success_title')}</h2>
+              <div style={{ background: '#d4ece0', borderRadius: 6, padding: '0.75rem 1.25rem', display: 'inline-block', margin: '0 auto 1.25rem', fontFamily: "'Playfair Display', serif", fontWeight: 700, fontSize: '1.2rem', color: '#1a4a35' }}>
+                {t('case_success_ref')} {caseRef}
+              </div>
+              <p style={{ color: '#2d5a45', fontSize: '0.9rem', maxWidth: 420, margin: '0 auto' }}>{t('case_success_text')}</p>
+            </div>
+          </div>
+        </section>
+      </div>
+    );
+  }
+
+  return (
+    <div>
+      <section style={{ background: '#102a43', padding: '4rem 0' }}>
+        <div style={{ maxWidth: 1200, margin: '0 auto', padding: '0 1.5rem' }}>
+          <div className="section-subtitle">{t('case_sub')}</div>
+          <h1 style={{ fontFamily: "'Playfair Display', serif", fontWeight: 700, fontSize: 'clamp(2rem, 4vw, 3rem)', color: '#fff', margin: '0.5rem 0 0' }}>{t('case_title')}</h1>
+        </div>
+      </section>
+
+      <section style={{ padding: '3rem 0 5rem', background: '#f8f9fb' }}>
+        <div style={{ maxWidth: 720, margin: '0 auto', padding: '0 1.5rem' }}>
+          {/* Steps */}
+          <div className="step-indicator">
+            {[1,2,3].map(n => (
+              <div key={n} className={`step ${step === n ? 'active' : step > n ? 'done' : ''}`}>
+                <div className="step-dot">{step > n ? '✓' : n}</div>
+                <div className="step-label">{t(['','case_step1','case_step2','case_step3'][n])}</div>
+              </div>
+            ))}
+          </div>
+
+          <div style={{ background: '#fff', border: '1px solid #d1dbe6', borderRadius: 6, padding: '2.5rem' }}>
+            {step === 1 && (
+              <div>
+                <h2 style={{ fontFamily: "'Playfair Display', serif", fontWeight: 700, fontSize: '1.4rem', color: '#102a43', marginTop: 0, marginBottom: '2rem' }}>{t('case_step1')}</h2>
+                <div className="form-group">
+                  <label>{t('case_name')} *</label>
+                  <input value={data.name} onChange={e => setData({...data, name: e.target.value})} />
+                </div>
+                <div className="form-group">
+                  <label>{t('case_email')} *</label>
+                  <input type="email" value={data.email} onChange={e => setData({...data, email: e.target.value})} />
+                </div>
+                <div className="form-group">
+                  <label>{t('case_phone')}</label>
+                  <input value={data.phone} onChange={e => setData({...data, phone: e.target.value})} />
+                </div>
+                <button className="btn-primary" disabled={!step1Valid} onClick={() => setStep(2)} style={{ width: '100%', justifyContent: 'center', padding: '0.8rem', opacity: step1Valid ? 1 : 0.5 }}>
+                  {t('case_next')} →
+                </button>
+              </div>
+            )}
+
+            {step === 2 && (
+              <div>
+                <h2 style={{ fontFamily: "'Playfair Display', serif", fontWeight: 700, fontSize: '1.4rem', color: '#102a43', marginTop: 0, marginBottom: '2rem' }}>{t('case_step2')}</h2>
+                <div className="form-group">
+                  <label>{t('case_type')} *</label>
+                  <select value={data.caseType} onChange={e => setData({...data, caseType: e.target.value})}>
+                    <option value=""></option>
+                    {caseTypes.map(([val, label]) => (
+                      <option key={val} value={val}>{label}</option>
+                    ))}
+                  </select>
+                </div>
+                <div className="form-group">
+                  <label>{t('case_desc')} *</label>
+                  <textarea rows={5} placeholder={t('case_desc_ph')} value={data.description} onChange={e => setData({...data, description: e.target.value})} style={{ resize: 'vertical' }} />
+                </div>
+                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
+                  <div className="form-group">
+                    <label>{t('case_loss')} *</label>
+                    <input type="number" min="0" value={data.estimatedLossEur} onChange={e => setData({...data, estimatedLossEur: e.target.value})} />
+                  </div>
+                  <div className="form-group">
+                    <label>{t('case_coins')}</label>
+                    <input value={data.cryptoCurrencies} onChange={e => setData({...data, cryptoCurrencies: e.target.value})} placeholder="BTC, ETH..." />
+                  </div>
+                </div>
+                <div className="form-group">
+                  <label>{t('case_date')}</label>
+                  <input type="date" value={data.incidentDate} onChange={e => setData({...data, incidentDate: e.target.value})} />
+                </div>
+                <div className="form-group">
+                  <div className="checkbox-wrap">
+                    <input type="checkbox" id="consent" checked={data.consent} onChange={e => setData({...data, consent: e.target.checked})} />
+                    <label htmlFor="consent" className="checkbox-label">{t('case_consent')}</label>
+                  </div>
+                </div>
+                <div style={{ display: 'flex', gap: '1rem' }}>
+                  <button onClick={() => setStep(1)} style={{ background: 'none', border: '1px solid #d1dbe6', borderRadius: 4, padding: '0.8rem 1.5rem', cursor: 'pointer', color: '#486581', fontFamily: 'Inter, sans-serif', fontWeight: 500 }}>{t('case_back')}</button>
+                  <button className="btn-primary" disabled={!step2Valid} onClick={() => setStep(3)} style={{ flex: 1, justifyContent: 'center', padding: '0.8rem', opacity: step2Valid ? 1 : 0.5 }}>
+                    {t('case_next')} →
+                  </button>
+                </div>
+              </div>
+            )}
+
+            {step === 3 && (
+              <div>
+                <h2 style={{ fontFamily: "'Playfair Display', serif", fontWeight: 700, fontSize: '1.4rem', color: '#102a43', marginTop: 0, marginBottom: '1.5rem' }}>{t('case_summary')}</h2>
+                <div style={{ background: '#f8f9fb', border: '1px solid #d1dbe6', borderRadius: 6, padding: '1.5rem', marginBottom: '2rem' }}>
+                  {[
+                    [t('case_review_name'),  data.name],
+                    [t('case_review_email'), data.email],
+                    [t('case_review_type'),  caseTypes.find(c => c[0] === data.caseType)?.[1] || ''],
+                    [t('case_review_loss'),  data.estimatedLossEur ? `€ ${Number(data.estimatedLossEur).toLocaleString()}` : ''],
+                  ].map(([label, value]) => value ? (
+                    <div key={label} style={{ display: 'flex', gap: '1rem', marginBottom: '0.75rem', fontSize: '0.9rem' }}>
+                      <span style={{ fontWeight: 700, color: '#334e68', minWidth: 150 }}>{label}</span>
+                      <span style={{ color: '#486581' }}>{value}</span>
+                    </div>
+                  ) : null)}
+                  <div style={{ marginTop: '0.75rem', paddingTop: '0.75rem', borderTop: '1px solid #d1dbe6', fontSize: '0.9rem' }}>
+                    <div style={{ fontWeight: 700, color: '#334e68', marginBottom: '0.4rem' }}>{t('case_review_desc')}</div>
+                    <div style={{ color: '#486581', lineHeight: 1.6 }}>{data.description}</div>
+                  </div>
+                </div>
+                <div style={{ display: 'flex', gap: '1rem' }}>
+                  <button onClick={() => setStep(2)} style={{ background: 'none', border: '1px solid #d1dbe6', borderRadius: 4, padding: '0.8rem 1.5rem', cursor: 'pointer', color: '#486581', fontFamily: 'Inter, sans-serif', fontWeight: 500 }}>{t('case_back')}</button>
+                  <button className="btn-primary" onClick={handleSubmit} style={{ flex: 1, justifyContent: 'center', padding: '0.8rem' }}>
+                    {t('case_submit')}
+                  </button>
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}
+
+/* ─────────────────────────────────────────────
+   LEGAL PAGES
+───────────────────────────────────────────── */
+function ImprintPage() {
+  const { t } = useLang();
+  return (
+    <div>
+      <section style={{ background: '#102a43', padding: '4rem 0' }}>
+        <div style={{ maxWidth: 1200, margin: '0 auto', padding: '0 1.5rem' }}>
+          <h1 style={{ fontFamily: "'Playfair Display', serif", fontWeight: 700, fontSize: '2.5rem', color: '#fff', margin: 0 }}>{t('imprint_title')}</h1>
+        </div>
+      </section>
+      <section style={{ padding: '5rem 0', background: '#fff' }}>
+        <div style={{ maxWidth: 800, margin: '0 auto', padding: '0 1.5rem', lineHeight: 1.8, color: '#486581', fontSize: '0.95rem' }}>
+          <h2 style={{ fontFamily: "'Playfair Display', serif", color: '#102a43' }}>Angaben gemäß § 5 TMG</h2>
+          <p><strong style={{ color: '#243b53' }}>KRVR – Kryptowährungsopfer-Rückgewinnungsvereinigung</strong><br/>
+          Bahnhofstrasse 100<br/>8001 Zürich<br/>Schweiz</p>
+          <h2 style={{ fontFamily: "'Playfair Display', serif", color: '#102a43' }}>Kontakt</h2>
+          <p>Telefon: +41 44 000 00 00<br/>E-Mail: info@krvr-vereinigung.org</p>
+          <h2 style={{ fontFamily: "'Playfair Display', serif", color: '#102a43' }}>Vereinsregister</h2>
+          <p>Eingetragener Verein nach Schweizer Recht. Vertreten durch den Vorstand.<br/>Vereinsregisternummer: [Registernummer]</p>
+          <h2 style={{ fontFamily: "'Playfair Display', serif", color: '#102a43' }}>Haftungsausschluss</h2>
+          <p>Trotz sorgfältiger inhaltlicher Kontrolle übernehmen wir keine Haftung für die Inhalte externer Links. Für den Inhalt der verlinkten Seiten sind ausschließlich deren Betreiber verantwortlich.</p>
+        </div>
+      </section>
+    </div>
+  );
+}
+
+function PrivacyPage() {
+  const { t } = useLang();
+  return (
+    <div>
+      <section style={{ background: '#102a43', padding: '4rem 0' }}>
+        <div style={{ maxWidth: 1200, margin: '0 auto', padding: '0 1.5rem' }}>
+          <h1 style={{ fontFamily: "'Playfair Display', serif", fontWeight: 700, fontSize: '2.5rem', color: '#fff', margin: 0 }}>{t('privacy_title')}</h1>
+        </div>
+      </section>
+      <section style={{ padding: '5rem 0', background: '#fff' }}>
+        <div style={{ maxWidth: 800, margin: '0 auto', padding: '0 1.5rem', lineHeight: 1.8, color: '#486581', fontSize: '0.95rem' }}>
+          <h2 style={{ fontFamily: "'Playfair Display', serif", color: '#102a43' }}>1. Datenschutz auf einen Blick</h2>
+          <p>Wir nehmen den Schutz Ihrer persönlichen Daten sehr ernst. Wir behandeln Ihre personenbezogenen Daten vertraulich und entsprechend der gesetzlichen Datenschutzvorschriften sowie dieser Datenschutzerklärung.</p>
+          <h2 style={{ fontFamily: "'Playfair Display', serif", color: '#102a43' }}>2. Verantwortliche Stelle</h2>
+          <p>Verantwortlich für die Datenverarbeitung auf dieser Website ist:<br/><strong style={{ color: '#243b53' }}>KRVR – Kryptowährungsopfer-Rückgewinnungsvereinigung</strong><br/>Bahnhofstrasse 100, 8001 Zürich, Schweiz<br/>E-Mail: datenschutz@krvr-vereinigung.org</p>
+          <h2 style={{ fontFamily: "'Playfair Display', serif", color: '#102a43' }}>3. Erhebung und Speicherung personenbezogener Daten</h2>
+          <p>Wir erheben und verarbeiten personenbezogene Daten nur, soweit dies für die Erfüllung unserer Dienstleistungen erforderlich ist. Dies umfasst Daten, die Sie uns im Rahmen der Kontaktaufnahme oder Falleinreichung freiwillig mitteilen.</p>
+          <h2 style={{ fontFamily: "'Playfair Display', serif", color: '#102a43' }}>4. Ihre Rechte</h2>
+          <p>Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung und Datenübertragbarkeit. Zur Ausübung Ihrer Rechte wenden Sie sich an: datenschutz@krvr-vereinigung.org</p>
+          <h2 style={{ fontFamily: "'Playfair Display', serif", color: '#102a43' }}>5. Cookies</h2>
+          <p>Diese Website verwendet keine Tracking-Cookies oder Analyse-Tools von Drittanbietern. Es werden ausschließlich technisch notwendige Daten verarbeitet.</p>
+        </div>
+      </section>
+    </div>
+  );
+}
+
+/* ─────────────────────────────────────────────
+   APP ROOT
+───────────────────────────────────────────── */
+function App() {
+  const [lang, setLang] = useState('de');
+  const [page, setPage] = useState('home');
+
+  const t = useCallback((key) => T[lang][key] || T['de'][key] || key, [lang]);
+
+  useEffect(() => {
+    document.documentElement.lang = lang;
+  }, [lang]);
+
+  const pages = {
+    home:         <HomePage setPage={setPage} />,
+    about:        <AboutPage />,
+    services:     <ServicesPage setPage={setPage} />,
+    contact:      <ContactPage />,
+    'submit-case':<SubmitCasePage />,
+    imprint:      <ImprintPage />,
+    privacy:      <PrivacyPage />,
+  };
+
+  return (
+    <LangContext.Provider value={{ lang, t, setLang }}>
+      <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
+        <Navbar page={page} setPage={setPage} lang={lang} setLang={setLang} />
+        <main style={{ flex: 1 }}>
+          {pages[page] || pages['home']}
+        </main>
+        <Footer setPage={setPage} />
+      </div>
+    </LangContext.Provider>
+  );
+}
+
+const root = ReactDOM.createRoot(document.getElementById('root'));
+root.render(<App />);
+</script>
+</body>
+</html>

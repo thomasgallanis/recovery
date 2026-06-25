@@ -1,1386 +1,1231 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="de" data-theme="dark">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>KRVR – Kryptowährungsopfer-Rückgewinnungsvereinigung</title>
-  <meta name="description" content="Die KRVR unterstützt Opfer von Kryptowährungs-Betrug, Wallet-Diebstahl, Phishing und Ransomware mit rechtlicher und technischer Expertise." />
-  <meta property="og:title" content="KRVR – Krypto Recovery Association" />
-  <meta property="og:description" content="Ihre vertrauenswürdige Instanz für Krypto-Rückgewinnung in Deutschland, Österreich und der Schweiz." />
-  <meta property="og:type" content="website" />
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>KRVR – Kryptowährungsopfer-Rückgewinnungsvereinigung</title>
+<meta name="description" content="Die KRVR unterstützt Opfer von Kryptowährungs-Betrug, Wallet-Diebstahl, Phishing und Ransomware mit rechtlicher und technischer Expertise."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+/* ════════════════════════════════════
+   COLOR TOKENS — dark / light
+════════════════════════════════════ */
+:root,[data-theme="dark"]{
+  --bg:         #222831;
+  --surface:    #393E46;
+  --surface2:   #2d323a;
+  --accent:     #D65A31;
+  --accent-dark:#b84924;
+  --text:       #EEEEEE;
+  --text-muted: rgba(238,238,238,.6);
+  --text-dim:   rgba(238,238,238,.38);
+  --border:     rgba(238,238,238,.12);
+  --border-mid: rgba(238,238,238,.2);
+  --hero-bg:    #1c2029;
+  --navbar-bg:  #1c2029;
+  --input-bg:   #2d323a;
+  --input-text: #EEEEEE;
+  --card-shadow:0 4px 24px rgba(0,0,0,.35);
+  --success-bg: #1d2e26;
+  --success-border:#2d5a3e;
+  --success-text:#6fcf97;
+}
+[data-theme="light"]{
+  --bg:         #EEEEEE;
+  --surface:    #ffffff;
+  --surface2:   #f4f4f4;
+  --accent:     #D65A31;
+  --accent-dark:#b84924;
+  --text:       #222831;
+  --text-muted: rgba(34,40,49,.62);
+  --text-dim:   rgba(34,40,49,.38);
+  --border:     rgba(34,40,49,.13);
+  --border-mid: rgba(34,40,49,.22);
+  --hero-bg:    #222831;
+  --navbar-bg:  #ffffff;
+  --input-bg:   #ffffff;
+  --input-text: #222831;
+  --card-shadow:0 4px 24px rgba(34,40,49,.1);
+  --success-bg: #e8f7ee;
+  --success-border:#a3d9b5;
+  --success-text:#1a6636;
+}
 
-  <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+/* ════════════════════════════════════
+   RESET & BASE
+════════════════════════════════════ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Inter',system-ui,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.6;
+  transition:background .25s,color .25s;
+}
+h1,h2,h3,h4{font-family:'Playfair Display',Georgia,serif;line-height:1.18}
+a{color:inherit;text-decoration:none}
+button{font-family:'Inter',sans-serif;cursor:pointer}
 
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            serif: ['Playfair Display', 'Georgia', 'serif'],
-            sans: ['Inter', 'system-ui', 'sans-serif'],
-          },
-          colors: {
-            navy: {
-              50:  '#f0f4f8',
-              100: '#d9e2ec',
-              200: '#bcccdc',
-              300: '#9fb3c8',
-              400: '#829ab1',
-              500: '#627d98',
-              600: '#486581',
-              700: '#334e68',
-              800: '#243b53',
-              900: '#102a43',
-              950: '#0a1929',
-            },
-            gold: {
-              300: '#f0d080',
-              400: '#e5c35a',
-              500: '#c9a227',
-              600: '#a07c1a',
-            },
-            slate: {
-              750: '#3a4a5c',
-            }
-          }
-        }
-      }
-    };
-  </script>
+/* ════════════════════════════════════
+   LAYOUT
+════════════════════════════════════ */
+.container{max-width:1160px;margin:0 auto;padding:0 1.5rem}
+.section{padding:5rem 0}
+.section-light{background:var(--surface2)}
+.section-alt{background:var(--surface)}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:3rem}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem}
+.grid-auto{display:grid;grid-template-columns:repeat(auto-fit,minmax(285px,1fr));gap:1.5rem}
+@media(max-width:960px){.grid-2,.grid-3,.grid-4{grid-template-columns:1fr;gap:2rem}}
+@media(max-width:600px){.grid-auto{grid-template-columns:1fr}}
 
-  <style>
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      font-family: 'Inter', system-ui, sans-serif;
-      background-color: #f8f9fb;
-      color: #1a2a3a;
-      margin: 0;
-    }
-    h1, h2, h3, h4 {
-      font-family: 'Playfair Display', Georgia, serif;
-    }
-    .hero-pattern {
-      background-color: #102a43;
-      background-image: radial-gradient(circle at 1px 1px, rgba(255,255,255,0.08) 1px, transparent 0);
-      background-size: 28px 28px;
-    }
-    .hero-glow {
-      position: absolute;
-      top: 0; right: 0;
-      width: 55%; height: 100%;
-      background: radial-gradient(ellipse at top right, rgba(201,162,39,0.15), transparent 70%);
-      pointer-events: none;
-    }
-    .gold-bar {
-      display: inline-block;
-      width: 48px; height: 3px;
-      background-color: #c9a227;
-      margin-bottom: 16px;
-      border-radius: 2px;
-    }
-    .stat-card {
-      border-top: 3px solid #c9a227;
-    }
-    .service-card:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 24px rgba(16, 42, 67, 0.12);
-    }
-    .service-card { transition: transform 0.2s, box-shadow 0.2s; }
-    .nav-link {
-      position: relative;
-      font-weight: 500;
-      color: #243b53;
-      text-decoration: none;
-      padding: 4px 0;
-      font-size: 0.9rem;
-    }
-    .nav-link:hover { color: #102a43; }
-    .nav-link.active { color: #102a43; font-weight: 600; }
-    .btn-primary {
-      display: inline-flex; align-items: center; justify-content: center;
-      background-color: #c9a227; color: #102a43;
-      font-weight: 600; font-size: 0.9rem;
-      padding: 0.65rem 1.5rem; border-radius: 4px;
-      border: none; cursor: pointer; text-decoration: none;
-      transition: background-color 0.2s;
-    }
-    .btn-primary:hover { background-color: #a07c1a; }
-    .btn-outline {
-      display: inline-flex; align-items: center; justify-content: center;
-      background-color: transparent; color: #ffffff;
-      font-weight: 500; font-size: 0.9rem;
-      padding: 0.65rem 1.5rem; border-radius: 4px;
-      border: 1px solid rgba(255,255,255,0.35); cursor: pointer;
-      text-decoration: none; transition: background-color 0.2s;
-    }
-    .btn-outline:hover { background-color: rgba(255,255,255,0.08); }
-    .btn-nav {
-      background-color: #102a43; color: #fff;
-      font-weight: 600; font-size: 0.875rem;
-      padding: 0.55rem 1.25rem; border-radius: 4px;
-      border: none; cursor: pointer; text-decoration: none;
-      transition: background-color 0.2s;
-    }
-    .btn-nav:hover { background-color: #0a1929; }
-    input, textarea, select {
-      width: 100%;
-      padding: 0.625rem 0.875rem;
-      border: 1px solid #d1dbe6;
-      border-radius: 4px;
-      font-family: 'Inter', sans-serif;
-      font-size: 0.9rem;
-      background: #fff;
-      color: #243b53;
-      transition: border-color 0.2s, box-shadow 0.2s;
-      outline: none;
-    }
-    input:focus, textarea:focus, select:focus {
-      border-color: #102a43;
-      box-shadow: 0 0 0 3px rgba(16, 42, 67, 0.1);
-    }
-    label {
-      display: block;
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: #334e68;
-      margin-bottom: 0.35rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-    .form-group { margin-bottom: 1.25rem; }
-    .badge {
-      display: inline-flex; align-items: center;
-      background-color: #e8f0fa; color: #243b53;
-      font-size: 0.75rem; font-weight: 600;
-      padding: 0.25rem 0.65rem; border-radius: 3px;
-      letter-spacing: 0.04em; text-transform: uppercase;
-    }
-    .accordion-item { border-bottom: 1px solid #d1dbe6; }
-    .accordion-btn {
-      width: 100%; text-align: left; background: none; border: none;
-      padding: 1rem 0; cursor: pointer; display: flex;
-      justify-content: space-between; align-items: center;
-      font-family: 'Inter', sans-serif; font-size: 0.95rem;
-      font-weight: 600; color: #243b53;
-    }
-    .accordion-btn:hover { color: #102a43; }
-    .accordion-content {
-      max-height: 0; overflow: hidden;
-      transition: max-height 0.3s ease, padding 0.3s ease;
-      font-size: 0.9rem; color: #486581; line-height: 1.7;
-    }
-    .accordion-content.open { max-height: 300px; padding-bottom: 1rem; }
-    .step-indicator {
-      display: flex; gap: 0; margin-bottom: 2rem;
-    }
-    .step {
-      flex: 1; text-align: center; position: relative;
-      padding: 0.5rem; font-size: 0.8rem;
-    }
-    .step::after {
-      content: ''; position: absolute;
-      top: 14px; left: 50%; width: 100%; height: 2px;
-      background-color: #d1dbe6; z-index: 0;
-    }
-    .step:last-child::after { display: none; }
-    .step-dot {
-      width: 28px; height: 28px; border-radius: 50%;
-      background-color: #d1dbe6; color: #627d98;
-      display: flex; align-items: center; justify-content: center;
-      margin: 0 auto 0.4rem; font-weight: 700; font-size: 0.8rem;
-      position: relative; z-index: 1; transition: background 0.2s;
-    }
-    .step.active .step-dot { background-color: #102a43; color: #fff; }
-    .step.done .step-dot { background-color: #c9a227; color: #fff; }
-    .step.active .step-label { font-weight: 600; color: #102a43; }
-    .step-label { color: #627d98; }
-    .success-box {
-      background-color: #f0f7f4; border: 1px solid #b2d8c8;
-      border-radius: 6px; padding: 2rem; text-align: center;
-    }
-    .error-box {
-      background-color: #fdf0f0; border: 1px solid #f0b8b8;
-      border-radius: 6px; padding: 0.75rem 1rem;
-      font-size: 0.875rem; color: #7a2020; margin-bottom: 1rem;
-    }
-    .trust-item { display: flex; gap: 0.75rem; align-items: flex-start; }
-    .trust-icon {
-      width: 40px; height: 40px; border-radius: 6px;
-      background-color: rgba(201,162,39,0.12);
-      display: flex; align-items: center; justify-content: center;
-      flex-shrink: 0; margin-top: 2px;
-    }
-    .footer-link { color: #9fb3c8; font-size: 0.875rem; text-decoration: none; }
-    .footer-link:hover { color: #fff; }
-    .lang-btn {
-      background: none; border: 1px solid #d1dbe6;
-      border-radius: 4px; padding: 0.3rem 0.65rem;
-      font-size: 0.8rem; font-weight: 600; cursor: pointer;
-      color: #334e68; font-family: 'Inter', sans-serif;
-      letter-spacing: 0.05em;
-    }
-    .lang-btn.active { background-color: #102a43; color: #fff; border-color: #102a43; }
-    .mobile-menu {
-      display: none; position: fixed; inset: 0; top: 64px;
-      background: #fff; z-index: 40; padding: 2rem;
-      flex-direction: column; gap: 1.5rem; border-top: 2px solid #102a43;
-    }
-    .mobile-menu.open { display: flex; }
-    .hamburger { display: none; background: none; border: none; cursor: pointer; flex-direction: column; gap: 5px; }
-    .hamburger span { display: block; width: 22px; height: 2px; background: #243b53; border-radius: 2px; }
-    @media (max-width: 768px) {
-      .hamburger { display: flex; }
-      .desktop-nav { display: none; }
-    }
-    @media (min-width: 769px) {
-      .mobile-menu { display: none !important; }
-    }
-    .section-subtitle {
-      font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em;
-      text-transform: uppercase; color: #c9a227; margin-bottom: 0.75rem;
-    }
-    .testimonial-card {
-      background: #fff; border: 1px solid #d1dbe6;
-      border-radius: 6px; padding: 1.5rem;
-      border-left: 3px solid #c9a227;
-    }
-    .checkbox-wrap { display: flex; align-items: flex-start; gap: 0.75rem; }
-    .checkbox-wrap input[type=checkbox] { width: 18px; height: 18px; flex-shrink: 0; margin-top: 2px; accent-color: #102a43; cursor: pointer; }
-    .checkbox-wrap .checkbox-label { font-size: 0.85rem; color: #486581; line-height: 1.5; cursor: pointer; }
-    .page { display: none; }
-    .page.active { display: block; }
-  </style>
+/* ════════════════════════════════════
+   TYPOGRAPHY HELPERS
+════════════════════════════════════ */
+.section-tag{display:block;font-size:.7rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:.6rem}
+.accent-rule{display:block;width:40px;height:3px;background:var(--accent);border-radius:2px;margin-bottom:1rem}
+.section-title{font-size:clamp(1.55rem,3vw,2.1rem);color:var(--text);margin-bottom:.4rem}
+.text-center{text-align:center}
+.text-muted{color:var(--text-muted)}
+
+/* ════════════════════════════════════
+   BUTTONS
+════════════════════════════════════ */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;padding:.68rem 1.55rem;border-radius:5px;font-size:.875rem;font-weight:600;border:none;cursor:pointer;transition:background .18s,color .18s,border-color .18s,opacity .18s;text-decoration:none;line-height:1}
+.btn-accent{background:var(--accent);color:#fff}
+.btn-accent:hover{background:var(--accent-dark)}
+.btn-ghost{background:transparent;color:var(--text);border:1.5px solid var(--border-mid)}
+.btn-ghost:hover{background:rgba(238,238,238,.07);border-color:var(--accent)}
+.btn-surface{background:var(--surface);color:var(--text);border:1.5px solid var(--border-mid)}
+.btn-surface:hover{border-color:var(--accent);color:var(--accent)}
+.btn-sm{padding:.42rem .95rem;font-size:.8rem}
+.btn-full{width:100%;justify-content:center;padding:.75rem}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+
+/* ════════════════════════════════════
+   NAVBAR
+════════════════════════════════════ */
+#navbar{
+  position:sticky;top:0;z-index:200;
+  background:var(--navbar-bg);
+  border-bottom:1px solid var(--border);
+  height:64px;
+  display:flex;align-items:center;
+  transition:background .25s,border-color .25s;
+}
+.nav-inner{display:flex;align-items:center;gap:1rem;width:100%}
+.nav-logo{display:flex;align-items:center;gap:.7rem;background:none;border:none;cursor:pointer;flex-shrink:0;padding:0}
+.nav-logo-mark{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;color:var(--text);letter-spacing:-.02em}
+.nav-logo-divider{width:1px;height:24px;background:var(--border-mid)}
+.nav-logo-sub{font-size:.6rem;color:var(--text-muted);font-weight:500;max-width:145px;line-height:1.3;text-align:left}
+.nav-links{display:flex;align-items:center;gap:1.6rem;margin-left:auto}
+.nav-link{font-size:.85rem;font-weight:500;color:var(--text-muted);background:none;border:none;padding:4px 0;cursor:pointer;transition:color .15s}
+.nav-link:hover,.nav-link.active{color:var(--accent);font-weight:600}
+.nav-controls{display:flex;align-items:center;gap:.5rem;margin-left:auto}
+
+/* Theme toggle */
+.theme-toggle{
+  background:var(--surface);border:1px solid var(--border-mid);border-radius:50px;
+  padding:3px;width:52px;height:28px;cursor:pointer;
+  display:flex;align-items:center;position:relative;transition:background .2s;flex-shrink:0;
+}
+.theme-toggle-knob{
+  width:22px;height:22px;border-radius:50%;background:var(--accent);
+  position:absolute;left:3px;transition:left .22s cubic-bezier(.4,0,.2,1);
+  display:flex;align-items:center;justify-content:center;font-size:11px;
+}
+[data-theme="light"] .theme-toggle-knob{left:27px}
+.theme-toggle-icon{pointer-events:none;user-select:none}
+
+/* Lang */
+.lang-btn{background:none;border:1px solid var(--border-mid);border-radius:4px;padding:.26rem .55rem;font-size:.73rem;font-weight:700;letter-spacing:.06em;color:var(--text-muted);cursor:pointer;transition:all .15s}
+.lang-btn:hover,.lang-btn.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+
+/* Hamburger */
+.hamburger{display:none;background:none;border:none;padding:4px;flex-direction:column;gap:5px;cursor:pointer}
+.hamburger span{display:block;width:21px;height:2px;background:var(--text-muted);border-radius:2px;transition:all .2s}
+@media(max-width:780px){.nav-links{display:none}.hamburger{display:flex}}
+
+/* Mobile menu */
+#mobile-menu{
+  display:none;position:fixed;top:64px;left:0;right:0;
+  background:var(--navbar-bg);z-index:190;
+  padding:1.5rem;border-top:1px solid var(--border);
+  box-shadow:0 8px 32px rgba(0,0,0,.25);
+  flex-direction:column;gap:1.1rem;
+  transition:background .25s;
+}
+#mobile-menu.open{display:flex}
+.mobile-nav-link{font-size:.95rem;font-weight:500;color:var(--text-muted);background:none;border:none;text-align:left;padding:.35rem 0;cursor:pointer}
+.mobile-nav-link:hover{color:var(--accent)}
+
+/* ════════════════════════════════════
+   PAGES
+════════════════════════════════════ */
+.page{display:none}
+.page.active{display:block}
+
+/* ════════════════════════════════════
+   HERO
+════════════════════════════════════ */
+.hero{
+  background:var(--hero-bg);
+  position:relative;overflow:hidden;
+  padding:5rem 0 5.5rem;
+  transition:background .25s;
+}
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background-image:radial-gradient(circle at 1px 1px,rgba(214,90,49,.13) 1px,transparent 0);
+  background-size:30px 30px;
+}
+.hero-glow{
+  position:absolute;top:-20%;right:-10%;width:55%;height:140%;
+  background:radial-gradient(ellipse at top right,rgba(214,90,49,.12),transparent 65%);
+  pointer-events:none;
+}
+.hero-grid{
+  position:relative;z-index:1;
+  display:grid;
+  grid-template-columns:1fr 420px;
+  gap:3.5rem;
+  align-items:center;
+}
+@media(max-width:960px){.hero-grid{grid-template-columns:1fr;gap:3rem}}
+.hero-tag{color:var(--accent)}
+.hero h1{font-size:clamp(2rem,4.5vw,3.2rem);color:var(--text);margin-bottom:1.1rem;font-weight:700}
+.hero p{font-size:1rem;color:var(--text-muted);margin-bottom:2.25rem;max-width:530px;line-height:1.75}
+.hero-btns{display:flex;flex-wrap:wrap;gap:.85rem}
+
+/* Hero quick form card */
+.hero-form-card{
+  background:var(--surface);
+  border:1px solid var(--border-mid);
+  border-top:3px solid var(--accent);
+  border-radius:8px;
+  padding:2rem 1.75rem;
+  box-shadow:var(--card-shadow);
+  transition:background .25s,border-color .25s;
+}
+.hero-form-title{font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:700;color:var(--text);margin-bottom:.35rem}
+.hero-form-sub{font-size:.8rem;color:var(--text-muted);margin-bottom:1.5rem}
+
+/* ════════════════════════════════════
+   STATS BAR
+════════════════════════════════════ */
+.stats-bar{background:var(--surface2);border-bottom:1px solid var(--border);padding:2.5rem 0;transition:background .25s}
+.stat-item{border-left:3px solid var(--accent);padding-left:1rem}
+@media(max-width:960px){.stats-bar .grid-4{grid-template-columns:1fr 1fr;gap:1.5rem}}
+.stat-value{font-family:'Playfair Display',serif;font-size:1.85rem;font-weight:700;color:var(--text)}
+.stat-label{font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted);margin-top:.15rem}
+
+/* ════════════════════════════════════
+   CARDS
+════════════════════════════════════ */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:7px;padding:1.75rem;transition:background .25s,border-color .25s}
+.card-hover{transition:transform .2s,box-shadow .2s,background .25s,border-color .25s;cursor:pointer}
+.card-hover:hover{transform:translateY(-3px);box-shadow:var(--card-shadow);border-color:var(--accent)}
+.card-icon{width:46px;height:46px;background:rgba(214,90,49,.1);border-radius:7px;display:flex;align-items:center;justify-content:center;margin-bottom:1rem}
+.card-icon svg{width:22px;height:22px;stroke:var(--accent)}
+.card-title{font-size:1rem;color:var(--text);margin-bottom:.4rem;font-family:'Playfair Display',serif;font-weight:700}
+.card-text{font-size:.875rem;color:var(--text-muted);line-height:1.65}
+
+/* Page header */
+.page-header{background:var(--hero-bg);padding:4rem 0;border-bottom:1px solid var(--border);transition:background .25s}
+.page-header h1{font-size:clamp(1.9rem,4vw,2.8rem);color:var(--text);margin-top:.4rem}
+
+/* Trust section */
+.trust-icon{width:42px;height:42px;background:rgba(214,90,49,.12);border-radius:7px;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px}
+.trust-icon svg{width:20px;height:20px;stroke:var(--accent)}
+.trust-item{display:flex;gap:.85rem;align-items:flex-start}
+.trust-title{font-size:.95rem;font-weight:700;color:var(--text);margin-bottom:.25rem}
+.trust-text{font-size:.875rem;color:var(--text-muted);line-height:1.65}
+
+/* Testimonial */
+.testimonial{background:var(--surface2);border:1px solid var(--border);border-radius:7px;padding:1.5rem;border-left:3px solid var(--accent);transition:background .25s}
+.testimonial blockquote{font-style:italic;color:var(--text-muted);font-size:.9rem;line-height:1.7;margin-bottom:.85rem}
+.testimonial-name{font-weight:700;font-size:.85rem;color:var(--text)}
+.testimonial-role{font-size:.78rem;color:var(--text-dim)}
+
+/* CTA band */
+.cta-band{background:var(--accent);padding:4.5rem 0;text-align:center}
+.cta-band h2{font-size:clamp(1.5rem,3vw,2.1rem);color:#fff;margin-bottom:.7rem}
+.cta-band p{color:rgba(255,255,255,.82);font-size:.95rem;max-width:460px;margin:0 auto 1.75rem}
+.cta-band .btn{background:#fff;color:var(--accent)}
+.cta-band .btn:hover{background:var(--bg);color:#fff}
+
+/* Value cards */
+.value-card{background:var(--surface);border:1px solid var(--border);border-top:3px solid var(--accent);border-radius:7px;padding:1.5rem;transition:background .25s}
+.value-title{font-size:1.05rem;color:var(--text);margin:.7rem 0 .4rem;font-family:'Playfair Display',serif;font-weight:700}
+.value-text{font-size:.875rem;color:var(--text-muted);line-height:1.6}
+.value-icon svg{stroke:var(--accent)}
+
+/* Expertise */
+.expertise-item{display:flex;align-items:flex-start;gap:.7rem;padding:.85rem 1rem;background:var(--surface2);border:1px solid var(--border);border-radius:5px;font-size:.875rem;color:var(--text-muted);font-weight:500;transition:background .25s}
+.expertise-item svg{flex-shrink:0;stroke:var(--accent);margin-top:1px}
+
+/* Forms */
+.form-group{margin-bottom:1.1rem}
+label{display:block;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--text-muted);margin-bottom:.32rem}
+input,textarea,select{
+  width:100%;padding:.58rem .85rem;
+  border:1px solid var(--border-mid);border-radius:5px;
+  font-family:'Inter',sans-serif;font-size:.875rem;
+  color:var(--input-text);background:var(--input-bg);
+  outline:none;transition:border-color .18s,box-shadow .18s,background .25s,color .25s;
+}
+input:focus,textarea:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(214,90,49,.15)}
+textarea{resize:vertical}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+@media(max-width:540px){.form-row{grid-template-columns:1fr}}
+.checkbox-wrap{display:flex;gap:.65rem;align-items:flex-start}
+.checkbox-wrap input[type=checkbox]{width:17px;height:17px;flex-shrink:0;margin-top:2px;accent-color:var(--accent);cursor:pointer}
+.checkbox-label{font-size:.82rem;color:var(--text-muted);line-height:1.55;cursor:pointer;text-transform:none;letter-spacing:0;font-weight:400}
+
+/* Step indicator */
+.steps{display:flex;margin-bottom:2rem}
+.step{flex:1;text-align:center;position:relative;padding:.35rem}
+.step:not(:last-child)::after{content:'';position:absolute;top:12px;left:50%;width:100%;height:2px;background:var(--border-mid);z-index:0}
+.step-dot{width:26px;height:26px;border-radius:50%;background:var(--surface);border:2px solid var(--border-mid);color:var(--text-muted);display:flex;align-items:center;justify-content:center;margin:0 auto .32rem;font-weight:700;font-size:.75rem;position:relative;z-index:1;transition:background .2s,color .2s,border-color .2s}
+.step.active .step-dot{background:var(--accent);color:#fff;border-color:var(--accent)}
+.step.done .step-dot{background:var(--surface);color:var(--accent);border-color:var(--accent)}
+.step-label{font-size:.72rem;color:var(--text-dim);font-weight:500}
+.step.active .step-label{color:var(--accent);font-weight:700}
+.step.done .step-label{color:var(--text-muted)}
+
+/* Accordion */
+.accordion-item{border-bottom:1px solid var(--border)}
+.accordion-btn{width:100%;background:none;border:none;padding:.85rem 0;text-align:left;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-family:'Inter',sans-serif;font-size:.875rem;font-weight:600;color:var(--text-muted)}
+.accordion-btn:hover{color:var(--accent)}
+.accordion-icon{flex-shrink:0;stroke:currentColor;transition:transform .25s}
+.accordion-icon.open{transform:rotate(180deg)}
+.accordion-body{max-height:0;overflow:hidden;transition:max-height .28s ease,padding .28s ease;font-size:.85rem;color:var(--text-muted);line-height:1.7}
+.accordion-body.open{max-height:280px;padding-bottom:.85rem}
+
+/* Success/error */
+.success-box{background:var(--success-bg);border:1px solid var(--success-border);border-radius:7px;padding:2rem;text-align:center}
+.success-box h3{font-family:'Playfair Display',serif;color:var(--success-text);margin:.7rem 0 .5rem;font-size:1.5rem}
+.success-box p{color:var(--success-text);font-size:.875rem;opacity:.9}
+.success-ref{background:rgba(214,90,49,.15);border:1px solid rgba(214,90,49,.3);border-radius:5px;padding:.6rem 1.2rem;display:inline-block;margin:.5rem 0 1rem;font-family:'Playfair Display',serif;font-weight:700;font-size:1.15rem;color:var(--accent)}
+.error-msg{background:rgba(214,90,49,.1);border:1px solid rgba(214,90,49,.3);border-radius:4px;padding:.6rem .9rem;font-size:.82rem;color:var(--accent);margin-bottom:.85rem}
+
+/* Review */
+.review-row{display:flex;gap:1rem;margin-bottom:.65rem;font-size:.875rem}
+.review-label{font-weight:700;color:var(--text-muted);min-width:145px;flex-shrink:0}
+.review-value{color:var(--text)}
+
+/* Badges */
+.badge{display:inline-flex;align-items:center;background:rgba(214,90,49,.14);color:var(--accent);font-size:.7rem;font-weight:700;padding:.23rem .58rem;border-radius:3px;letter-spacing:.05em;text-transform:uppercase}
+
+/* Prose */
+.prose{max-width:780px;color:var(--text-muted);font-size:.95rem;line-height:1.8}
+.prose h2{font-size:1.35rem;color:var(--text);margin:2.25rem 0 .7rem;font-family:'Playfair Display',serif}
+.prose p{margin-bottom:1rem}
+.prose strong{color:var(--text)}
+
+/* Footer */
+footer{background:var(--hero-bg);border-top:1px solid var(--border);padding:4rem 0 2rem;transition:background .25s}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1.6fr;gap:3rem;margin-bottom:3rem}
+@media(max-width:900px){.footer-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:580px){.footer-grid{grid-template-columns:1fr}}
+.footer-brand{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;color:var(--text);margin-bottom:.8rem}
+.footer-tagline{color:var(--text-muted);font-size:.85rem;line-height:1.7;margin-bottom:1rem}
+.footer-col-title{font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--text-dim);margin-bottom:.85rem}
+.footer-link{display:block;color:var(--text-muted);font-size:.85rem;padding:.2rem 0;background:none;border:none;text-align:left;cursor:pointer;transition:color .15s}
+.footer-link:hover{color:var(--accent)}
+.footer-contact-item{display:flex;gap:.55rem;align-items:flex-start;margin-bottom:.55rem}
+.footer-contact-icon{flex-shrink:0;margin-top:2px}
+.footer-contact-text{color:var(--text-muted);font-size:.8rem;line-height:1.5}
+.footer-bottom{border-top:1px solid var(--border);padding-top:1.5rem;text-align:center;color:var(--text-dim);font-size:.78rem}
+
+/* Utility */
+.hidden{display:none!important}
+.mt-2{margin-top:1rem}.mt-3{margin-top:1.5rem}.mt-4{margin-top:2rem}
+.mb-2{margin-bottom:1rem}.mb-3{margin-bottom:1.5rem}.mb-4{margin-bottom:2rem}
+.gap-col{display:flex;flex-direction:column;gap:1.25rem}
+
+/* Inline SVG stroke helper */
+.icon-accent{stroke:var(--accent)}
+</style>
 </head>
 <body>
 
-<!-- ============================================================
-     REACT + BABEL (standalone, no build step)
-============================================================ -->
-<script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
-<script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
-<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+<!-- ════════════════════════════════════
+     NAVBAR
+════════════════════════════════════ -->
+<nav id="navbar">
+  <div class="container">
+    <div class="nav-inner">
+      <!-- Logo -->
+      <button class="nav-logo" onclick="showPage('home')">
+        <span class="nav-logo-mark">KRVR</span>
+        <span class="nav-logo-divider"></span>
+        <span class="nav-logo-sub" id="nav-sub">Kryptowährungsopfer-<br>Rückgewinnungsvereinigung</span>
+      </button>
 
-<div id="root"></div>
+      <!-- Desktop links -->
+      <div class="nav-links">
+        <button class="nav-link active" id="nl-home"     onclick="showPage('home')"     data-i18n="nav_home">Startseite</button>
+        <button class="nav-link"        id="nl-about"    onclick="showPage('about')"    data-i18n="nav_about">Über uns</button>
+        <button class="nav-link"        id="nl-services" onclick="showPage('services')" data-i18n="nav_services">Leistungen</button>
+        <button class="nav-link"        id="nl-contact"  onclick="showPage('contact')"  data-i18n="nav_contact">Kontakt</button>
+      </div>
 
-<script type="text/babel">
-const { useState, useEffect, useCallback, createContext, useContext } = React;
-
-/* ─────────────────────────────────────────────
-   TRANSLATIONS
-───────────────────────────────────────────── */
-const T = {
-  de: {
-    /* Nav */
-    nav_home:    'Startseite',
-    nav_about:   'Über uns',
-    nav_services:'Leistungen',
-    nav_contact: 'Kontakt',
-    nav_case:    'Fall einreichen',
-    nav_imprint: 'Impressum',
-    nav_privacy: 'Datenschutz',
-    lang_toggle: 'EN',
-
-    /* Hero */
-    hero_title:    'Ihre vertrauenswürdige Instanz für Krypto-Rückgewinnung',
-    hero_sub:      'Wir unterstützen Opfer von Kryptowährungs-Betrug, Wallet-Diebstahl, Phishing-Angriffen und Ransomware mit rechtlicher und technischer Expertise.',
-    hero_cta:      'Fall kostenlos prüfen lassen',
-    hero_more:     'Mehr erfahren',
-
-    /* Stats */
-    stat_cases:     'Geprüfte Fälle',
-    stat_countries: 'Länder',
-    stat_recovered: 'Wiederhergestellte Vermögenswerte',
-    stat_response:  'Ø Erstantwort',
-
-    /* Services block on Home */
-    services_title: 'Unsere Leistungsbereiche',
-    services_sub:   'Spezialisierte Expertise für jeden Betrugsfall',
-
-    /* Trust */
-    trust_title: 'Warum Betroffene uns vertrauen',
-    trust_1_title: 'Rechtliche & Technische Expertise',
-    trust_1_text:  'Unser interdisziplinäres Team vereint forensische Blockchain-Analysten, erfahrene Rechtsanwälte und Compliance-Spezialisten.',
-    trust_2_title: 'Nachgewiesene Erfolge',
-    trust_2_text:  'Wir haben bereits in 18 Ländern erfolgreich Fälle begleitet – mit nachweisbaren Rückgewinnungserfolgen für unsere Mandanten.',
-    trust_3_title: 'Absolute Vertraulichkeit',
-    trust_3_text:  'Höchste Datenschutzstandards nach DSGVO. Ihre Informationen werden niemals ohne Ihre ausdrückliche Zustimmung weitergegeben.',
-    trust_4_title: 'Kostenlose Erstprüfung',
-    trust_4_text:  'Jeder Fall wird zunächst kostenfrei geprüft. Wir beraten Sie ehrlich über Chancen und realistische Erwartungen.',
-
-    /* CTA band */
-    cta_title: 'Haben Sie Kryptowährungen verloren?',
-    cta_sub:   'Jede Minute zählt. Je früher wir mit der Analyse beginnen, desto höher die Erfolgschancen.',
-    cta_btn:   'Fall jetzt einreichen',
-
-    /* About */
-    about_title:    'Über die KRVR',
-    about_mission:  'Unsere Mission',
-    about_mission_text: 'Die KRVR – Kryptowährungsopfer-Rückgewinnungsvereinigung wurde gegründet, um Opfern von Krypto-Betrug eine kompetente, transparente und würdevolle Anlaufstelle zu bieten. Wir glauben, dass Betrugsopfer Zugang zu erstklassiger rechtlicher und technischer Expertise verdienen – unabhängig von der Komplexität ihres Falles.',
-    about_vision:   'Unsere Vision',
-    about_vision_text: 'Eine europäische Anlaufstelle, die als anerkannte Autorität im Bereich Krypto-Rückgewinnung gilt – verbunden mit Strafverfolgungsbehörden, Regulatoren und internationalen Compliance-Netzwerken.',
-    about_values:   'Unsere Werte',
-    about_v1: 'Transparenz', about_v1t: 'Klare Kommunikation, keine leeren Versprechen.',
-    about_v2: 'Integrität',  about_v2t: 'Wir handeln ausschließlich im Interesse unserer Mandanten.',
-    about_v3: 'Expertise',   about_v3t: 'Forensik, Recht und Compliance auf Institutionsniveau.',
-    about_v4: 'Diskretion',  about_v4t: 'Absolute Vertraulichkeit ist für uns selbstverständlich.',
-    about_expertise: 'Unsere Expertise',
-    about_e1: 'Blockchain-Forensik & Transaktionsanalyse',
-    about_e2: 'Kooperation mit europäischen Strafverfolgungsbehörden',
-    about_e3: 'DSGVO-konforme Datenverarbeitung',
-    about_e4: 'AMLD5/6 Compliance & Regulierungsrecht',
-    about_e5: 'Internationale Rechtshilfe & Vollstreckung',
-    about_e6: 'Opferschutz & psychosoziale Begleitung',
-
-    /* Services page */
-    svp_title: 'Unsere Leistungen',
-    svp_sub:   'Spezialisierte Hilfe für jeden Betrugstyp',
-    sv1_title: 'Wallet-Diebstahl',
-    sv1_text:  'Forensische Analyse kompromittierter Wallets, Nachverfolgung gestohlener Vermögenswerte on-chain und Koordination mit Exchanges zur Kontosperrung.',
-    sv2_title: 'Exchange-Betrug',
-    sv2_text:  'Unterstützung bei unrechtmäßigen Kontosperrungen, betrügerischen Plattformen und Verlusten durch insolvent gegangene Exchanges.',
-    sv3_title: 'Phishing-Angriffe',
-    sv3_text:  'Identifikation von Phishing-Infrastrukturen, Forensik kompromittierter Systeme und Unterstützung bei der Strafanzeige.',
-    sv4_title: 'Investmentbetrug',
-    sv4_text:  'Aufdeckung von Ponzi-Schemata, Fake-Investment-Plattformen und Pig-Butchering-Scams inklusive Rückverfolgung der Geldflüsse.',
-    sv5_title: 'Ransomware',
-    sv5_text:  'Beurteilung der Zahlungsoptionen, Koordination mit Behörden und technische Analyse verschlüsselter Systeme.',
-    sv6_title: 'Blockchain-Betrug',
-    sv6_text:  'NFT-Betrug, DeFi-Exploits, Rug Pulls und Smart-Contract-Manipulationen – wir analysieren und dokumentieren für rechtliche Schritte.',
-    sv7_title: 'Allgemeine Beratung',
-    sv7_text:  'Präventionsberatung, Sicherheits-Audits für Privatpersonen und Unternehmen sowie Schulungen im sicheren Umgang mit Kryptowährungen.',
-
-    /* Contact */
-    contact_title:      'Kontakt aufnehmen',
-    contact_sub:        'Unser Team antwortet in der Regel innerhalb von 4 Stunden.',
-    contact_name:       'Vollständiger Name',
-    contact_email:      'E-Mail-Adresse',
-    contact_subject:    'Betreff (optional)',
-    contact_message:    'Ihre Nachricht',
-    contact_send:       'Nachricht senden',
-    contact_success:    'Vielen Dank! Ihre Nachricht wurde erfolgreich übermittelt. Wir melden uns innerhalb von 4 Stunden.',
-    contact_info_title: 'Kontaktinformationen',
-    contact_addr:       'Bahnhofstrasse 100, 8001 Zürich, Schweiz',
-    contact_mail:       'info@krvr-vereinigung.org',
-    contact_phone:      '+41 44 000 00 00',
-    contact_hours:      'Mo–Fr: 08:00–18:00 Uhr',
-
-    /* FAQ */
-    faq_title: 'Häufige Fragen',
-    faq1_q: 'Ist die Erstprüfung wirklich kostenlos?',
-    faq1_a: 'Ja, absolut. Wir prüfen Ihren Fall zunächst kostenfrei und informieren Sie ehrlich über die Erfolgsaussichten, bevor wir über weitere Schritte sprechen.',
-    faq2_q: 'Wie lange dauert ein typisches Verfahren?',
-    faq2_a: 'Das hängt stark vom Einzelfall ab. Einfachere Fälle können in wenigen Wochen abgeschlossen werden; komplexe internationale Fälle können mehrere Monate dauern.',
-    faq3_q: 'In welchen Ländern können Sie helfen?',
-    faq3_a: 'Wir sind in 18 Ländern aktiv, mit Schwerpunkt auf Deutschland, Österreich, der Schweiz und anderen EU-Mitgliedstaaten.',
-    faq4_q: 'Welche Dokumente benötige ich?',
-    faq4_a: 'Idealerweise: Transaktionsnachweise, E-Mail-Korrespondenz mit dem Betrüger, Kontoauszüge und alle relevanten Screenshots. Je mehr Belege, desto besser.',
-    faq5_q: 'Arbeiten Sie mit der Polizei zusammen?',
-    faq5_a: 'Ja. Wir kooperieren regelmäßig mit Strafverfolgungsbehörden in mehreren Ländern und können Sie bei der Erstattung einer Strafanzeige begleiten.',
-
-    /* Submit Case */
-    case_title:   'Fall einreichen',
-    case_sub:     'Schildern Sie uns Ihren Fall – vertraulich, kostenlos und unverbindlich.',
-    case_step1:   'Persönliche Daten',
-    case_step2:   'Falldetails',
-    case_step3:   'Prüfen & Senden',
-    case_name:    'Vollständiger Name',
-    case_email:   'E-Mail-Adresse',
-    case_phone:   'Telefon (optional)',
-    case_type:    'Art des Vorfalls',
-    case_desc:    'Beschreibung des Vorfalls',
-    case_desc_ph: 'Beschreiben Sie bitte so detailliert wie möglich, was passiert ist. Wann, wie und wo haben Sie Ihre Kryptowährungen verloren?',
-    case_loss:    'Geschätzter Verlust (EUR)',
-    case_coins:   'Betroffene Kryptowährungen (z. B. BTC, ETH)',
-    case_date:    'Datum des Vorfalls (ca.)',
-    case_consent: 'Ich stimme zu, dass die KRVR meine Angaben zur Prüfung meines Falles vertraulich verarbeitet. Meine Daten werden nicht ohne meine Zustimmung an Dritte weitergegeben.',
-    case_next:    'Weiter',
-    case_back:    'Zurück',
-    case_submit:  'Fall einreichen',
-    case_success_title: 'Fall erfolgreich eingereicht!',
-    case_success_ref:   'Ihre Fallnummer:',
-    case_success_text:  'Wir haben Ihren Fall registriert und werden uns innerhalb von 4 Stunden per E-Mail bei Ihnen melden. Bitte halten Sie Ihre Fallnummer bereit.',
-    case_t_wallet:  'Wallet-Diebstahl',
-    case_t_exchange:'Exchange-Betrug',
-    case_t_phishing:'Phishing-Angriff',
-    case_t_invest:  'Investmentbetrug',
-    case_t_ransom:  'Ransomware',
-    case_t_block:   'Blockchain-Betrug',
-    case_t_other:   'Sonstiges',
-    case_review_name:  'Name',
-    case_review_email: 'E-Mail',
-    case_review_type:  'Vorfallstyp',
-    case_review_loss:  'Geschätzter Verlust',
-    case_review_desc:  'Beschreibung',
-    case_summary: 'Zusammenfassung Ihres Falls',
-
-    /* Impressum */
-    imprint_title: 'Impressum',
-
-    /* Datenschutz */
-    privacy_title: 'Datenschutzerklärung',
-
-    /* Footer */
-    footer_tagline: 'Die vertrauenswürdige Anlaufstelle für Opfer von Kryptowährungs-Betrug in Deutschland, Österreich und der Schweiz.',
-    footer_legal: 'Rechtliches',
-    footer_services: 'Leistungen',
-    footer_rights: '© 2024 KRVR – Kryptowährungsopfer-Rückgewinnungsvereinigung. Alle Rechte vorbehalten.',
-  },
-  en: {
-    nav_home:    'Home',
-    nav_about:   'About Us',
-    nav_services:'Services',
-    nav_contact: 'Contact',
-    nav_case:    'Submit Case',
-    nav_imprint: 'Imprint',
-    nav_privacy: 'Privacy Policy',
-    lang_toggle: 'DE',
-
-    hero_title:    'Your Trusted Authority for Crypto Asset Recovery',
-    hero_sub:      'We support victims of cryptocurrency fraud, wallet theft, phishing attacks, investment scams, and ransomware with legal and technical expertise.',
-    hero_cta:      'Submit Your Case for Free',
-    hero_more:     'Learn More',
-
-    stat_cases:     'Cases Reviewed',
-    stat_countries: 'Countries Served',
-    stat_recovered: 'Assets Recovered',
-    stat_response:  'Avg. First Response',
-
-    services_title: 'Our Service Areas',
-    services_sub:   'Specialized expertise for every type of fraud',
-
-    trust_title: 'Why victims trust us',
-    trust_1_title: 'Legal & Technical Expertise',
-    trust_1_text:  'Our interdisciplinary team combines forensic blockchain analysts, experienced attorneys, and compliance specialists.',
-    trust_2_title: 'Proven Track Record',
-    trust_2_text:  'We have successfully supported cases in 18 countries, with verifiable recovery outcomes for our clients.',
-    trust_3_title: 'Absolute Confidentiality',
-    trust_3_text:  'Highest data protection standards under GDPR. Your information is never shared without your explicit consent.',
-    trust_4_title: 'Free Initial Assessment',
-    trust_4_text:  'Every case is assessed at no cost. We advise you honestly about your chances and realistic expectations.',
-
-    cta_title: 'Have you lost cryptocurrency?',
-    cta_sub:   'Every minute counts. The sooner we begin analysis, the better the recovery chances.',
-    cta_btn:   'Submit Your Case Now',
-
-    about_title:    'About KRVR',
-    about_mission:  'Our Mission',
-    about_mission_text: 'KRVR – the Crypto Victims Recovery Association – was founded to provide victims of crypto fraud with a competent, transparent, and dignified point of contact. We believe fraud victims deserve access to world-class legal and technical expertise, regardless of the complexity of their case.',
-    about_vision:   'Our Vision',
-    about_vision_text: 'To become the recognized European authority on crypto asset recovery – connected with law enforcement agencies, regulators, and international compliance networks.',
-    about_values:   'Our Values',
-    about_v1: 'Transparency', about_v1t: 'Clear communication, no empty promises.',
-    about_v2: 'Integrity',    about_v2t: 'We act exclusively in the interest of our clients.',
-    about_v3: 'Expertise',    about_v3t: 'Forensics, law, and compliance at institutional level.',
-    about_v4: 'Discretion',   about_v4t: 'Absolute confidentiality is a matter of course for us.',
-    about_expertise: 'Our Expertise',
-    about_e1: 'Blockchain Forensics & Transaction Analysis',
-    about_e2: 'Cooperation with European Law Enforcement',
-    about_e3: 'GDPR-compliant Data Processing',
-    about_e4: 'AMLD5/6 Compliance & Regulatory Law',
-    about_e5: 'International Legal Assistance & Enforcement',
-    about_e6: 'Victim Protection & Psychosocial Support',
-
-    svp_title: 'Our Services',
-    svp_sub:   'Specialized help for every type of fraud',
-    sv1_title: 'Wallet Theft',
-    sv1_text:  'Forensic analysis of compromised wallets, on-chain tracing of stolen assets and coordination with exchanges for account freezing.',
-    sv2_title: 'Exchange Fraud',
-    sv2_text:  'Support for wrongful account blocks, fraudulent platforms and losses from insolvent exchanges.',
-    sv3_title: 'Phishing Attacks',
-    sv3_text:  'Identification of phishing infrastructure, forensics on compromised systems and support with criminal complaints.',
-    sv4_title: 'Investment Fraud',
-    sv4_text:  'Uncovering Ponzi schemes, fake investment platforms, and pig-butchering scams including money flow tracing.',
-    sv5_title: 'Ransomware',
-    sv5_text:  'Assessment of payment options, coordination with authorities and technical analysis of encrypted systems.',
-    sv6_title: 'Blockchain Fraud',
-    sv6_text:  'NFT fraud, DeFi exploits, rug pulls, and smart contract manipulation – we analyze and document for legal action.',
-    sv7_title: 'General Advisory',
-    sv7_text:  'Prevention consulting, security audits for individuals and companies, and training in safe cryptocurrency handling.',
-
-    contact_title:      'Get in Touch',
-    contact_sub:        'Our team typically responds within 4 hours.',
-    contact_name:       'Full Name',
-    contact_email:      'Email Address',
-    contact_subject:    'Subject (optional)',
-    contact_message:    'Your Message',
-    contact_send:       'Send Message',
-    contact_success:    'Thank you! Your message has been submitted. We will reply within 4 hours.',
-    contact_info_title: 'Contact Information',
-    contact_addr:       'Bahnhofstrasse 100, 8001 Zurich, Switzerland',
-    contact_mail:       'info@krvr-vereinigung.org',
-    contact_phone:      '+41 44 000 00 00',
-    contact_hours:      'Mon–Fri: 08:00–18:00',
-
-    faq_title: 'Frequently Asked Questions',
-    faq1_q: 'Is the initial assessment really free?',
-    faq1_a: 'Yes, absolutely. We assess your case at no cost and advise you honestly about success prospects before discussing further steps.',
-    faq2_q: 'How long does a typical case take?',
-    faq2_a: 'It depends greatly on the individual case. Simpler cases may conclude in a few weeks; complex international cases can take several months.',
-    faq3_q: 'In which countries can you help?',
-    faq3_a: 'We are active in 18 countries, with a focus on Germany, Austria, Switzerland, and other EU member states.',
-    faq4_q: 'What documents do I need?',
-    faq4_a: 'Ideally: transaction records, email correspondence with the fraudster, bank statements, and all relevant screenshots. The more evidence, the better.',
-    faq5_q: 'Do you work with law enforcement?',
-    faq5_a: 'Yes. We regularly cooperate with law enforcement agencies in several countries and can assist you in filing a criminal complaint.',
-
-    case_title:   'Submit a Case',
-    case_sub:     'Describe your case – confidential, free, and non-binding.',
-    case_step1:   'Personal Details',
-    case_step2:   'Case Details',
-    case_step3:   'Review & Submit',
-    case_name:    'Full Name',
-    case_email:   'Email Address',
-    case_phone:   'Phone (optional)',
-    case_type:    'Incident Type',
-    case_desc:    'Incident Description',
-    case_desc_ph: 'Please describe in as much detail as possible what happened. When, how, and where did you lose your cryptocurrency?',
-    case_loss:    'Estimated Loss (EUR)',
-    case_coins:   'Affected Cryptocurrencies (e.g. BTC, ETH)',
-    case_date:    'Incident Date (approx.)',
-    case_consent: 'I agree that KRVR processes my information confidentially to assess my case. My data will not be shared with third parties without my consent.',
-    case_next:    'Next',
-    case_back:    'Back',
-    case_submit:  'Submit Case',
-    case_success_title: 'Case submitted successfully!',
-    case_success_ref:   'Your case reference:',
-    case_success_text:  'We have registered your case and will contact you by email within 4 hours. Please keep your reference number ready.',
-    case_t_wallet:  'Wallet Theft',
-    case_t_exchange:'Exchange Fraud',
-    case_t_phishing:'Phishing Attack',
-    case_t_invest:  'Investment Fraud',
-    case_t_ransom:  'Ransomware',
-    case_t_block:   'Blockchain Fraud',
-    case_t_other:   'Other',
-    case_review_name:  'Name',
-    case_review_email: 'Email',
-    case_review_type:  'Incident Type',
-    case_review_loss:  'Estimated Loss',
-    case_review_desc:  'Description',
-    case_summary: 'Case Summary',
-
-    imprint_title: 'Imprint',
-    privacy_title: 'Privacy Policy',
-
-    footer_tagline: 'The trusted point of contact for victims of cryptocurrency fraud in Germany, Austria, and Switzerland.',
-    footer_legal: 'Legal',
-    footer_services: 'Services',
-    footer_rights: '© 2024 KRVR – Crypto Victims Recovery Association. All rights reserved.',
-  }
-};
-
-/* ─────────────────────────────────────────────
-   CONTEXT
-───────────────────────────────────────────── */
-const LangContext = createContext({ lang: 'de', t: k => k, setLang: () => {} });
-const useLang = () => useContext(LangContext);
-
-/* ─────────────────────────────────────────────
-   ICONS (inline SVG, no external dep)
-───────────────────────────────────────────── */
-const Icon = ({ name, size = 20, color = 'currentColor' }) => {
-  const paths = {
-    shield:      'M12 2L4 5v6c0 5.5 3.5 10.7 8 12 4.5-1.3 8-6.5 8-12V5l-8-3z',
-    check:       'M20 6L9 17l-5-5',
-    mail:        'M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2zm0 0l8 9 8-9',
-    phone:       'M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.12 1.18 2 2 0 012.11 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.29 6.29l1.68-1.68a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z',
-    clock:       'M12 2a10 10 0 100 20A10 10 0 0012 2zm0 5v5l4 2',
-    lock:        'M19 11H5a2 2 0 00-2 2v7a2 2 0 002 2h14a2 2 0 002-2v-7a2 2 0 00-2-2zm-7-4a4 4 0 018 0v4H5V7a4 4 0 014-4z',
-    globe:       'M12 2a10 10 0 100 20A10 10 0 0012 2zm0 0v20M2 12h20M4.9 4.9C6.8 6.8 9.3 8 12 8s5.2-1.2 7.1-3.1M4.9 19.1C6.8 17.2 9.3 16 12 16s5.2 1.2 7.1 3.1',
-    award:       'M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z',
-    users:       'M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M9 11a4 4 0 100-8 4 4 0 000 8zm8 4v-2a4 4 0 00-3-3.87M23 21v-2a4 4 0 00-3-3.87',
-    search:      'M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z',
-    arrowRight:  'M5 12h14M12 5l7 7-7 7',
-    chevronDown: 'M6 9l6 6 6-6',
-    chevronUp:   'M18 15l-6-6-6 6',
-    menu:        'M3 12h18M3 6h18M3 18h18',
-    x:           'M18 6L6 18M6 6l12 12',
-    alert:       'M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z M12 9v4M12 17h.01',
-    building:    'M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z M9 22V12h6v10',
-    trendUp:     'M23 6l-9.5 9.5-5-5L1 18',
-    star:        'M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z',
-    fileText:    'M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z M14 2v6h6M16 13H8M16 17H8M10 9H8',
-    mapPin:      'M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z M12 10a1 1 0 100-2 1 1 0 000 2z',
-  };
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none"
-      stroke={color} strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
-      <path d={paths[name] || ''} />
-    </svg>
-  );
-};
-
-/* ─────────────────────────────────────────────
-   NAVBAR
-───────────────────────────────────────────── */
-function Navbar({ page, setPage, lang, setLang }) {
-  const { t } = useLang();
-  const [mobileOpen, setMobileOpen] = useState(false);
-
-  const navItems = [
-    { id: 'home',     label: t('nav_home') },
-    { id: 'about',    label: t('nav_about') },
-    { id: 'services', label: t('nav_services') },
-    { id: 'contact',  label: t('nav_contact') },
-  ];
-
-  const go = (id) => { setPage(id); setMobileOpen(false); window.scrollTo(0, 0); };
-
-  return (
-    <>
-      <nav style={{ background: '#fff', borderBottom: '1px solid #d1dbe6', position: 'sticky', top: 0, zIndex: 50 }}>
-        <div style={{ maxWidth: 1200, margin: '0 auto', padding: '0 1.5rem', display: 'flex', alignItems: 'center', height: 64 }}>
-          {/* Logo */}
-          <button onClick={() => go('home')} style={{ background: 'none', border: 'none', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '0.75rem', textDecoration: 'none', flexShrink: 0 }}>
-            <span style={{ fontFamily: "'Playfair Display', serif", fontWeight: 700, fontSize: '1.4rem', color: '#102a43', letterSpacing: '-0.02em' }}>KRVR</span>
-            <span style={{ width: 1, height: 28, background: '#d1dbe6' }}></span>
-            <span style={{ fontSize: '0.65rem', color: '#627d98', fontWeight: 500, maxWidth: 160, lineHeight: 1.3 }}>
-              Kryptowährungsopfer-<br/>Rückgewinnungsvereinigung
-            </span>
-          </button>
-
-          {/* Desktop nav */}
-          <div className="desktop-nav" style={{ display: 'flex', alignItems: 'center', gap: '2rem', marginLeft: 'auto' }}>
-            {navItems.map(item => (
-              <button key={item.id} onClick={() => go(item.id)}
-                className={`nav-link ${page === item.id ? 'active' : ''}`}
-                style={{ background: 'none', border: 'none', cursor: 'pointer' }}>
-                {item.label}
-              </button>
-            ))}
-          </div>
-
-          {/* Right side */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginLeft: 'auto' }}>
-            <button className={`lang-btn ${lang === 'de' ? 'active' : ''}`}
-              onClick={() => setLang(lang === 'de' ? 'en' : 'de')}
-              title="Sprache wechseln / Switch language">
-              {t('lang_toggle')}
-            </button>
-            <button className="btn-nav" onClick={() => go('submit-case')} style={{ marginLeft: '0.25rem' }}>
-              {t('nav_case')}
-            </button>
-            {/* Hamburger */}
-            <button className="hamburger" onClick={() => setMobileOpen(!mobileOpen)} aria-label="Menu">
-              <span></span><span></span><span></span>
-            </button>
-          </div>
-        </div>
-      </nav>
-
-      {/* Mobile menu */}
-      <div className={`mobile-menu ${mobileOpen ? 'open' : ''}`}>
-        {navItems.map(item => (
-          <button key={item.id} onClick={() => go(item.id)}
-            className="nav-link"
-            style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: '1.1rem' }}>
-            {item.label}
-          </button>
-        ))}
-        <button className="btn-primary" onClick={() => go('submit-case')} style={{ width: '100%', justifyContent: 'center' }}>
-          {t('nav_case')}
+      <!-- Controls -->
+      <div class="nav-controls">
+        <!-- Theme toggle -->
+        <button class="theme-toggle" onclick="toggleTheme()" title="Dark/Light mode" aria-label="Toggle theme">
+          <span class="theme-toggle-knob">
+            <span class="theme-toggle-icon" id="theme-icon">🌙</span>
+          </span>
+        </button>
+        <!-- Language -->
+        <button class="lang-btn active" id="btn-de" onclick="setLang('de')">DE</button>
+        <button class="lang-btn"        id="btn-en" onclick="setLang('en')">EN</button>
+        <!-- CTA -->
+        <button class="btn btn-accent btn-sm" onclick="showPage('submit-case')" data-i18n="nav_case" id="nav-case-btn">Fall einreichen</button>
+        <!-- Hamburger -->
+        <button class="hamburger" onclick="toggleMobile()" aria-label="Menü">
+          <span></span><span></span><span></span>
         </button>
       </div>
-    </>
-  );
-}
+    </div>
+  </div>
+</nav>
 
-/* ─────────────────────────────────────────────
-   FOOTER
-───────────────────────────────────────────── */
-function Footer({ setPage }) {
-  const { t } = useLang();
-  const go = (id) => { setPage(id); window.scrollTo(0, 0); };
-  return (
-    <footer style={{ background: '#0a1929', color: '#fff', padding: '4rem 0 2rem' }}>
-      <div style={{ maxWidth: 1200, margin: '0 auto', padding: '0 1.5rem' }}>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '3rem', marginBottom: '3rem' }}>
-          {/* Brand */}
-          <div>
-            <div style={{ fontFamily: "'Playfair Display', serif", fontWeight: 700, fontSize: '1.5rem', color: '#fff', marginBottom: '1rem' }}>KRVR</div>
-            <p style={{ color: '#9fb3c8', fontSize: '0.875rem', lineHeight: 1.7, margin: 0 }}>{t('footer_tagline')}</p>
-            <div style={{ display: 'flex', gap: '0.5rem', marginTop: '1.25rem' }}>
-              <span className="badge" style={{ background: 'rgba(201,162,39,0.15)', color: '#c9a227' }}>DSGVO</span>
-              <span className="badge" style={{ background: 'rgba(201,162,39,0.15)', color: '#c9a227' }}>ISO 27001</span>
-            </div>
-          </div>
-          {/* Services */}
-          <div>
-            <div style={{ fontWeight: 700, fontSize: '0.8rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: '#9fb3c8', marginBottom: '1rem' }}>{t('footer_services')}</div>
-            {['sv1_title','sv2_title','sv3_title','sv4_title','sv5_title'].map(k => (
-              <div key={k}><button onClick={() => go('services')} className="footer-link" style={{ background: 'none', border: 'none', cursor: 'pointer', textAlign: 'left', padding: '0.25rem 0', display: 'block' }}>{t(k)}</button></div>
-            ))}
-          </div>
-          {/* Legal */}
-          <div>
-            <div style={{ fontWeight: 700, fontSize: '0.8rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: '#9fb3c8', marginBottom: '1rem' }}>{t('footer_legal')}</div>
-            {[['imprint','nav_imprint'],['privacy','nav_privacy']].map(([id, k]) => (
-              <div key={id}><button onClick={() => go(id)} className="footer-link" style={{ background: 'none', border: 'none', cursor: 'pointer', textAlign: 'left', padding: '0.25rem 0', display: 'block' }}>{t(k)}</button></div>
-            ))}
-          </div>
-          {/* Contact */}
-          <div>
-            <div style={{ fontWeight: 700, fontSize: '0.8rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: '#9fb3c8', marginBottom: '1rem' }}>Kontakt</div>
-            {[
-              ['mapPin', t('contact_addr')],
-              ['mail',   t('contact_mail')],
-              ['phone',  t('contact_phone')],
-              ['clock',  t('contact_hours')],
-            ].map(([icon, text]) => (
-              <div key={icon} style={{ display: 'flex', gap: '0.6rem', alignItems: 'flex-start', marginBottom: '0.6rem' }}>
-                <Icon name={icon} size={14} color="#c9a227" />
-                <span style={{ color: '#9fb3c8', fontSize: '0.8rem', lineHeight: 1.5 }}>{text}</span>
-              </div>
-            ))}
+<!-- Mobile menu -->
+<div id="mobile-menu">
+  <button class="mobile-nav-link" onclick="showPage('home');closeMobile()"     data-i18n="nav_home">Startseite</button>
+  <button class="mobile-nav-link" onclick="showPage('about');closeMobile()"    data-i18n="nav_about">Über uns</button>
+  <button class="mobile-nav-link" onclick="showPage('services');closeMobile()" data-i18n="nav_services">Leistungen</button>
+  <button class="mobile-nav-link" onclick="showPage('contact');closeMobile()"  data-i18n="nav_contact">Kontakt</button>
+  <button class="btn btn-accent btn-full" onclick="showPage('submit-case');closeMobile()" data-i18n="nav_case">Fall einreichen</button>
+</div>
+
+<!-- ════════════════════════════════════
+     HOME PAGE
+════════════════════════════════════ -->
+<div class="page active" id="page-home">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-glow"></div>
+    <div class="container">
+      <div class="hero-grid">
+
+        <!-- Left: text -->
+        <div>
+          <span class="section-tag hero-tag" data-i18n="hero_tag">KRVR — Vertrauenswürdig. Kompetent. Diskret.</span>
+          <h1 data-i18n="hero_title">Ihre vertrauenswürdige Instanz für Krypto-Rückgewinnung</h1>
+          <p data-i18n="hero_sub">Wir unterstützen Opfer von Kryptowährungs-Betrug, Wallet-Diebstahl, Phishing-Angriffen und Ransomware mit rechtlicher und technischer Expertise.</p>
+          <div class="hero-btns">
+            <button class="btn btn-accent" onclick="showPage('submit-case')" data-i18n="hero_cta">Fall kostenlos prüfen lassen</button>
+            <button class="btn btn-ghost"  onclick="showPage('services')"    data-i18n="hero_more">Mehr erfahren</button>
           </div>
         </div>
-        <div style={{ borderTop: '1px solid #1e3a52', paddingTop: '1.5rem', textAlign: 'center', color: '#627d98', fontSize: '0.8rem' }}>
-          {t('footer_rights')}
+
+        <!-- Right: mini quick-submit form -->
+        <div class="hero-form-card">
+          <div class="hero-form-title" data-i18n="quick_form_title">Kostenlose Erstprüfung</div>
+          <div class="hero-form-sub"   data-i18n="quick_form_sub">Schildern Sie Ihren Fall — vertraulich &amp; unverbindlich.</div>
+
+          <!-- Quick form — success state -->
+          <div id="quick-success" class="hidden" style="text-align:center;padding:1.5rem 0">
+            <svg width="42" height="42" viewBox="0 0 24 24" fill="none" style="stroke:var(--accent);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;display:block;margin:0 auto .75rem"><circle cx="12" cy="12" r="10"/><polyline points="9 12 11 14 15 10"/></svg>
+            <div style="font-family:'Playfair Display',serif;font-size:1rem;color:var(--text);font-weight:700;margin-bottom:.4rem" data-i18n="quick_success_title">Anfrage erhalten!</div>
+            <div style="font-size:.8rem;color:var(--text-muted)" data-i18n="quick_success_text">Wir melden uns innerhalb von 4 Stunden.</div>
+            <button class="btn btn-ghost btn-sm mt-3" onclick="resetQuickForm()" style="margin-top:1rem" data-i18n="quick_reset">Neue Anfrage</button>
+          </div>
+
+          <!-- Quick form — input state -->
+          <form id="quick-form" onsubmit="submitQuickForm(event)">
+            <div class="form-row">
+              <div class="form-group">
+                <label data-i18n="quick_firstname">Vorname *</label>
+                <input type="text" id="qf-first" required/>
+              </div>
+              <div class="form-group">
+                <label data-i18n="quick_lastname">Nachname *</label>
+                <input type="text" id="qf-last" required/>
+              </div>
+            </div>
+            <div class="form-group">
+              <label data-i18n="quick_email">E-Mail-Adresse *</label>
+              <input type="email" id="qf-email" required/>
+            </div>
+            <div class="form-group">
+              <label data-i18n="quick_phone">Telefon (optional)</label>
+              <input type="tel" id="qf-phone"/>
+            </div>
+            <button type="submit" class="btn btn-accent btn-full" id="qf-submit">
+              <span data-i18n="quick_submit">Anfrage senden</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+            <div style="font-size:.72rem;color:var(--text-dim);text-align:center;margin-top:.7rem" data-i18n="quick_disclaimer">Kostenlos · Vertraulich · Keine Weitergabe</div>
+          </form>
+        </div>
+
+      </div><!-- /hero-grid -->
+    </div>
+  </section>
+
+  <!-- Stats bar -->
+  <section class="stats-bar">
+    <div class="container">
+      <div class="grid-4">
+        <div class="stat-item">
+          <div class="stat-value">1.200+</div>
+          <div class="stat-label" data-i18n="stat_cases">Geprüfte Fälle</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value">18</div>
+          <div class="stat-label" data-i18n="stat_countries">Länder</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value">€4,3M+</div>
+          <div class="stat-label" data-i18n="stat_recovered">Wiederhergestellte Werte</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value">&lt; 4 h</div>
+          <div class="stat-label" data-i18n="stat_response">Ø Erstantwort</div>
         </div>
       </div>
-    </footer>
-  );
-}
-
-/* ─────────────────────────────────────────────
-   HOME PAGE
-───────────────────────────────────────────── */
-function HomePage({ setPage }) {
-  const { t } = useLang();
-  const go = (id) => { setPage(id); window.scrollTo(0, 0); };
-
-  const stats = [
-    { value: '1,200+', key: 'stat_cases', icon: 'fileText' },
-    { value: '18',     key: 'stat_countries', icon: 'globe' },
-    { value: '€4.3M+', key: 'stat_recovered', icon: 'trendUp' },
-    { value: '< 4 h',  key: 'stat_response', icon: 'clock' },
-  ];
-
-  const services = [
-    { icon: 'lock',     tk: 'sv1' },
-    { icon: 'building', tk: 'sv2' },
-    { icon: 'alert',    tk: 'sv3' },
-    { icon: 'trendUp',  tk: 'sv4' },
-    { icon: 'shield',   tk: 'sv5' },
-    { icon: 'globe',    tk: 'sv6' },
-  ];
-
-  const trust = ['trust_1','trust_2','trust_3','trust_4'];
-  const trustIcons = ['award','star','lock','check'];
-
-  const testimonials = [
-    { quote: '"Nach dem Verlust von 3 BTC durch einen Phishing-Angriff hat uns die KRVR binnen 6 Wochen zu einem erfolgreichen Strafverfahren und teilweiser Rückgewinnung verholfen."', name: 'M. K., Frankfurt', role: 'Privatanleger' },
-    { quote: '"Das Team war zu jeder Zeit erreichbar, transparent und hat uns durch einen unglaublich stressigen Prozess geleitet. Ich kann KRVR jedem empfehlen, der sich in einer ähnlichen Situation befindet."', name: 'S. H., Wien', role: 'Unternehmerin' },
-  ];
-
-  return (
-    <div>
-      {/* Hero */}
-      <section className="hero-pattern" style={{ position: 'relative', overflow: 'hidden', padding: '5rem 0 6rem' }}>
-        <div className="hero-glow"></div>
-        <div style={{ maxWidth: 1200, margin: '0 auto', padding: '0 1.5rem', position: 'relative', zIndex: 1 }}>
-          <div style={{ maxWidth: 700 }}>
-            <div className="section-subtitle" style={{ color: '#c9a227' }}>KRVR — Vertrauenswürdig. Kompetent. Diskret.</div>
-            <h1 style={{ fontFamily: "'Playfair Display', serif", fontWeight: 700, fontSize: 'clamp(2rem, 5vw, 3.5rem)', color: '#fff', lineHeight: 1.18, marginBottom: '1.5rem', marginTop: 0 }}>
-              {t('hero_title')}
-            </h1>
-            <p style={{ color: 'rgba(255,255,255,0.82)', fontSize: '1.1rem', lineHeight: 1.75, marginBottom: '2.5rem', maxWidth: 580 }}>
-              {t('hero_sub')}
-            </p>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem' }}>
-              <button className="btn-primary" onClick={() => go('submit-case')}>{t('hero_cta')}</button>
-              <button className="btn-outline" onClick={() => go('services')}>{t('hero_more')}</button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Stats bar */}
-      <section style={{ background: '#fff', borderBottom: '1px solid #d1dbe6', padding: '2.5rem 0' }}>
-        <div style={{ maxWidth: 1200, margin: '0 auto', padding: '0 1.5rem' }}>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '2rem' }}>
-            {stats.map(s => (
-              <div key={s.key} className="stat-card" style={{ paddingTop: '1rem' }}>
-                <div style={{ fontFamily: "'Playfair Display', serif", fontWeight: 700, fontSize: '2rem', color: '#102a43', marginBottom: '0.25rem' }}>{s.value}</div>
-                <div style={{ fontSize: '0.8rem', fontWeight: 600, letterSpacing: '0.07em', textTransform: 'uppercase', color: '#627d98' }}>{t(s.key)}</div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Services overview */}
-      <section style={{ padding: '5rem 0', background: '#f8f9fb' }}>
-        <div style={{ maxWidth: 1200, margin: '0 auto', padding: '0 1.5rem' }}>
-          <div style={{ textAlign: 'center', marginBottom: '3rem' }}>
-            <div className="section-subtitle">{t('services_sub')}</div>
-            <div className="gold-bar" style={{ margin: '0 auto 1rem' }}></div>
-            <h2 style={{ fontFamily: "'Playfair Display', serif", fontWeight: 700, fontSize: 'clamp(1.6rem, 3vw, 2.2rem)', color: '#102a43', margin: 0 }}>{t('services_title')}</h2>
-          </div>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '1.5rem' }}>
-            {services.map(s => (
-              <div key={s.tk} className="service-card" style={{ background: '#fff', border: '1px solid #d1dbe6', borderRadius: 6, padding: '1.75rem', cursor: 'pointer' }} onClick={() => go('services')}>
-                <div style={{ width: 44, height: 44, background: 'rgba(16,42,67,0.06)', borderRadius: 6, display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '1rem' }}>
-                  <Icon name={s.icon} size={22} color="#102a43" />
-                </div>
-                <h3 style={{ fontFamily: "'Playfair Display', serif", fontWeight: 700, fontSize: '1.05rem', color: '#102a43', marginTop: 0, marginBottom: '0.5rem' }}>{t(s.tk + '_title')}</h3>
-                <p style={{ color: '#486581', fontSize: '0.875rem', lineHeight: 1.65, margin: 0 }}>{t(s.tk + '_text')}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Trust section */}
-      <section style={{ padding: '5rem 0', background: '#fff' }}>
-        <div style={{ maxWidth: 1200, margin: '0 auto', padding: '0 1.5rem' }}>
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '4rem', alignItems: 'center' }}>
-            <div>
-              <div className="section-subtitle">{t('trust_title')}</div>
-              <div className="gold-bar"></div>
-              <h2 style={{ fontFamily: "'Playfair Display', serif", fontWeight: 700, fontSize: 'clamp(1.6rem, 3vw, 2.2rem)', color: '#102a43', margin: '0 0 2rem' }}>{t('trust_title')}</h2>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '1.75rem' }}>
-                {trust.map((k, i) => (
-                  <div key={k} className="trust-item">
-                    <div className="trust-icon"><Icon name={trustIcons[i]} size={20} color="#c9a227" /></div>
-                    <div>
-                      <div style={{ fontWeight: 700, fontSize: '0.95rem', color: '#102a43', marginBottom: '0.3rem' }}>{t(k + '_title')}</div>
-                      <div style={{ fontSize: '0.875rem', color: '#486581', lineHeight: 1.65 }}>{t(k + '_text')}</div>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-            <div>
-              {testimonials.map((tm, i) => (
-                <div key={i} className="testimonial-card" style={{ marginBottom: i < testimonials.length - 1 ? '1.5rem' : 0 }}>
-                  <p style={{ fontStyle: 'italic', color: '#334e68', fontSize: '0.9rem', lineHeight: 1.7, margin: '0 0 1rem' }}>{tm.quote}</p>
-                  <div style={{ fontWeight: 700, fontSize: '0.85rem', color: '#102a43' }}>{tm.name}</div>
-                  <div style={{ fontSize: '0.8rem', color: '#627d98' }}>{tm.role}</div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* CTA Band */}
-      <section style={{ background: '#102a43', padding: '4rem 0' }}>
-        <div style={{ maxWidth: 1200, margin: '0 auto', padding: '0 1.5rem', textAlign: 'center' }}>
-          <div className="section-subtitle">{t('cta_title')}</div>
-          <h2 style={{ fontFamily: "'Playfair Display', serif", fontWeight: 700, fontSize: 'clamp(1.5rem, 3vw, 2.2rem)', color: '#fff', margin: '0.5rem 0 1rem' }}>{t('cta_title')}</h2>
-          <p style={{ color: 'rgba(255,255,255,0.75)', fontSize: '1rem', marginBottom: '2rem', maxWidth: 500, margin: '0 auto 2rem' }}>{t('cta_sub')}</p>
-          <button className="btn-primary" onClick={() => go('submit-case')}>{t('cta_btn')}</button>
-        </div>
-      </section>
     </div>
-  );
-}
+  </section>
 
-/* ─────────────────────────────────────────────
-   ABOUT PAGE
-───────────────────────────────────────────── */
-function AboutPage() {
-  const { t } = useLang();
-  const values = ['v1','v2','v3','v4'];
-  const valIcons = ['globe','shield','award','lock'];
-  const expertise = ['e1','e2','e3','e4','e5','e6'];
-  return (
-    <div>
-      {/* Header */}
-      <section style={{ background: '#102a43', padding: '4rem 0' }}>
-        <div style={{ maxWidth: 1200, margin: '0 auto', padding: '0 1.5rem' }}>
-          <div className="section-subtitle">{t('about_title')}</div>
-          <h1 style={{ fontFamily: "'Playfair Display', serif", fontWeight: 700, fontSize: 'clamp(2rem, 4vw, 3rem)', color: '#fff', margin: '0.5rem 0 0' }}>{t('about_title')}</h1>
+  <!-- Services overview -->
+  <section class="section section-light">
+    <div class="container">
+      <div class="text-center mb-4">
+        <span class="section-tag" data-i18n="services_tag">Spezialisierte Expertise</span>
+        <span class="accent-rule" style="margin:0 auto .8rem"></span>
+        <h2 class="section-title" data-i18n="services_title">Unsere Leistungsbereiche</h2>
+      </div>
+      <div class="grid-auto">
+        <div class="card card-hover" onclick="showPage('services')">
+          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="icon-accent"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg></div>
+          <h3 class="card-title" data-i18n="sv1_title">Wallet-Diebstahl</h3>
+          <p class="card-text" data-i18n="sv1_text">Forensische Analyse kompromittierter Wallets und On-Chain-Verfolgung gestohlener Vermögenswerte.</p>
         </div>
-      </section>
-
-      <section style={{ padding: '5rem 0', background: '#fff' }}>
-        <div style={{ maxWidth: 1200, margin: '0 auto', padding: '0 1.5rem' }}>
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '4rem', marginBottom: '4rem' }}>
-            <div>
-              <div className="gold-bar"></div>
-              <h2 style={{ fontFamily: "'Playfair Display', serif", fontWeight: 700, fontSize: '1.75rem', color: '#102a43', marginTop: 0 }}>{t('about_mission')}</h2>
-              <p style={{ color: '#486581', fontSize: '0.95rem', lineHeight: 1.8 }}>{t('about_mission_text')}</p>
-            </div>
-            <div>
-              <div className="gold-bar"></div>
-              <h2 style={{ fontFamily: "'Playfair Display', serif", fontWeight: 700, fontSize: '1.75rem', color: '#102a43', marginTop: 0 }}>{t('about_vision')}</h2>
-              <p style={{ color: '#486581', fontSize: '0.95rem', lineHeight: 1.8 }}>{t('about_vision_text')}</p>
-            </div>
-          </div>
-
-          {/* Values */}
-          <div style={{ marginBottom: '4rem' }}>
-            <h2 style={{ fontFamily: "'Playfair Display', serif", fontWeight: 700, fontSize: '1.75rem', color: '#102a43', marginBottom: '2rem' }}>{t('about_values')}</h2>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1.5rem' }}>
-              {values.map((v, i) => (
-                <div key={v} style={{ background: '#f8f9fb', border: '1px solid #d1dbe6', borderTop: '3px solid #c9a227', borderRadius: 6, padding: '1.5rem' }}>
-                  <Icon name={valIcons[i]} size={24} color="#102a43" />
-                  <h3 style={{ fontFamily: "'Playfair Display', serif", fontWeight: 700, fontSize: '1.1rem', color: '#102a43', margin: '0.75rem 0 0.5rem' }}>{t('about_' + v)}</h3>
-                  <p style={{ color: '#486581', fontSize: '0.875rem', margin: 0, lineHeight: 1.6 }}>{t('about_' + v + 't')}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Expertise */}
-          <div>
-            <h2 style={{ fontFamily: "'Playfair Display', serif", fontWeight: 700, fontSize: '1.75rem', color: '#102a43', marginBottom: '1.5rem' }}>{t('about_expertise')}</h2>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '0.75rem' }}>
-              {expertise.map(e => (
-                <div key={e} style={{ display: 'flex', alignItems: 'flex-start', gap: '0.75rem', padding: '1rem', background: '#fff', border: '1px solid #d1dbe6', borderRadius: 6 }}>
-                  <Icon name="check" size={18} color="#c9a227" />
-                  <span style={{ fontSize: '0.9rem', color: '#334e68', fontWeight: 500 }}>{t('about_' + e)}</span>
-                </div>
-              ))}
-            </div>
-          </div>
+        <div class="card card-hover" onclick="showPage('services')">
+          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="icon-accent"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
+          <h3 class="card-title" data-i18n="sv2_title">Exchange-Betrug</h3>
+          <p class="card-text" data-i18n="sv2_text">Unterstützung bei betrügerischen Plattformen und Verlusten durch insolvent gegangene Exchanges.</p>
         </div>
-      </section>
+        <div class="card card-hover" onclick="showPage('services')">
+          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="icon-accent"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
+          <h3 class="card-title" data-i18n="sv3_title">Phishing-Angriffe</h3>
+          <p class="card-text" data-i18n="sv3_text">Identifikation von Phishing-Infrastrukturen und forensische Analyse kompromittierter Systeme.</p>
+        </div>
+        <div class="card card-hover" onclick="showPage('services')">
+          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="icon-accent"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></div>
+          <h3 class="card-title" data-i18n="sv4_title">Investmentbetrug</h3>
+          <p class="card-text" data-i18n="sv4_text">Aufdeckung von Ponzi-Schemata und Fake-Investment-Plattformen inklusive Rückverfolgung der Geldflüsse.</p>
+        </div>
+        <div class="card card-hover" onclick="showPage('services')">
+          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="icon-accent"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+          <h3 class="card-title" data-i18n="sv5_title">Ransomware</h3>
+          <p class="card-text" data-i18n="sv5_text">Beurteilung der Optionen, Koordination mit Behörden und technische Analyse verschlüsselter Systeme.</p>
+        </div>
+        <div class="card card-hover" onclick="showPage('services')">
+          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="icon-accent"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 010 20M12 2a15.3 15.3 0 000 20"/></svg></div>
+          <h3 class="card-title" data-i18n="sv6_title">Blockchain-Betrug</h3>
+          <p class="card-text" data-i18n="sv6_text">NFT-Betrug, DeFi-Exploits, Rug Pulls — wir analysieren und dokumentieren für rechtliche Schritte.</p>
+        </div>
+      </div>
     </div>
-  );
-}
+  </section>
 
-/* ─────────────────────────────────────────────
-   SERVICES PAGE
-───────────────────────────────────────────── */
-function ServicesPage({ setPage }) {
-  const { t } = useLang();
-  const go = (id) => { setPage(id); window.scrollTo(0, 0); };
-  const services = [
-    { icon: 'lock',     tk: 'sv1', badge: 'wallet_theft' },
-    { icon: 'building', tk: 'sv2', badge: 'exchange_scam' },
-    { icon: 'alert',    tk: 'sv3', badge: 'phishing' },
-    { icon: 'trendUp',  tk: 'sv4', badge: 'investment_scam' },
-    { icon: 'shield',   tk: 'sv5', badge: 'ransomware' },
-    { icon: 'globe',    tk: 'sv6', badge: 'blockchain_fraud' },
-    { icon: 'users',    tk: 'sv7', badge: 'advisory' },
-  ];
-  return (
-    <div>
-      <section style={{ background: '#102a43', padding: '4rem 0' }}>
-        <div style={{ maxWidth: 1200, margin: '0 auto', padding: '0 1.5rem' }}>
-          <div className="section-subtitle">{t('svp_sub')}</div>
-          <h1 style={{ fontFamily: "'Playfair Display', serif", fontWeight: 700, fontSize: 'clamp(2rem, 4vw, 3rem)', color: '#fff', margin: '0.5rem 0 0' }}>{t('svp_title')}</h1>
-        </div>
-      </section>
-      <section style={{ padding: '5rem 0', background: '#f8f9fb' }}>
-        <div style={{ maxWidth: 1200, margin: '0 auto', padding: '0 1.5rem' }}>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '1.5rem' }}>
-            {services.map(s => (
-              <div key={s.tk} className="service-card" style={{ background: '#fff', border: '1px solid #d1dbe6', borderRadius: 6, padding: '2rem' }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '1rem' }}>
-                  <div style={{ width: 48, height: 48, background: 'rgba(16,42,67,0.06)', borderRadius: 6, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-                    <Icon name={s.icon} size={24} color="#102a43" />
-                  </div>
-                  <h3 style={{ fontFamily: "'Playfair Display', serif", fontWeight: 700, fontSize: '1.1rem', color: '#102a43', margin: 0 }}>{t(s.tk + '_title')}</h3>
-                </div>
-                <p style={{ color: '#486581', fontSize: '0.875rem', lineHeight: 1.7, margin: '0 0 1.25rem' }}>{t(s.tk + '_text')}</p>
-                <button className="btn-primary" onClick={() => go('submit-case')} style={{ fontSize: '0.8rem', padding: '0.5rem 1rem' }}>
-                  {t('nav_case')} →
-                </button>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-    </div>
-  );
-}
-
-/* ─────────────────────────────────────────────
-   CONTACT PAGE
-───────────────────────────────────────────── */
-function ContactPage() {
-  const { t } = useLang();
-  const [form, setForm] = useState({ name: '', email: '', subject: '', message: '' });
-  const [status, setStatus] = useState('idle');
-  const [openFaq, setOpenFaq] = useState(null);
-
-  const faqs = ['faq1','faq2','faq3','faq4','faq5'];
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    if (!form.name || !form.email || !form.message) return;
-    setStatus('loading');
-    setTimeout(() => setStatus('success'), 1200);
-  };
-
-  return (
-    <div>
-      <section style={{ background: '#102a43', padding: '4rem 0' }}>
-        <div style={{ maxWidth: 1200, margin: '0 auto', padding: '0 1.5rem' }}>
-          <div className="section-subtitle">{t('contact_sub')}</div>
-          <h1 style={{ fontFamily: "'Playfair Display', serif", fontWeight: 700, fontSize: 'clamp(2rem, 4vw, 3rem)', color: '#fff', margin: '0.5rem 0 0' }}>{t('contact_title')}</h1>
-        </div>
-      </section>
-
-      <section style={{ padding: '5rem 0', background: '#f8f9fb' }}>
-        <div style={{ maxWidth: 1200, margin: '0 auto', padding: '0 1.5rem' }}>
-          <div style={{ display: 'grid', gridTemplateColumns: '3fr 2fr', gap: '3rem' }}>
-            {/* Form */}
-            <div style={{ background: '#fff', border: '1px solid #d1dbe6', borderRadius: 6, padding: '2.5rem' }}>
-              {status === 'success' ? (
-                <div className="success-box">
-                  <Icon name="check" size={36} color="#2d7a58" />
-                  <h3 style={{ fontFamily: "'Playfair Display', serif", color: '#1a4a35', margin: '1rem 0 0.5rem' }}>Erfolgreich gesendet</h3>
-                  <p style={{ color: '#2d5a45', fontSize: '0.9rem' }}>{t('contact_success')}</p>
-                </div>
-              ) : (
-                <form onSubmit={handleSubmit}>
-                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
-                    <div className="form-group">
-                      <label>{t('contact_name')} *</label>
-                      <input value={form.name} onChange={e => setForm({...form, name: e.target.value})} required />
-                    </div>
-                    <div className="form-group">
-                      <label>{t('contact_email')} *</label>
-                      <input type="email" value={form.email} onChange={e => setForm({...form, email: e.target.value})} required />
-                    </div>
-                  </div>
-                  <div className="form-group">
-                    <label>{t('contact_subject')}</label>
-                    <input value={form.subject} onChange={e => setForm({...form, subject: e.target.value})} />
-                  </div>
-                  <div className="form-group">
-                    <label>{t('contact_message')} *</label>
-                    <textarea rows={6} value={form.message} onChange={e => setForm({...form, message: e.target.value})} required style={{ resize: 'vertical' }} />
-                  </div>
-                  <button type="submit" className="btn-primary" disabled={status === 'loading'} style={{ width: '100%', justifyContent: 'center', padding: '0.8rem' }}>
-                    {status === 'loading' ? '...' : t('contact_send')}
-                  </button>
-                </form>
-              )}
+  <!-- Trust + Testimonials -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="grid-2" style="align-items:center">
+        <div>
+          <span class="section-tag" data-i18n="trust_tag">Warum uns Betroffene vertrauen</span>
+          <span class="accent-rule"></span>
+          <h2 class="section-title mb-4" data-i18n="trust_title">Vertrauen durch Kompetenz</h2>
+          <div style="display:flex;flex-direction:column;gap:1.75rem">
+            <div class="trust-item">
+              <div class="trust-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="icon-accent"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+              <div><div class="trust-title" data-i18n="trust_1_title">Rechtliche &amp; Technische Expertise</div><div class="trust-text" data-i18n="trust_1_text">Unser interdisziplinäres Team vereint forensische Blockchain-Analysten, erfahrene Rechtsanwälte und Compliance-Spezialisten.</div></div>
             </div>
-
-            {/* Info + FAQ */}
-            <div>
-              <div style={{ background: '#fff', border: '1px solid #d1dbe6', borderRadius: 6, padding: '2rem', marginBottom: '1.5rem' }}>
-                <h3 style={{ fontFamily: "'Playfair Display', serif", fontWeight: 700, fontSize: '1.1rem', color: '#102a43', marginTop: 0 }}>{t('contact_info_title')}</h3>
-                {[
-                  ['mapPin', t('contact_addr')],
-                  ['mail',   t('contact_mail')],
-                  ['phone',  t('contact_phone')],
-                  ['clock',  t('contact_hours')],
-                ].map(([icon, text]) => (
-                  <div key={icon} style={{ display: 'flex', gap: '0.75rem', alignItems: 'flex-start', marginBottom: '0.9rem' }}>
-                    <Icon name={icon} size={16} color="#c9a227" />
-                    <span style={{ fontSize: '0.875rem', color: '#486581', lineHeight: 1.5 }}>{text}</span>
-                  </div>
-                ))}
-              </div>
-
-              {/* FAQ */}
-              <div style={{ background: '#fff', border: '1px solid #d1dbe6', borderRadius: 6, padding: '2rem' }}>
-                <h3 style={{ fontFamily: "'Playfair Display', serif", fontWeight: 700, fontSize: '1.1rem', color: '#102a43', marginTop: 0, marginBottom: '0.5rem' }}>{t('faq_title')}</h3>
-                {faqs.map(fk => (
-                  <div key={fk} className="accordion-item">
-                    <button className="accordion-btn" onClick={() => setOpenFaq(openFaq === fk ? null : fk)}>
-                      <span>{t(fk + '_q')}</span>
-                      <Icon name={openFaq === fk ? 'chevronUp' : 'chevronDown'} size={16} />
-                    </button>
-                    <div className={`accordion-content ${openFaq === fk ? 'open' : ''}`}>{t(fk + '_a')}</div>
-                  </div>
-                ))}
-              </div>
+            <div class="trust-item">
+              <div class="trust-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="icon-accent"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+              <div><div class="trust-title" data-i18n="trust_2_title">Nachgewiesene Erfolge</div><div class="trust-text" data-i18n="trust_2_text">Wir haben bereits in 18 Ländern erfolgreich Fälle begleitet – mit nachweisbaren Rückgewinnungserfolgen.</div></div>
+            </div>
+            <div class="trust-item">
+              <div class="trust-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="icon-accent"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg></div>
+              <div><div class="trust-title" data-i18n="trust_3_title">Absolute Vertraulichkeit</div><div class="trust-text" data-i18n="trust_3_text">Höchste Datenschutzstandards nach DSGVO. Ihre Informationen werden niemals ohne Ihre ausdrückliche Zustimmung weitergegeben.</div></div>
+            </div>
+            <div class="trust-item">
+              <div class="trust-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="icon-accent"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <div><div class="trust-title" data-i18n="trust_4_title">Kostenlose Erstprüfung</div><div class="trust-text" data-i18n="trust_4_text">Jeder Fall wird zunächst kostenfrei geprüft. Wir beraten Sie ehrlich über Chancen und realistische Erwartungen.</div></div>
             </div>
           </div>
         </div>
-      </section>
+        <div class="gap-col">
+          <div class="testimonial">
+            <blockquote data-i18n="testimonial_1">"Nach dem Verlust von 3 BTC durch einen Phishing-Angriff hat uns die KRVR binnen 6 Wochen zu einem erfolgreichen Strafverfahren und teilweiser Rückgewinnung verholfen."</blockquote>
+            <div class="testimonial-name">M. K., Frankfurt</div><div class="testimonial-role">Privatanleger</div>
+          </div>
+          <div class="testimonial">
+            <blockquote data-i18n="testimonial_2">"Das Team war zu jeder Zeit erreichbar, transparent und professionell. Ich kann KRVR jedem empfehlen, der sich in einer ähnlichen Situation befindet."</blockquote>
+            <div class="testimonial-name">S. H., Wien</div><div class="testimonial-role">Unternehmerin</div>
+          </div>
+          <div class="testimonial">
+            <blockquote data-i18n="testimonial_3">"Innerhalb von 48 Stunden hatte ich eine klare Einschätzung meines Falls. Sachlich, kompetent, ohne leere Versprechungen."</blockquote>
+            <div class="testimonial-name">T. B., Zürich</div><div class="testimonial-role">Freiberufler</div>
+          </div>
+        </div>
+      </div>
     </div>
-  );
-}
+  </section>
 
-/* ─────────────────────────────────────────────
-   SUBMIT CASE PAGE (multi-step)
-───────────────────────────────────────────── */
-function SubmitCasePage() {
-  const { t } = useLang();
-  const [step, setStep] = useState(1);
-  const [submitted, setSubmitted] = useState(false);
-  const [caseRef, setCaseRef] = useState('');
-  const [data, setData] = useState({
-    name: '', email: '', phone: '',
-    caseType: '', description: '', estimatedLossEur: '', cryptoCurrencies: '', incidentDate: '',
-    consent: false,
-  });
+  <!-- CTA Band -->
+  <section class="cta-band">
+    <div class="container">
+      <span class="section-tag" style="color:rgba(255,255,255,.75)" data-i18n="cta_tag">Jetzt handeln</span>
+      <h2 data-i18n="cta_title">Haben Sie Kryptowährungen verloren?</h2>
+      <p data-i18n="cta_sub">Jede Minute zählt. Je früher wir mit der Analyse beginnen, desto höher die Erfolgschancen.</p>
+      <button class="btn" style="background:#fff;color:var(--accent);font-weight:700" onclick="showPage('submit-case')" data-i18n="cta_btn">Fall jetzt einreichen</button>
+    </div>
+  </section>
 
-  const genRef = () => {
-    const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-    let r = 'KRVR-2024-';
-    for (let i = 0; i < 6; i++) r += chars[Math.floor(Math.random() * chars.length)];
-    return r;
-  };
+</div><!-- /page-home -->
 
-  const caseTypes = [
-    ['wallet_theft', t('case_t_wallet')],
-    ['exchange_scam', t('case_t_exchange')],
-    ['phishing', t('case_t_phishing')],
-    ['investment_scam', t('case_t_invest')],
-    ['ransomware', t('case_t_ransom')],
-    ['blockchain_fraud', t('case_t_block')],
-    ['other', t('case_t_other')],
-  ];
+<!-- ════════════════════════════════════
+     ABOUT PAGE
+════════════════════════════════════ -->
+<div class="page" id="page-about">
+  <div class="page-header">
+    <div class="container">
+      <span class="section-tag" data-i18n="about_tag">Die Vereinigung</span>
+      <h1 data-i18n="about_title">Über die KRVR</h1>
+    </div>
+  </div>
+  <section class="section section-alt">
+    <div class="container">
+      <div class="grid-2 mb-4">
+        <div>
+          <span class="accent-rule"></span>
+          <h2 style="font-size:1.5rem;color:var(--text);margin-bottom:1rem;font-family:'Playfair Display',serif" data-i18n="about_mission">Unsere Mission</h2>
+          <p style="color:var(--text-muted);line-height:1.8" data-i18n="about_mission_text">Die KRVR wurde gegründet, um Opfern von Krypto-Betrug eine kompetente, transparente und würdevolle Anlaufstelle zu bieten. Wir glauben, dass Betrugsopfer Zugang zu erstklassiger rechtlicher und technischer Expertise verdienen — unabhängig von der Komplexität ihres Falles.</p>
+        </div>
+        <div>
+          <span class="accent-rule"></span>
+          <h2 style="font-size:1.5rem;color:var(--text);margin-bottom:1rem;font-family:'Playfair Display',serif" data-i18n="about_vision">Unsere Vision</h2>
+          <p style="color:var(--text-muted);line-height:1.8" data-i18n="about_vision_text">Eine europäische Anlaufstelle, die als anerkannte Autorität im Bereich Krypto-Rückgewinnung gilt — vernetzt mit Strafverfolgungsbehörden, Regulatoren und internationalen Compliance-Netzwerken.</p>
+        </div>
+      </div>
+      <h2 class="section-title mb-3" data-i18n="about_values">Unsere Werte</h2>
+      <div class="grid-4 mb-4">
+        <div class="value-card"><div class="value-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="icon-accent"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 010 20M12 2a15.3 15.3 0 000 20"/></svg></div><h3 class="value-title" data-i18n="about_v1">Transparenz</h3><p class="value-text" data-i18n="about_v1t">Klare Kommunikation, keine leeren Versprechen.</p></div>
+        <div class="value-card"><div class="value-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="icon-accent"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><h3 class="value-title" data-i18n="about_v2">Integrität</h3><p class="value-text" data-i18n="about_v2t">Wir handeln ausschließlich im Interesse unserer Mandanten.</p></div>
+        <div class="value-card"><div class="value-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="icon-accent"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div><h3 class="value-title" data-i18n="about_v3">Expertise</h3><p class="value-text" data-i18n="about_v3t">Forensik, Recht und Compliance auf Institutionsniveau.</p></div>
+        <div class="value-card"><div class="value-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="icon-accent"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg></div><h3 class="value-title" data-i18n="about_v4">Diskretion</h3><p class="value-text" data-i18n="about_v4t">Absolute Vertraulichkeit ist für uns selbstverständlich.</p></div>
+      </div>
+      <h2 class="section-title mb-3" data-i18n="about_expertise">Unsere Expertise</h2>
+      <div class="grid-auto">
+        <div class="expertise-item"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-accent"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="about_e1">Blockchain-Forensik &amp; Transaktionsanalyse</span></div>
+        <div class="expertise-item"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-accent"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="about_e2">Kooperation mit europäischen Strafverfolgungsbehörden</span></div>
+        <div class="expertise-item"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-accent"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="about_e3">DSGVO-konforme Datenverarbeitung</span></div>
+        <div class="expertise-item"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-accent"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="about_e4">AMLD5/6 Compliance &amp; Regulierungsrecht</span></div>
+        <div class="expertise-item"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-accent"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="about_e5">Internationale Rechtshilfe &amp; Vollstreckung</span></div>
+        <div class="expertise-item"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-accent"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="about_e6">Opferschutz &amp; psychosoziale Begleitung</span></div>
+      </div>
+    </div>
+  </section>
+</div>
 
-  const step1Valid = data.name.length >= 2 && data.email.includes('@');
-  const step2Valid = data.caseType && data.description.length >= 20 && data.estimatedLossEur && data.consent;
+<!-- ════════════════════════════════════
+     SERVICES PAGE
+════════════════════════════════════ -->
+<div class="page" id="page-services">
+  <div class="page-header">
+    <div class="container">
+      <span class="section-tag" data-i18n="svp_tag">Spezialisierte Hilfe</span>
+      <h1 data-i18n="svp_title">Unsere Leistungen</h1>
+    </div>
+  </div>
+  <section class="section section-light">
+    <div class="container">
+      <div class="grid-auto">
+        <div class="card card-hover" onclick="showPage('submit-case')"><div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="icon-accent"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg></div><h3 class="card-title" data-i18n="sv1_title">Wallet-Diebstahl</h3><p class="card-text" data-i18n="sv1_full">Forensische Analyse kompromittierter Wallets, Nachverfolgung gestohlener Vermögenswerte on-chain und Koordination mit Exchanges zur Kontosperrung. Wir sichern Beweise und koordinieren mit den zuständigen Behörden.</p><button class="btn btn-accent btn-sm mt-3" data-i18n="sv_cta">Fall einreichen →</button></div>
+        <div class="card card-hover" onclick="showPage('submit-case')"><div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="icon-accent"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div><h3 class="card-title" data-i18n="sv2_title">Exchange-Betrug</h3><p class="card-text" data-i18n="sv2_full">Unterstützung bei unrechtmäßigen Kontosperrungen, betrügerischen Plattformen und Verlusten durch insolvent gegangene Exchanges. Wir kennen die rechtlichen Wege zur Rückforderung.</p><button class="btn btn-accent btn-sm mt-3" data-i18n="sv_cta">Fall einreichen →</button></div>
+        <div class="card card-hover" onclick="showPage('submit-case')"><div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="icon-accent"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div><h3 class="card-title" data-i18n="sv3_title">Phishing-Angriffe</h3><p class="card-text" data-i18n="sv3_full">Identifikation von Phishing-Infrastrukturen, forensische Analyse kompromittierter Systeme und vollständige Unterstützung bei der Strafanzeige sowie Beweissicherung.</p><button class="btn btn-accent btn-sm mt-3" data-i18n="sv_cta">Fall einreichen →</button></div>
+        <div class="card card-hover" onclick="showPage('submit-case')"><div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="icon-accent"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></div><h3 class="card-title" data-i18n="sv4_title">Investmentbetrug</h3><p class="card-text" data-i18n="sv4_full">Aufdeckung von Ponzi-Schemata, Fake-Investment-Plattformen und Pig-Butchering-Scams inklusive vollständiger Rückverfolgung der Geldflüsse für rechtliche Schritte.</p><button class="btn btn-accent btn-sm mt-3" data-i18n="sv_cta">Fall einreichen →</button></div>
+        <div class="card card-hover" onclick="showPage('submit-case')"><div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="icon-accent"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><h3 class="card-title" data-i18n="sv5_title">Ransomware</h3><p class="card-text" data-i18n="sv5_full">Beurteilung der Zahlungsoptionen, Koordination mit Strafverfolgungsbehörden und technische Analyse verschlüsselter Systeme. Wir helfen Ihnen, die beste Entscheidung zu treffen.</p><button class="btn btn-accent btn-sm mt-3" data-i18n="sv_cta">Fall einreichen →</button></div>
+        <div class="card card-hover" onclick="showPage('submit-case')"><div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="icon-accent"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 010 20M12 2a15.3 15.3 0 000 20"/></svg></div><h3 class="card-title" data-i18n="sv6_title">Blockchain-Betrug</h3><p class="card-text" data-i18n="sv6_full">NFT-Betrug, DeFi-Exploits, Rug Pulls und Smart-Contract-Manipulationen — wir analysieren und dokumentieren lückenlos für rechtliche Schritte und Strafanzeigen.</p><button class="btn btn-accent btn-sm mt-3" data-i18n="sv_cta">Fall einreichen →</button></div>
+        <div class="card card-hover" onclick="showPage('submit-case')"><div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="icon-accent"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg></div><h3 class="card-title" data-i18n="sv7_title">Allgemeine Beratung</h3><p class="card-text" data-i18n="sv7_full">Präventionsberatung, Sicherheits-Audits für Privatpersonen und Unternehmen sowie Schulungen im sicheren Umgang mit Kryptowährungen und digitalen Assets.</p><button class="btn btn-accent btn-sm mt-3" data-i18n="sv_cta">Fall einreichen →</button></div>
+      </div>
+    </div>
+  </section>
+</div>
 
-  const handleSubmit = () => {
-    const ref = genRef();
-    setCaseRef(ref);
-    setSubmitted(true);
-    window.scrollTo(0, 0);
-  };
+<!-- ════════════════════════════════════
+     CONTACT PAGE
+════════════════════════════════════ -->
+<div class="page" id="page-contact">
+  <div class="page-header">
+    <div class="container">
+      <span class="section-tag" data-i18n="contact_tag">Wir sind für Sie da</span>
+      <h1 data-i18n="contact_title">Kontakt aufnehmen</h1>
+    </div>
+  </div>
+  <section class="section section-light">
+    <div class="container">
+      <div class="grid-2" style="align-items:start">
+        <!-- Form -->
+        <div class="card">
+          <div id="contact-success" class="success-box hidden">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" style="stroke:var(--accent);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;display:block;margin:0 auto"><polyline points="20 6 9 17 4 12"/></svg>
+            <h3 data-i18n="contact_success_title">Nachricht erfolgreich gesendet</h3>
+            <p data-i18n="contact_success_text">Wir melden uns innerhalb von 4 Stunden per E-Mail bei Ihnen.</p>
+          </div>
+          <form id="contact-form" onsubmit="submitContact(event)">
+            <div class="form-row">
+              <div class="form-group"><label data-i18n="contact_name">Vollständiger Name *</label><input type="text" id="c-name" required/></div>
+              <div class="form-group"><label data-i18n="contact_email">E-Mail-Adresse *</label><input type="email" id="c-email" required/></div>
+            </div>
+            <div class="form-group"><label data-i18n="contact_subject">Betreff (optional)</label><input type="text" id="c-subject"/></div>
+            <div class="form-group"><label data-i18n="contact_message">Ihre Nachricht *</label><textarea id="c-message" rows="6" required></textarea></div>
+            <button type="submit" class="btn btn-accent btn-full" id="contact-submit"><span data-i18n="contact_send">Nachricht senden</span></button>
+          </form>
+        </div>
+        <!-- Info + FAQ -->
+        <div>
+          <div class="card mb-3">
+            <h3 style="font-size:1rem;color:var(--text);margin-bottom:.9rem;font-family:'Playfair Display',serif;font-weight:700" data-i18n="contact_info_title">Kontaktinformationen</h3>
+            <div class="footer-contact-item"><svg class="footer-contact-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="icon-accent"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg><span class="footer-contact-text" data-i18n="contact_addr">Bahnhofstrasse 100, 8001 Zürich, Schweiz</span></div>
+            <div class="footer-contact-item"><svg class="footer-contact-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--accent)"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><span class="footer-contact-text">info@krvr-vereinigung.org</span></div>
+            <div class="footer-contact-item"><svg class="footer-contact-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--accent)"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.12 1.18 2 2 0 012.11 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.29 6.29l1.68-1.68a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg><span class="footer-contact-text">+41 44 000 00 00</span></div>
+            <div class="footer-contact-item"><svg class="footer-contact-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--accent)"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span class="footer-contact-text" data-i18n="contact_hours">Mo–Fr: 08:00–18:00 Uhr</span></div>
+          </div>
+          <div class="card">
+            <h3 style="font-size:1rem;color:var(--text);margin-bottom:.75rem;font-family:'Playfair Display',serif;font-weight:700" data-i18n="faq_title">Häufige Fragen</h3>
+            <div class="accordion-item"><button class="accordion-btn" onclick="toggleFaq(this)"><span data-i18n="faq1_q">Ist die Erstprüfung wirklich kostenlos?</span><svg class="accordion-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg></button><div class="accordion-body"><span data-i18n="faq1_a">Ja, absolut. Wir prüfen Ihren Fall kostenfrei und informieren Sie ehrlich über die Erfolgsaussichten.</span></div></div>
+            <div class="accordion-item"><button class="accordion-btn" onclick="toggleFaq(this)"><span data-i18n="faq2_q">Wie lange dauert ein typisches Verfahren?</span><svg class="accordion-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg></button><div class="accordion-body"><span data-i18n="faq2_a">Einfachere Fälle können in wenigen Wochen abgeschlossen werden; komplexe internationale Fälle können mehrere Monate dauern.</span></div></div>
+            <div class="accordion-item"><button class="accordion-btn" onclick="toggleFaq(this)"><span data-i18n="faq3_q">In welchen Ländern können Sie helfen?</span><svg class="accordion-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg></button><div class="accordion-body"><span data-i18n="faq3_a">Wir sind in 18 Ländern aktiv, mit Schwerpunkt auf Deutschland, Österreich, der Schweiz und anderen EU-Mitgliedstaaten.</span></div></div>
+            <div class="accordion-item"><button class="accordion-btn" onclick="toggleFaq(this)"><span data-i18n="faq4_q">Welche Dokumente benötige ich?</span><svg class="accordion-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg></button><div class="accordion-body"><span data-i18n="faq4_a">Idealerweise: Transaktionsnachweise, E-Mail-Korrespondenz, Kontoauszüge und alle relevanten Screenshots.</span></div></div>
+            <div class="accordion-item"><button class="accordion-btn" onclick="toggleFaq(this)"><span data-i18n="faq5_q">Arbeiten Sie mit der Polizei zusammen?</span><svg class="accordion-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg></button><div class="accordion-body"><span data-i18n="faq5_a">Ja. Wir kooperieren regelmäßig mit Strafverfolgungsbehörden in mehreren Ländern.</span></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
 
-  if (submitted) {
-    return (
+<!-- ════════════════════════════════════
+     SUBMIT CASE PAGE
+════════════════════════════════════ -->
+<div class="page" id="page-submit-case">
+  <div class="page-header">
+    <div class="container">
+      <span class="section-tag" data-i18n="case_tag">Vertraulich · Kostenlos · Unverbindlich</span>
+      <h1 data-i18n="case_title">Fall einreichen</h1>
+    </div>
+  </div>
+  <section class="section section-light">
+    <div class="container" style="max-width:700px">
+      <div class="steps" id="case-steps">
+        <div class="step active" id="si-1"><div class="step-dot">1</div><div class="step-label" data-i18n="case_step1">Persönliche Daten</div></div>
+        <div class="step"        id="si-2"><div class="step-dot">2</div><div class="step-label" data-i18n="case_step2">Falldetails</div></div>
+        <div class="step"        id="si-3"><div class="step-dot">3</div><div class="step-label" data-i18n="case_step3">Prüfen &amp; Senden</div></div>
+      </div>
+
+      <!-- Step 1 -->
+      <div class="card" id="cs1">
+        <h2 style="font-size:1.25rem;color:var(--text);margin-bottom:1.6rem;font-family:'Playfair Display',serif;font-weight:700" data-i18n="case_step1">Persönliche Daten</h2>
+        <div class="form-group"><label data-i18n="case_name">Vollständiger Name *</label><input type="text" id="f-name"/></div>
+        <div class="form-group"><label data-i18n="case_email">E-Mail-Adresse *</label><input type="email" id="f-email"/></div>
+        <div class="form-group"><label data-i18n="case_phone">Telefon (optional)</label><input type="tel" id="f-phone"/></div>
+        <div id="e1" class="error-msg hidden" data-i18n="err_required">Bitte füllen Sie alle Pflichtfelder aus.</div>
+        <button class="btn btn-accent btn-full" onclick="caseNext(1)"><span data-i18n="case_next">Weiter</span> →</button>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="card hidden" id="cs2">
+        <h2 style="font-size:1.25rem;color:var(--text);margin-bottom:1.6rem;font-family:'Playfair Display',serif;font-weight:700" data-i18n="case_step2">Falldetails</h2>
+        <div class="form-group"><label data-i18n="case_type">Art des Vorfalls *</label>
+          <select id="f-type">
+            <option value="">— bitte wählen —</option>
+            <option value="wallet_theft"     data-i18n="case_t_wallet">Wallet-Diebstahl</option>
+            <option value="exchange_scam"    data-i18n="case_t_exchange">Exchange-Betrug</option>
+            <option value="phishing"         data-i18n="case_t_phishing">Phishing-Angriff</option>
+            <option value="investment_scam"  data-i18n="case_t_invest">Investmentbetrug</option>
+            <option value="ransomware"       data-i18n="case_t_ransom">Ransomware</option>
+            <option value="blockchain_fraud" data-i18n="case_t_block">Blockchain-Betrug</option>
+            <option value="other"            data-i18n="case_t_other">Sonstiges</option>
+          </select>
+        </div>
+        <div class="form-group"><label data-i18n="case_desc">Beschreibung des Vorfalls *</label><textarea id="f-desc" rows="5" placeholder="Bitte beschreiben Sie so detailliert wie möglich, was passiert ist…"></textarea></div>
+        <div class="form-row">
+          <div class="form-group"><label data-i18n="case_loss">Geschätzter Verlust (EUR) *</label><input type="number" id="f-loss" min="0"/></div>
+          <div class="form-group"><label data-i18n="case_coins">Kryptowährungen</label><input type="text" id="f-coins" placeholder="BTC, ETH…"/></div>
+        </div>
+        <div class="form-group"><label data-i18n="case_date">Datum des Vorfalls (ca.)</label><input type="date" id="f-date"/></div>
+        <div class="form-group"><div class="checkbox-wrap"><input type="checkbox" id="f-consent"/><label for="f-consent" class="checkbox-label" data-i18n="case_consent">Ich stimme zu, dass die KRVR meine Angaben zur Prüfung meines Falles vertraulich verarbeitet. Meine Daten werden nicht ohne meine Zustimmung an Dritte weitergegeben.</label></div></div>
+        <div id="e2" class="error-msg hidden" data-i18n="err_required2">Bitte füllen Sie alle Pflichtfelder aus und stimmen Sie der Einwilligung zu.</div>
+        <div style="display:flex;gap:.85rem">
+          <button class="btn btn-ghost" onclick="caseBack(2)" style="min-width:100px"><span data-i18n="case_back">← Zurück</span></button>
+          <button class="btn btn-accent" style="flex:1;justify-content:center" onclick="caseNext(2)"><span data-i18n="case_next">Weiter</span> →</button>
+        </div>
+      </div>
+
+      <!-- Step 3 -->
+      <div class="card hidden" id="cs3">
+        <h2 style="font-size:1.25rem;color:var(--text);margin-bottom:1.2rem;font-family:'Playfair Display',serif;font-weight:700" data-i18n="case_summary">Zusammenfassung</h2>
+        <div style="background:var(--surface2);border:1px solid var(--border);border-radius:6px;padding:1.4rem;margin-bottom:1.6rem" id="case-review"></div>
+        <div style="display:flex;gap:.85rem">
+          <button class="btn btn-ghost" onclick="caseBack(3)" style="min-width:100px"><span data-i18n="case_back">← Zurück</span></button>
+          <button class="btn btn-accent" style="flex:1;justify-content:center" onclick="submitCase()"><span data-i18n="case_submit">Fall einreichen</span></button>
+        </div>
+      </div>
+
+      <!-- Success -->
+      <div class="success-box hidden" id="case-success">
+        <svg width="50" height="50" viewBox="0 0 24 24" fill="none" style="stroke:var(--accent);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;display:block;margin:0 auto 1rem"><circle cx="12" cy="12" r="10"/><polyline points="9 12 11 14 15 10"/></svg>
+        <h3 data-i18n="case_success_title">Fall erfolgreich eingereicht!</h3>
+        <div class="success-ref" id="case-ref"></div>
+        <p data-i18n="case_success_text">Wir haben Ihren Fall registriert und melden uns innerhalb von 4 Stunden per E-Mail.</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ════════════════════════════════════
+     IMPRINT
+════════════════════════════════════ -->
+<div class="page" id="page-imprint">
+  <div class="page-header"><div class="container"><h1 data-i18n="imprint_title">Impressum</h1></div></div>
+  <section class="section section-alt"><div class="container"><div class="prose">
+    <h2>Angaben gemäß § 5 TMG</h2>
+    <p><strong>KRVR – Kryptowährungsopfer-Rückgewinnungsvereinigung</strong><br/>Bahnhofstrasse 100<br/>8001 Zürich, Schweiz</p>
+    <h2>Kontakt</h2>
+    <p>Telefon: +41 44 000 00 00<br/>E-Mail: info@krvr-vereinigung.org</p>
+    <h2>Vereinsregister</h2>
+    <p>Eingetragener Verein nach Schweizer Recht. Vereinsregisternummer: [Registernummer]</p>
+    <h2>Haftungsausschluss</h2>
+    <p>Trotz sorgfältiger inhaltlicher Kontrolle übernehmen wir keine Haftung für die Inhalte externer Links. Für den Inhalt der verlinkten Seiten sind ausschließlich deren Betreiber verantwortlich.</p>
+  </div></div></section>
+</div>
+
+<!-- ════════════════════════════════════
+     PRIVACY
+════════════════════════════════════ -->
+<div class="page" id="page-privacy">
+  <div class="page-header"><div class="container"><h1 data-i18n="privacy_title">Datenschutzerklärung</h1></div></div>
+  <section class="section section-alt"><div class="container"><div class="prose">
+    <h2>1. Datenschutz auf einen Blick</h2>
+    <p>Wir nehmen den Schutz Ihrer persönlichen Daten sehr ernst und behandeln diese vertraulich und entsprechend der gesetzlichen Datenschutzvorschriften sowie dieser Datenschutzerklärung.</p>
+    <h2>2. Verantwortliche Stelle</h2>
+    <p><strong>KRVR – Kryptowährungsopfer-Rückgewinnungsvereinigung</strong><br/>Bahnhofstrasse 100, 8001 Zürich, Schweiz<br/>E-Mail: datenschutz@krvr-vereinigung.org</p>
+    <h2>3. Erhebung personenbezogener Daten</h2>
+    <p>Wir erheben und verarbeiten personenbezogene Daten nur, soweit dies für die Erfüllung unserer Dienstleistungen erforderlich ist.</p>
+    <h2>4. Ihre Rechte (DSGVO)</h2>
+    <p>Sie haben das Recht auf Auskunft (Art. 15), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18) und Datenübertragbarkeit (Art. 20).</p>
+    <h2>5. Cookies</h2>
+    <p>Diese Website verwendet keine Tracking-Cookies oder Analyse-Tools von Drittanbietern.</p>
+    <h2>6. Datensicherheit</h2>
+    <p>Wir setzen technische und organisatorische Sicherheitsmaßnahmen ein, um Ihre Daten gegen unbefugten Zugriff zu schützen.</p>
+  </div></div></section>
+</div>
+
+<!-- ════════════════════════════════════
+     FOOTER
+════════════════════════════════════ -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
       <div>
-        <section style={{ background: '#102a43', padding: '4rem 0' }}>
-          <div style={{ maxWidth: 1200, margin: '0 auto', padding: '0 1.5rem' }}>
-            <h1 style={{ fontFamily: "'Playfair Display', serif", fontWeight: 700, fontSize: 'clamp(2rem, 4vw, 3rem)', color: '#fff', margin: 0 }}>{t('case_title')}</h1>
-          </div>
-        </section>
-        <section style={{ padding: '5rem 0', background: '#f8f9fb' }}>
-          <div style={{ maxWidth: 680, margin: '0 auto', padding: '0 1.5rem' }}>
-            <div className="success-box">
-              <div style={{ width: 64, height: 64, background: 'rgba(45,122,88,0.1)', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 1.5rem' }}>
-                <Icon name="check" size={32} color="#2d7a58" />
-              </div>
-              <h2 style={{ fontFamily: "'Playfair Display', serif", fontWeight: 700, fontSize: '1.75rem', color: '#1a4a35', marginBottom: '0.75rem' }}>{t('case_success_title')}</h2>
-              <div style={{ background: '#d4ece0', borderRadius: 6, padding: '0.75rem 1.25rem', display: 'inline-block', margin: '0 auto 1.25rem', fontFamily: "'Playfair Display', serif", fontWeight: 700, fontSize: '1.2rem', color: '#1a4a35' }}>
-                {t('case_success_ref')} {caseRef}
-              </div>
-              <p style={{ color: '#2d5a45', fontSize: '0.9rem', maxWidth: 420, margin: '0 auto' }}>{t('case_success_text')}</p>
-            </div>
-          </div>
-        </section>
+        <div class="footer-brand">KRVR</div>
+        <p class="footer-tagline" data-i18n="footer_tagline">Die vertrauenswürdige Anlaufstelle für Opfer von Kryptowährungs-Betrug in Deutschland, Österreich und der Schweiz.</p>
+        <div style="display:flex;gap:.45rem;flex-wrap:wrap">
+          <span class="badge">DSGVO</span><span class="badge">ISO 27001</span><span class="badge">AMLD6</span>
+        </div>
       </div>
-    );
+      <div>
+        <div class="footer-col-title" data-i18n="footer_services">Leistungen</div>
+        <button class="footer-link" onclick="showPage('services')" data-i18n="sv1_title">Wallet-Diebstahl</button>
+        <button class="footer-link" onclick="showPage('services')" data-i18n="sv2_title">Exchange-Betrug</button>
+        <button class="footer-link" onclick="showPage('services')" data-i18n="sv3_title">Phishing-Angriffe</button>
+        <button class="footer-link" onclick="showPage('services')" data-i18n="sv4_title">Investmentbetrug</button>
+        <button class="footer-link" onclick="showPage('services')" data-i18n="sv5_title">Ransomware</button>
+      </div>
+      <div>
+        <div class="footer-col-title" data-i18n="footer_legal">Rechtliches</div>
+        <button class="footer-link" onclick="showPage('imprint')"  data-i18n="nav_imprint">Impressum</button>
+        <button class="footer-link" onclick="showPage('privacy')"  data-i18n="nav_privacy">Datenschutz</button>
+        <button class="footer-link" onclick="showPage('contact')"  data-i18n="nav_contact">Kontakt</button>
+      </div>
+      <div>
+        <div class="footer-col-title">Kontakt</div>
+        <div class="footer-contact-item"><svg class="footer-contact-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--accent)"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg><span class="footer-contact-text" data-i18n="contact_addr">Bahnhofstrasse 100, 8001 Zürich</span></div>
+        <div class="footer-contact-item"><svg class="footer-contact-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--accent)"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><span class="footer-contact-text">info@krvr-vereinigung.org</span></div>
+        <div class="footer-contact-item"><svg class="footer-contact-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--accent)"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span class="footer-contact-text" data-i18n="contact_hours">Mo–Fr: 08:00–18:00 Uhr</span></div>
+      </div>
+    </div>
+    <div class="footer-bottom" data-i18n="footer_rights">© 2024 KRVR – Kryptowährungsopfer-Rückgewinnungsvereinigung. Alle Rechte vorbehalten.</div>
+  </div>
+</footer>
+
+<!-- ════════════════════════════════════
+     JAVASCRIPT
+════════════════════════════════════ -->
+<script>
+/* ─── TRANSLATIONS ─── */
+var T = {
+  de:{
+    nav_home:'Startseite',nav_about:'Über uns',nav_services:'Leistungen',nav_contact:'Kontakt',
+    nav_case:'Fall einreichen',nav_imprint:'Impressum',nav_privacy:'Datenschutz',
+    hero_tag:'KRVR — Vertrauenswürdig. Kompetent. Diskret.',
+    hero_title:'Ihre vertrauenswürdige Instanz für Krypto-Rückgewinnung',
+    hero_sub:'Wir unterstützen Opfer von Kryptowährungs-Betrug, Wallet-Diebstahl, Phishing-Angriffen und Ransomware mit rechtlicher und technischer Expertise.',
+    hero_cta:'Fall kostenlos prüfen lassen',hero_more:'Mehr erfahren',
+    quick_form_title:'Kostenlose Erstprüfung',
+    quick_form_sub:'Schildern Sie Ihren Fall — vertraulich &amp; unverbindlich.',
+    quick_firstname:'Vorname *',quick_lastname:'Nachname *',quick_email:'E-Mail-Adresse *',quick_phone:'Telefon (optional)',
+    quick_submit:'Anfrage senden',quick_disclaimer:'Kostenlos · Vertraulich · Keine Weitergabe',
+    quick_success_title:'Anfrage erhalten!',quick_success_text:'Wir melden uns innerhalb von 4 Stunden.',quick_reset:'Neue Anfrage',
+    stat_cases:'Geprüfte Fälle',stat_countries:'Länder',stat_recovered:'Wiederhergestellte Werte',stat_response:'Ø Erstantwort',
+    services_tag:'Spezialisierte Expertise',services_title:'Unsere Leistungsbereiche',
+    sv1_title:'Wallet-Diebstahl',sv1_text:'Forensische Analyse kompromittierter Wallets und On-Chain-Verfolgung gestohlener Vermögenswerte.',
+    sv1_full:'Forensische Analyse kompromittierter Wallets, Nachverfolgung gestohlener Vermögenswerte on-chain und Koordination mit Exchanges zur Kontosperrung. Wir sichern Beweise und koordinieren mit den zuständigen Behörden.',
+    sv2_title:'Exchange-Betrug',sv2_text:'Unterstützung bei betrügerischen Plattformen und Verlusten durch insolvent gegangene Exchanges.',
+    sv2_full:'Unterstützung bei unrechtmäßigen Kontosperrungen, betrügerischen Plattformen und Verlusten durch insolvent gegangene Exchanges. Wir kennen die rechtlichen Wege zur Rückforderung.',
+    sv3_title:'Phishing-Angriffe',sv3_text:'Identifikation von Phishing-Infrastrukturen und forensische Analyse kompromittierter Systeme.',
+    sv3_full:'Identifikation von Phishing-Infrastrukturen, forensische Analyse kompromittierter Systeme und vollständige Unterstützung bei der Strafanzeige sowie Beweissicherung.',
+    sv4_title:'Investmentbetrug',sv4_text:'Aufdeckung von Ponzi-Schemata und Fake-Investment-Plattformen inklusive Rückverfolgung der Geldflüsse.',
+    sv4_full:'Aufdeckung von Ponzi-Schemata, Fake-Investment-Plattformen und Pig-Butchering-Scams inklusive vollständiger Rückverfolgung der Geldflüsse für rechtliche Schritte.',
+    sv5_title:'Ransomware',sv5_text:'Beurteilung der Optionen, Koordination mit Behörden und technische Analyse verschlüsselter Systeme.',
+    sv5_full:'Beurteilung der Zahlungsoptionen, Koordination mit Strafverfolgungsbehörden und technische Analyse verschlüsselter Systeme.',
+    sv6_title:'Blockchain-Betrug',sv6_text:'NFT-Betrug, DeFi-Exploits, Rug Pulls — wir analysieren und dokumentieren für rechtliche Schritte.',
+    sv6_full:'NFT-Betrug, DeFi-Exploits, Rug Pulls und Smart-Contract-Manipulationen — wir analysieren und dokumentieren lückenlos für rechtliche Schritte und Strafanzeigen.',
+    sv7_title:'Allgemeine Beratung',sv7_text:'Präventionsberatung und Sicherheits-Audits für Privatpersonen und Unternehmen.',
+    sv7_full:'Präventionsberatung, Sicherheits-Audits für Privatpersonen und Unternehmen sowie Schulungen im sicheren Umgang mit Kryptowährungen und digitalen Assets.',
+    sv_cta:'Fall einreichen →',
+    trust_tag:'Warum uns Betroffene vertrauen',trust_title:'Vertrauen durch Kompetenz',
+    trust_1_title:'Rechtliche & Technische Expertise',trust_1_text:'Unser interdisziplinäres Team vereint forensische Blockchain-Analysten, erfahrene Rechtsanwälte und Compliance-Spezialisten.',
+    trust_2_title:'Nachgewiesene Erfolge',trust_2_text:'Wir haben bereits in 18 Ländern erfolgreich Fälle begleitet – mit nachweisbaren Rückgewinnungserfolgen.',
+    trust_3_title:'Absolute Vertraulichkeit',trust_3_text:'Höchste Datenschutzstandards nach DSGVO. Ihre Informationen werden niemals ohne Ihre ausdrückliche Zustimmung weitergegeben.',
+    trust_4_title:'Kostenlose Erstprüfung',trust_4_text:'Jeder Fall wird zunächst kostenfrei geprüft. Wir beraten Sie ehrlich über Chancen und realistische Erwartungen.',
+    testimonial_1:'"Nach dem Verlust von 3 BTC durch einen Phishing-Angriff hat uns die KRVR binnen 6 Wochen zu einem erfolgreichen Strafverfahren und teilweiser Rückgewinnung verholfen."',
+    testimonial_2:'"Das Team war zu jeder Zeit erreichbar, transparent und professionell. Ich kann KRVR jedem empfehlen, der sich in einer ähnlichen Situation befindet."',
+    testimonial_3:'"Innerhalb von 48 Stunden hatte ich eine klare Einschätzung meines Falls. Sachlich, kompetent, ohne leere Versprechungen."',
+    cta_tag:'Jetzt handeln',cta_title:'Haben Sie Kryptowährungen verloren?',
+    cta_sub:'Jede Minute zählt. Je früher wir mit der Analyse beginnen, desto höher die Erfolgschancen.',cta_btn:'Fall jetzt einreichen',
+    about_tag:'Die Vereinigung',about_title:'Über die KRVR',
+    about_mission:'Unsere Mission',about_mission_text:'Die KRVR wurde gegründet, um Opfern von Krypto-Betrug eine kompetente, transparente und würdevolle Anlaufstelle zu bieten. Wir glauben, dass Betrugsopfer Zugang zu erstklassiger rechtlicher und technischer Expertise verdienen — unabhängig von der Komplexität ihres Falles.',
+    about_vision:'Unsere Vision',about_vision_text:'Eine europäische Anlaufstelle, die als anerkannte Autorität im Bereich Krypto-Rückgewinnung gilt — vernetzt mit Strafverfolgungsbehörden, Regulatoren und internationalen Compliance-Netzwerken.',
+    about_values:'Unsere Werte',about_v1:'Transparenz',about_v1t:'Klare Kommunikation, keine leeren Versprechen.',
+    about_v2:'Integrität',about_v2t:'Wir handeln ausschließlich im Interesse unserer Mandanten.',
+    about_v3:'Expertise',about_v3t:'Forensik, Recht und Compliance auf Institutionsniveau.',
+    about_v4:'Diskretion',about_v4t:'Absolute Vertraulichkeit ist für uns selbstverständlich.',
+    about_expertise:'Unsere Expertise',
+    about_e1:'Blockchain-Forensik & Transaktionsanalyse',about_e2:'Kooperation mit europäischen Strafverfolgungsbehörden',
+    about_e3:'DSGVO-konforme Datenverarbeitung',about_e4:'AMLD5/6 Compliance & Regulierungsrecht',
+    about_e5:'Internationale Rechtshilfe & Vollstreckung',about_e6:'Opferschutz & psychosoziale Begleitung',
+    svp_tag:'Spezialisierte Hilfe',svp_title:'Unsere Leistungen',
+    contact_tag:'Wir sind für Sie da',contact_title:'Kontakt aufnehmen',
+    contact_name:'Vollständiger Name *',contact_email:'E-Mail-Adresse *',contact_subject:'Betreff (optional)',
+    contact_message:'Ihre Nachricht *',contact_send:'Nachricht senden',
+    contact_success_title:'Nachricht erfolgreich gesendet',contact_success_text:'Wir melden uns innerhalb von 4 Stunden per E-Mail bei Ihnen.',
+    contact_info_title:'Kontaktinformationen',contact_addr:'Bahnhofstrasse 100, 8001 Zürich, Schweiz',contact_hours:'Mo–Fr: 08:00–18:00 Uhr',
+    faq_title:'Häufige Fragen',
+    faq1_q:'Ist die Erstprüfung wirklich kostenlos?',faq1_a:'Ja, absolut. Wir prüfen Ihren Fall kostenfrei und informieren Sie ehrlich über die Erfolgsaussichten.',
+    faq2_q:'Wie lange dauert ein typisches Verfahren?',faq2_a:'Einfachere Fälle können in wenigen Wochen abgeschlossen werden; komplexe internationale Fälle können mehrere Monate dauern.',
+    faq3_q:'In welchen Ländern können Sie helfen?',faq3_a:'Wir sind in 18 Ländern aktiv, mit Schwerpunkt auf Deutschland, Österreich, der Schweiz und anderen EU-Mitgliedstaaten.',
+    faq4_q:'Welche Dokumente benötige ich?',faq4_a:'Idealerweise: Transaktionsnachweise, E-Mail-Korrespondenz, Kontoauszüge und alle relevanten Screenshots.',
+    faq5_q:'Arbeiten Sie mit der Polizei zusammen?',faq5_a:'Ja. Wir kooperieren regelmäßig mit Strafverfolgungsbehörden in mehreren Ländern.',
+    case_tag:'Vertraulich · Kostenlos · Unverbindlich',case_title:'Fall einreichen',
+    case_step1:'Persönliche Daten',case_step2:'Falldetails',case_step3:'Prüfen & Senden',
+    case_name:'Vollständiger Name *',case_email:'E-Mail-Adresse *',case_phone:'Telefon (optional)',
+    case_type:'Art des Vorfalls *',case_desc:'Beschreibung des Vorfalls *',case_loss:'Geschätzter Verlust (EUR) *',
+    case_coins:'Kryptowährungen',case_date:'Datum des Vorfalls (ca.)',
+    case_consent:'Ich stimme zu, dass die KRVR meine Angaben zur Prüfung meines Falles vertraulich verarbeitet. Meine Daten werden nicht ohne meine Zustimmung an Dritte weitergegeben.',
+    case_next:'Weiter',case_back:'← Zurück',case_submit:'Fall einreichen',
+    case_t_wallet:'Wallet-Diebstahl',case_t_exchange:'Exchange-Betrug',case_t_phishing:'Phishing-Angriff',
+    case_t_invest:'Investmentbetrug',case_t_ransom:'Ransomware',case_t_block:'Blockchain-Betrug',case_t_other:'Sonstiges',
+    case_summary:'Zusammenfassung',
+    case_success_title:'Fall erfolgreich eingereicht!',case_success_text:'Wir haben Ihren Fall registriert und melden uns innerhalb von 4 Stunden per E-Mail.',
+    err_required:'Bitte füllen Sie alle Pflichtfelder aus.',err_required2:'Bitte füllen Sie alle Pflichtfelder aus und stimmen Sie der Einwilligung zu.',
+    review_name:'Name',review_email:'E-Mail',review_type:'Vorfallstyp',review_loss:'Verlust',review_desc:'Beschreibung',
+    imprint_title:'Impressum',privacy_title:'Datenschutzerklärung',
+    footer_tagline:'Die vertrauenswürdige Anlaufstelle für Opfer von Kryptowährungs-Betrug in Deutschland, Österreich und der Schweiz.',
+    footer_legal:'Rechtliches',footer_services:'Leistungen',
+    footer_rights:'© 2024 KRVR – Kryptowährungsopfer-Rückgewinnungsvereinigung. Alle Rechte vorbehalten.',
+    nav_logo_sub:'Kryptowährungsopfer-<br>Rückgewinnungsvereinigung'
+  },
+  en:{
+    nav_home:'Home',nav_about:'About Us',nav_services:'Services',nav_contact:'Contact',
+    nav_case:'Submit Case',nav_imprint:'Imprint',nav_privacy:'Privacy Policy',
+    hero_tag:'KRVR — Trusted. Competent. Discreet.',
+    hero_title:'Your Trusted Authority for Crypto Asset Recovery',
+    hero_sub:'We support victims of cryptocurrency fraud, wallet theft, phishing attacks, investment scams, and ransomware with legal and technical expertise.',
+    hero_cta:'Submit Your Case for Free',hero_more:'Learn More',
+    quick_form_title:'Free Initial Assessment',
+    quick_form_sub:'Describe your case — confidential &amp; non-binding.',
+    quick_firstname:'First Name *',quick_lastname:'Last Name *',quick_email:'Email Address *',quick_phone:'Phone (optional)',
+    quick_submit:'Send Request',quick_disclaimer:'Free · Confidential · No data sharing',
+    quick_success_title:'Request received!',quick_success_text:'We will get back to you within 4 hours.',quick_reset:'New Request',
+    stat_cases:'Cases Reviewed',stat_countries:'Countries Served',stat_recovered:'Assets Recovered',stat_response:'Avg. First Response',
+    services_tag:'Specialized Expertise',services_title:'Our Service Areas',
+    sv1_title:'Wallet Theft',sv1_text:'Forensic analysis of compromised wallets and on-chain tracing of stolen assets.',
+    sv1_full:'Forensic analysis of compromised wallets, on-chain tracing of stolen assets and coordination with exchanges for account freezing. We secure evidence and coordinate with the relevant authorities.',
+    sv2_title:'Exchange Fraud',sv2_text:'Support for fraudulent platforms and losses from insolvent exchanges.',
+    sv2_full:'Support for wrongful account blocks, fraudulent platforms and losses from insolvent exchanges. We know the legal routes to reclaim your assets.',
+    sv3_title:'Phishing Attacks',sv3_text:'Identification of phishing infrastructure and forensic analysis of compromised systems.',
+    sv3_full:'Identification of phishing infrastructure, forensic analysis of compromised systems and full support with criminal complaints and evidence preservation.',
+    sv4_title:'Investment Fraud',sv4_text:'Uncovering Ponzi schemes and fake investment platforms including money flow tracing.',
+    sv4_full:'Uncovering Ponzi schemes, fake investment platforms and pig-butchering scams including full money flow tracing for legal action.',
+    sv5_title:'Ransomware',sv5_text:'Assessment of options, coordination with authorities and technical analysis of encrypted systems.',
+    sv5_full:'Assessment of payment options, coordination with law enforcement and technical analysis of encrypted systems.',
+    sv6_title:'Blockchain Fraud',sv6_text:'NFT fraud, DeFi exploits, rug pulls — we analyze and document for legal action.',
+    sv6_full:'NFT fraud, DeFi exploits, rug pulls and smart contract manipulation — we analyze and document comprehensively for legal action.',
+    sv7_title:'General Advisory',sv7_text:'Prevention consulting and security audits for individuals and companies.',
+    sv7_full:'Prevention consulting, security audits for individuals and companies, and training in safe cryptocurrency handling.',
+    sv_cta:'Submit Case →',
+    trust_tag:'Why victims trust us',trust_title:'Trust through Competence',
+    trust_1_title:'Legal & Technical Expertise',trust_1_text:'Our interdisciplinary team combines forensic blockchain analysts, experienced attorneys and compliance specialists.',
+    trust_2_title:'Proven Track Record',trust_2_text:'We have successfully supported cases in 18 countries with verifiable recovery outcomes for our clients.',
+    trust_3_title:'Absolute Confidentiality',trust_3_text:'Highest data protection standards under GDPR. Your information is never shared without your explicit consent.',
+    trust_4_title:'Free Initial Assessment',trust_4_text:'Every case is assessed at no cost. We advise you honestly about your chances and realistic expectations.',
+    testimonial_1:'"After losing 3 BTC to a phishing attack, KRVR helped us achieve a successful criminal case and partial recovery within 6 weeks."',
+    testimonial_2:'"The team was available at all times, transparent and professional. I recommend KRVR to anyone in a similar situation."',
+    testimonial_3:'"Within 48 hours I had a clear assessment of my case. Factual, competent, without empty promises."',
+    cta_tag:'Act Now',cta_title:'Have you lost cryptocurrency?',
+    cta_sub:'Every minute counts. The sooner we begin analysis, the better the recovery chances.',cta_btn:'Submit Your Case Now',
+    about_tag:'The Association',about_title:'About KRVR',
+    about_mission:'Our Mission',about_mission_text:'KRVR was founded to provide victims of crypto fraud with a competent, transparent and dignified point of contact. We believe fraud victims deserve access to world-class legal and technical expertise — regardless of the complexity of their case.',
+    about_vision:'Our Vision',about_vision_text:'To become the recognized European authority on crypto asset recovery — connected with law enforcement agencies, regulators and international compliance networks.',
+    about_values:'Our Values',about_v1:'Transparency',about_v1t:'Clear communication, no empty promises.',
+    about_v2:'Integrity',about_v2t:'We act exclusively in the interest of our clients.',
+    about_v3:'Expertise',about_v3t:'Forensics, law and compliance at institutional level.',
+    about_v4:'Discretion',about_v4t:'Absolute confidentiality is a matter of course for us.',
+    about_expertise:'Our Expertise',
+    about_e1:'Blockchain Forensics & Transaction Analysis',about_e2:'Cooperation with European Law Enforcement',
+    about_e3:'GDPR-compliant Data Processing',about_e4:'AMLD5/6 Compliance & Regulatory Law',
+    about_e5:'International Legal Assistance & Enforcement',about_e6:'Victim Protection & Psychosocial Support',
+    svp_tag:'Specialized Help',svp_title:'Our Services',
+    contact_tag:'We are here for you',contact_title:'Get in Touch',
+    contact_name:'Full Name *',contact_email:'Email Address *',contact_subject:'Subject (optional)',
+    contact_message:'Your Message *',contact_send:'Send Message',
+    contact_success_title:'Message sent successfully',contact_success_text:'We will reply within 4 hours by email.',
+    contact_info_title:'Contact Information',contact_addr:'Bahnhofstrasse 100, 8001 Zurich, Switzerland',contact_hours:'Mon–Fri: 08:00–18:00',
+    faq_title:'Frequently Asked Questions',
+    faq1_q:'Is the initial assessment really free?',faq1_a:'Yes, absolutely. We assess your case at no cost and advise you honestly about success prospects.',
+    faq2_q:'How long does a typical case take?',faq2_a:'Simpler cases may conclude in a few weeks; complex international cases can take several months.',
+    faq3_q:'In which countries can you help?',faq3_a:'We are active in 18 countries, with a focus on Germany, Austria, Switzerland and other EU member states.',
+    faq4_q:'What documents do I need?',faq4_a:'Ideally: transaction records, email correspondence, bank statements and all relevant screenshots.',
+    faq5_q:'Do you work with law enforcement?',faq5_a:'Yes. We regularly cooperate with law enforcement in several countries.',
+    case_tag:'Confidential · Free · Non-binding',case_title:'Submit a Case',
+    case_step1:'Personal Details',case_step2:'Case Details',case_step3:'Review & Submit',
+    case_name:'Full Name *',case_email:'Email Address *',case_phone:'Phone (optional)',
+    case_type:'Incident Type *',case_desc:'Incident Description *',case_loss:'Estimated Loss (EUR) *',
+    case_coins:'Cryptocurrencies',case_date:'Incident Date (approx.)',
+    case_consent:'I agree that KRVR processes my information confidentially to assess my case. My data will not be shared with third parties without my consent.',
+    case_next:'Next',case_back:'← Back',case_submit:'Submit Case',
+    case_t_wallet:'Wallet Theft',case_t_exchange:'Exchange Fraud',case_t_phishing:'Phishing Attack',
+    case_t_invest:'Investment Fraud',case_t_ransom:'Ransomware',case_t_block:'Blockchain Fraud',case_t_other:'Other',
+    case_summary:'Summary',
+    case_success_title:'Case submitted successfully!',case_success_text:'We have registered your case and will contact you by email within 4 hours.',
+    err_required:'Please fill in all required fields.',err_required2:'Please fill in all required fields and agree to the consent.',
+    review_name:'Name',review_email:'Email',review_type:'Incident Type',review_loss:'Loss',review_desc:'Description',
+    imprint_title:'Imprint',privacy_title:'Privacy Policy',
+    footer_tagline:'The trusted point of contact for victims of cryptocurrency fraud in Germany, Austria and Switzerland.',
+    footer_legal:'Legal',footer_services:'Services',
+    footer_rights:'© 2024 KRVR – Crypto Victims Recovery Association. All rights reserved.',
+    nav_logo_sub:'Crypto Victims Recovery<br>Association'
   }
+};
 
-  return (
-    <div>
-      <section style={{ background: '#102a43', padding: '4rem 0' }}>
-        <div style={{ maxWidth: 1200, margin: '0 auto', padding: '0 1.5rem' }}>
-          <div className="section-subtitle">{t('case_sub')}</div>
-          <h1 style={{ fontFamily: "'Playfair Display', serif", fontWeight: 700, fontSize: 'clamp(2rem, 4vw, 3rem)', color: '#fff', margin: '0.5rem 0 0' }}>{t('case_title')}</h1>
-        </div>
-      </section>
+/* ─── STATE ─── */
+var lang = 'de';
+var currentTheme = 'dark';
+var caseData = {};
 
-      <section style={{ padding: '3rem 0 5rem', background: '#f8f9fb' }}>
-        <div style={{ maxWidth: 720, margin: '0 auto', padding: '0 1.5rem' }}>
-          {/* Steps */}
-          <div className="step-indicator">
-            {[1,2,3].map(n => (
-              <div key={n} className={`step ${step === n ? 'active' : step > n ? 'done' : ''}`}>
-                <div className="step-dot">{step > n ? '✓' : n}</div>
-                <div className="step-label">{t(['','case_step1','case_step2','case_step3'][n])}</div>
-              </div>
-            ))}
-          </div>
-
-          <div style={{ background: '#fff', border: '1px solid #d1dbe6', borderRadius: 6, padding: '2.5rem' }}>
-            {step === 1 && (
-              <div>
-                <h2 style={{ fontFamily: "'Playfair Display', serif", fontWeight: 700, fontSize: '1.4rem', color: '#102a43', marginTop: 0, marginBottom: '2rem' }}>{t('case_step1')}</h2>
-                <div className="form-group">
-                  <label>{t('case_name')} *</label>
-                  <input value={data.name} onChange={e => setData({...data, name: e.target.value})} />
-                </div>
-                <div className="form-group">
-                  <label>{t('case_email')} *</label>
-                  <input type="email" value={data.email} onChange={e => setData({...data, email: e.target.value})} />
-                </div>
-                <div className="form-group">
-                  <label>{t('case_phone')}</label>
-                  <input value={data.phone} onChange={e => setData({...data, phone: e.target.value})} />
-                </div>
-                <button className="btn-primary" disabled={!step1Valid} onClick={() => setStep(2)} style={{ width: '100%', justifyContent: 'center', padding: '0.8rem', opacity: step1Valid ? 1 : 0.5 }}>
-                  {t('case_next')} →
-                </button>
-              </div>
-            )}
-
-            {step === 2 && (
-              <div>
-                <h2 style={{ fontFamily: "'Playfair Display', serif", fontWeight: 700, fontSize: '1.4rem', color: '#102a43', marginTop: 0, marginBottom: '2rem' }}>{t('case_step2')}</h2>
-                <div className="form-group">
-                  <label>{t('case_type')} *</label>
-                  <select value={data.caseType} onChange={e => setData({...data, caseType: e.target.value})}>
-                    <option value=""></option>
-                    {caseTypes.map(([val, label]) => (
-                      <option key={val} value={val}>{label}</option>
-                    ))}
-                  </select>
-                </div>
-                <div className="form-group">
-                  <label>{t('case_desc')} *</label>
-                  <textarea rows={5} placeholder={t('case_desc_ph')} value={data.description} onChange={e => setData({...data, description: e.target.value})} style={{ resize: 'vertical' }} />
-                </div>
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
-                  <div className="form-group">
-                    <label>{t('case_loss')} *</label>
-                    <input type="number" min="0" value={data.estimatedLossEur} onChange={e => setData({...data, estimatedLossEur: e.target.value})} />
-                  </div>
-                  <div className="form-group">
-                    <label>{t('case_coins')}</label>
-                    <input value={data.cryptoCurrencies} onChange={e => setData({...data, cryptoCurrencies: e.target.value})} placeholder="BTC, ETH..." />
-                  </div>
-                </div>
-                <div className="form-group">
-                  <label>{t('case_date')}</label>
-                  <input type="date" value={data.incidentDate} onChange={e => setData({...data, incidentDate: e.target.value})} />
-                </div>
-                <div className="form-group">
-                  <div className="checkbox-wrap">
-                    <input type="checkbox" id="consent" checked={data.consent} onChange={e => setData({...data, consent: e.target.checked})} />
-                    <label htmlFor="consent" className="checkbox-label">{t('case_consent')}</label>
-                  </div>
-                </div>
-                <div style={{ display: 'flex', gap: '1rem' }}>
-                  <button onClick={() => setStep(1)} style={{ background: 'none', border: '1px solid #d1dbe6', borderRadius: 4, padding: '0.8rem 1.5rem', cursor: 'pointer', color: '#486581', fontFamily: 'Inter, sans-serif', fontWeight: 500 }}>{t('case_back')}</button>
-                  <button className="btn-primary" disabled={!step2Valid} onClick={() => setStep(3)} style={{ flex: 1, justifyContent: 'center', padding: '0.8rem', opacity: step2Valid ? 1 : 0.5 }}>
-                    {t('case_next')} →
-                  </button>
-                </div>
-              </div>
-            )}
-
-            {step === 3 && (
-              <div>
-                <h2 style={{ fontFamily: "'Playfair Display', serif", fontWeight: 700, fontSize: '1.4rem', color: '#102a43', marginTop: 0, marginBottom: '1.5rem' }}>{t('case_summary')}</h2>
-                <div style={{ background: '#f8f9fb', border: '1px solid #d1dbe6', borderRadius: 6, padding: '1.5rem', marginBottom: '2rem' }}>
-                  {[
-                    [t('case_review_name'),  data.name],
-                    [t('case_review_email'), data.email],
-                    [t('case_review_type'),  caseTypes.find(c => c[0] === data.caseType)?.[1] || ''],
-                    [t('case_review_loss'),  data.estimatedLossEur ? `€ ${Number(data.estimatedLossEur).toLocaleString()}` : ''],
-                  ].map(([label, value]) => value ? (
-                    <div key={label} style={{ display: 'flex', gap: '1rem', marginBottom: '0.75rem', fontSize: '0.9rem' }}>
-                      <span style={{ fontWeight: 700, color: '#334e68', minWidth: 150 }}>{label}</span>
-                      <span style={{ color: '#486581' }}>{value}</span>
-                    </div>
-                  ) : null)}
-                  <div style={{ marginTop: '0.75rem', paddingTop: '0.75rem', borderTop: '1px solid #d1dbe6', fontSize: '0.9rem' }}>
-                    <div style={{ fontWeight: 700, color: '#334e68', marginBottom: '0.4rem' }}>{t('case_review_desc')}</div>
-                    <div style={{ color: '#486581', lineHeight: 1.6 }}>{data.description}</div>
-                  </div>
-                </div>
-                <div style={{ display: 'flex', gap: '1rem' }}>
-                  <button onClick={() => setStep(2)} style={{ background: 'none', border: '1px solid #d1dbe6', borderRadius: 4, padding: '0.8rem 1.5rem', cursor: 'pointer', color: '#486581', fontFamily: 'Inter, sans-serif', fontWeight: 500 }}>{t('case_back')}</button>
-                  <button className="btn-primary" onClick={handleSubmit} style={{ flex: 1, justifyContent: 'center', padding: '0.8rem' }}>
-                    {t('case_submit')}
-                  </button>
-                </div>
-              </div>
-            )}
-          </div>
-        </div>
-      </section>
-    </div>
-  );
+/* ─── THEME ─── */
+function toggleTheme() {
+  currentTheme = currentTheme === 'dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', currentTheme);
+  document.getElementById('theme-icon').textContent = currentTheme === 'dark' ? '🌙' : '☀️';
+  try { localStorage.setItem('krvr-theme', currentTheme); } catch(e){}
 }
 
-/* ─────────────────────────────────────────────
-   LEGAL PAGES
-───────────────────────────────────────────── */
-function ImprintPage() {
-  const { t } = useLang();
-  return (
-    <div>
-      <section style={{ background: '#102a43', padding: '4rem 0' }}>
-        <div style={{ maxWidth: 1200, margin: '0 auto', padding: '0 1.5rem' }}>
-          <h1 style={{ fontFamily: "'Playfair Display', serif", fontWeight: 700, fontSize: '2.5rem', color: '#fff', margin: 0 }}>{t('imprint_title')}</h1>
-        </div>
-      </section>
-      <section style={{ padding: '5rem 0', background: '#fff' }}>
-        <div style={{ maxWidth: 800, margin: '0 auto', padding: '0 1.5rem', lineHeight: 1.8, color: '#486581', fontSize: '0.95rem' }}>
-          <h2 style={{ fontFamily: "'Playfair Display', serif", color: '#102a43' }}>Angaben gemäß § 5 TMG</h2>
-          <p><strong style={{ color: '#243b53' }}>KRVR – Kryptowährungsopfer-Rückgewinnungsvereinigung</strong><br/>
-          Bahnhofstrasse 100<br/>8001 Zürich<br/>Schweiz</p>
-          <h2 style={{ fontFamily: "'Playfair Display', serif", color: '#102a43' }}>Kontakt</h2>
-          <p>Telefon: +41 44 000 00 00<br/>E-Mail: info@krvr-vereinigung.org</p>
-          <h2 style={{ fontFamily: "'Playfair Display', serif", color: '#102a43' }}>Vereinsregister</h2>
-          <p>Eingetragener Verein nach Schweizer Recht. Vertreten durch den Vorstand.<br/>Vereinsregisternummer: [Registernummer]</p>
-          <h2 style={{ fontFamily: "'Playfair Display', serif", color: '#102a43' }}>Haftungsausschluss</h2>
-          <p>Trotz sorgfältiger inhaltlicher Kontrolle übernehmen wir keine Haftung für die Inhalte externer Links. Für den Inhalt der verlinkten Seiten sind ausschließlich deren Betreiber verantwortlich.</p>
-        </div>
-      </section>
-    </div>
-  );
+/* ─── LANGUAGE ─── */
+function setLang(l) {
+  lang = l;
+  document.documentElement.lang = l;
+  document.getElementById('btn-de').classList.toggle('active', l==='de');
+  document.getElementById('btn-en').classList.toggle('active', l==='en');
+  applyTranslations();
+}
+function applyTranslations() {
+  var d = T[lang];
+  document.querySelectorAll('[data-i18n]').forEach(function(el){
+    var k = el.getAttribute('data-i18n');
+    if(d[k] !== undefined) el.innerHTML = d[k];
+  });
+  var sub = document.getElementById('nav-sub');
+  if(sub) sub.innerHTML = d['nav_logo_sub'] || '';
+  var sel = document.getElementById('f-type');
+  if(sel) sel.querySelectorAll('option[data-i18n]').forEach(function(o){
+    var k = o.getAttribute('data-i18n'); if(d[k]) o.textContent = d[k];
+  });
 }
 
-function PrivacyPage() {
-  const { t } = useLang();
-  return (
-    <div>
-      <section style={{ background: '#102a43', padding: '4rem 0' }}>
-        <div style={{ maxWidth: 1200, margin: '0 auto', padding: '0 1.5rem' }}>
-          <h1 style={{ fontFamily: "'Playfair Display', serif", fontWeight: 700, fontSize: '2.5rem', color: '#fff', margin: 0 }}>{t('privacy_title')}</h1>
-        </div>
-      </section>
-      <section style={{ padding: '5rem 0', background: '#fff' }}>
-        <div style={{ maxWidth: 800, margin: '0 auto', padding: '0 1.5rem', lineHeight: 1.8, color: '#486581', fontSize: '0.95rem' }}>
-          <h2 style={{ fontFamily: "'Playfair Display', serif", color: '#102a43' }}>1. Datenschutz auf einen Blick</h2>
-          <p>Wir nehmen den Schutz Ihrer persönlichen Daten sehr ernst. Wir behandeln Ihre personenbezogenen Daten vertraulich und entsprechend der gesetzlichen Datenschutzvorschriften sowie dieser Datenschutzerklärung.</p>
-          <h2 style={{ fontFamily: "'Playfair Display', serif", color: '#102a43' }}>2. Verantwortliche Stelle</h2>
-          <p>Verantwortlich für die Datenverarbeitung auf dieser Website ist:<br/><strong style={{ color: '#243b53' }}>KRVR – Kryptowährungsopfer-Rückgewinnungsvereinigung</strong><br/>Bahnhofstrasse 100, 8001 Zürich, Schweiz<br/>E-Mail: datenschutz@krvr-vereinigung.org</p>
-          <h2 style={{ fontFamily: "'Playfair Display', serif", color: '#102a43' }}>3. Erhebung und Speicherung personenbezogener Daten</h2>
-          <p>Wir erheben und verarbeiten personenbezogene Daten nur, soweit dies für die Erfüllung unserer Dienstleistungen erforderlich ist. Dies umfasst Daten, die Sie uns im Rahmen der Kontaktaufnahme oder Falleinreichung freiwillig mitteilen.</p>
-          <h2 style={{ fontFamily: "'Playfair Display', serif", color: '#102a43' }}>4. Ihre Rechte</h2>
-          <p>Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung und Datenübertragbarkeit. Zur Ausübung Ihrer Rechte wenden Sie sich an: datenschutz@krvr-vereinigung.org</p>
-          <h2 style={{ fontFamily: "'Playfair Display', serif", color: '#102a43' }}>5. Cookies</h2>
-          <p>Diese Website verwendet keine Tracking-Cookies oder Analyse-Tools von Drittanbietern. Es werden ausschließlich technisch notwendige Daten verarbeitet.</p>
-        </div>
-      </section>
-    </div>
-  );
+/* ─── ROUTING ─── */
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(function(p){ p.classList.remove('active'); });
+  var el = document.getElementById('page-' + id);
+  if(el) el.classList.add('active');
+  ['home','about','services','contact'].forEach(function(n){
+    var b = document.getElementById('nl-' + n);
+    if(b) b.classList.toggle('active', n === id);
+  });
+  window.scrollTo(0,0);
+  if(id === 'submit-case') resetCase();
 }
 
-/* ─────────────────────────────────────────────
-   APP ROOT
-───────────────────────────────────────────── */
-function App() {
-  const [lang, setLang] = useState('de');
-  const [page, setPage] = useState('home');
+/* ─── MOBILE MENU ─── */
+function toggleMobile(){ document.getElementById('mobile-menu').classList.toggle('open'); }
+function closeMobile(){  document.getElementById('mobile-menu').classList.remove('open'); }
 
-  const t = useCallback((key) => T[lang][key] || T['de'][key] || key, [lang]);
-
-  useEffect(() => {
-    document.documentElement.lang = lang;
-  }, [lang]);
-
-  const pages = {
-    home:         <HomePage setPage={setPage} />,
-    about:        <AboutPage />,
-    services:     <ServicesPage setPage={setPage} />,
-    contact:      <ContactPage />,
-    'submit-case':<SubmitCasePage />,
-    imprint:      <ImprintPage />,
-    privacy:      <PrivacyPage />,
-  };
-
-  return (
-    <LangContext.Provider value={{ lang, t, setLang }}>
-      <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
-        <Navbar page={page} setPage={setPage} lang={lang} setLang={setLang} />
-        <main style={{ flex: 1 }}>
-          {pages[page] || pages['home']}
-        </main>
-        <Footer setPage={setPage} />
-      </div>
-    </LangContext.Provider>
-  );
+/* ─── ACCORDION ─── */
+function toggleFaq(btn) {
+  var body = btn.nextElementSibling;
+  var icon = btn.querySelector('.accordion-icon');
+  var open = body.classList.contains('open');
+  document.querySelectorAll('.accordion-body').forEach(function(b){ b.classList.remove('open'); });
+  document.querySelectorAll('.accordion-icon').forEach(function(i){ i.classList.remove('open'); });
+  if(!open){ body.classList.add('open'); icon.classList.add('open'); }
 }
 
-const root = ReactDOM.createRoot(document.getElementById('root'));
-root.render(<App />);
+/* ─── QUICK HERO FORM ─── */
+function submitQuickForm(e) {
+  e.preventDefault();
+  var btn = document.getElementById('qf-submit');
+  btn.disabled = true;
+  setTimeout(function(){
+    document.getElementById('quick-form').classList.add('hidden');
+    document.getElementById('quick-success').classList.remove('hidden');
+  }, 700);
+}
+function resetQuickForm() {
+  document.getElementById('quick-form').classList.remove('hidden');
+  document.getElementById('quick-success').classList.add('hidden');
+  document.getElementById('quick-form').reset();
+  document.getElementById('qf-submit').disabled = false;
+}
+
+/* ─── CONTACT FORM ─── */
+function submitContact(e) {
+  e.preventDefault();
+  var btn = document.getElementById('contact-submit');
+  btn.disabled = true;
+  setTimeout(function(){
+    document.getElementById('contact-form').classList.add('hidden');
+    document.getElementById('contact-success').classList.remove('hidden');
+  }, 800);
+}
+
+/* ─── CASE FORM ─── */
+function resetCase() {
+  caseData = {};
+  ['f-name','f-email','f-phone','f-desc','f-loss','f-coins','f-date'].forEach(function(id){
+    var el=document.getElementById(id); if(el) el.value='';
+  });
+  var c=document.getElementById('f-consent'); if(c) c.checked=false;
+  var s=document.getElementById('f-type'); if(s) s.selectedIndex=0;
+  showStep(1);
+  document.getElementById('case-steps').classList.remove('hidden');
+  document.getElementById('case-success').classList.add('hidden');
+}
+
+function showStep(n) {
+  [1,2,3].forEach(function(i){
+    var el=document.getElementById('cs'+i); if(el) el.classList.toggle('hidden', i!==n);
+    var si=document.getElementById('si-'+i);
+    if(si){
+      si.classList.remove('active','done');
+      if(i===n) si.classList.add('active');
+      else if(i<n) si.classList.add('done');
+      var dot=si.querySelector('.step-dot');
+      if(dot) dot.textContent = i<n ? '✓' : String(i);
+    }
+  });
+}
+
+function caseNext(from) {
+  var d = T[lang];
+  if(from===1) {
+    var name=document.getElementById('f-name').value.trim();
+    var email=document.getElementById('f-email').value.trim();
+    var e1=document.getElementById('e1');
+    if(!name||name.length<2||!email||!email.includes('@')){ e1.classList.remove('hidden'); return; }
+    e1.classList.add('hidden');
+    caseData.name=name; caseData.email=email;
+    caseData.phone=document.getElementById('f-phone').value.trim();
+    showStep(2);
+  } else if(from===2) {
+    var type=document.getElementById('f-type').value;
+    var desc=document.getElementById('f-desc').value.trim();
+    var loss=document.getElementById('f-loss').value;
+    var consent=document.getElementById('f-consent').checked;
+    var e2=document.getElementById('e2');
+    if(!type||desc.length<20||!loss||!consent){ e2.classList.remove('hidden'); return; }
+    e2.classList.add('hidden');
+    caseData.type=type; caseData.desc=desc; caseData.loss=loss;
+    caseData.coins=document.getElementById('f-coins').value.trim();
+    caseData.date=document.getElementById('f-date').value;
+    var sel=document.getElementById('f-type');
+    caseData.typeLabel = sel&&sel.selectedIndex>0 ? sel.options[sel.selectedIndex].text : type;
+    var rev=document.getElementById('case-review');
+    rev.innerHTML=[
+      row(d.review_name, caseData.name),
+      row(d.review_email, caseData.email),
+      row(d.review_type, caseData.typeLabel),
+      row(d.review_loss, '€ '+Number(caseData.loss).toLocaleString()),
+      '<div style="margin-top:.65rem;padding-top:.65rem;border-top:1px solid var(--border)"><div style="font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--text-muted);margin-bottom:.3rem">'+d.review_desc+'</div><div style="font-size:.875rem;color:var(--text);line-height:1.6">'+esc(caseData.desc)+'</div></div>'
+    ].join('');
+    showStep(3);
+  }
+}
+
+function row(label, val) {
+  return '<div style="display:flex;gap:1rem;margin-bottom:.55rem;font-size:.875rem"><span style="font-weight:700;color:var(--text-muted);min-width:130px;flex-shrink:0">'+label+'</span><span style="color:var(--text)">'+esc(val)+'</span></div>';
+}
+
+function caseBack(from){ showStep(from-1); }
+
+function submitCase() {
+  var chars='ABCDEFGHJKLMNPQRSTUVWXYZ23456789', ref='KRVR-2024-';
+  for(var i=0;i<6;i++) ref+=chars[Math.floor(Math.random()*chars.length)];
+  document.getElementById('case-steps').classList.add('hidden');
+  [1,2,3].forEach(function(i){ var el=document.getElementById('cs'+i); if(el) el.classList.add('hidden'); });
+  var suc=document.getElementById('case-success'); suc.classList.remove('hidden');
+  var refEl=document.getElementById('case-ref');
+  if(refEl) refEl.textContent=ref;
+}
+
+/* ─── UTIL ─── */
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+/* ─── INIT ─── */
+(function(){
+  try {
+    var saved = localStorage.getItem('krvr-theme');
+    if(saved){ currentTheme=saved; document.documentElement.setAttribute('data-theme',saved); document.getElementById('theme-icon').textContent=saved==='dark'?'🌙':'☀️'; }
+  } catch(e){}
+  applyTranslations();
+  // hide nav CTA on mobile
+  function checkW(){ var b=document.getElementById('nav-case-btn'); if(b) b.style.display=window.innerWidth<780?'none':''; }
+  window.addEventListener('resize',checkW); checkW();
+})();
 </script>
 </body>
 </html>
